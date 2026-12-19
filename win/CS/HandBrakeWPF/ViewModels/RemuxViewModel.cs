@@ -92,20 +92,14 @@ namespace HandBrakeWPF.ViewModels
         public double OverallProgress { get => this.overallProgress; set { this.overallProgress = value; this.OnPropertyChanged(nameof(this.OverallProgress)); } }
 
         /// <summary>
-        /// Makes the list match the file(s) opened in HandBrake's main window. Files already in the list keep their
-        /// track choices; files that are no longer open are dropped. Does nothing while a remux is running.
+        /// Adds the file(s) opened in HandBrake's main window (one file, or every video of an opened folder).
+        /// Files already in the queue, including ones added by hand, are kept as they are.
         /// </summary>
         public async Task SetSourcesAsync(IList<string> paths, string selectPath)
         {
             if (this.IsRunning)
             {
                 return;
-            }
-
-            HashSet<string> wanted = new HashSet<string>(paths, StringComparer.OrdinalIgnoreCase);
-            foreach (RemuxItem stale in this.Items.Where(i => !wanted.Contains(i.SourcePath)).ToList())
-            {
-                this.Items.Remove(stale);
             }
 
             List<string> missing = paths.Where(p => !this.Items.Any(i => string.Equals(i.SourcePath, p, StringComparison.OrdinalIgnoreCase))).ToList();

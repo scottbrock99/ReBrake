@@ -75,6 +75,11 @@
 
         <!-- Toolbar -->
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+            <Button Content="Add Files…" Command="{Binding AddFilesCommand}" Style="{StaticResource ToolButton}" />
+            <Button Content="Add Folder…" Command="{Binding AddFolderCommand}" Style="{StaticResource ToolButton}" />
+            <Button Content="Remove" Command="{Binding RemoveItemCommand}" Style="{StaticResource ToolButton}" />
+            <Button Content="Clear Finished" Command="{Binding ClearFinishedCommand}" Style="{StaticResource ToolButton}" />
+            <Separator Margin="6,2,12,2" Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
             <Button Content="{Binding StartButtonText}" Command="{Binding StartCommand}" Style="{StaticResource ToolButton}" FontWeight="SemiBold" MinWidth="120" />
             <Button Content="■  Stop" Command="{Binding StopCommand}" Style="{StaticResource ToolButton}" />
         </StackPanel>
@@ -153,43 +158,46 @@
             </Grid>
         </GroupBox>
 
-        <!-- Main area: the file(s) opened in the main window -->
-        <DockPanel>
-            <!-- File picker (only needed when a folder / several files were opened) -->
-            <Grid DockPanel.Dock="Top" Margin="0,0,0,8" Visibility="{Binding HasItems, Converter={StaticResource boolToVisConverter}}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
-                <TextBlock Text="File:" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="SemiBold" />
-                <ComboBox Grid.Column="1" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}" MinWidth="300">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <DockPanel>
-                                <TextBlock DockPanel.Dock="Right" Text="{Binding StatusText}" Opacity="0.7" Margin="16,0,0,0" />
-                                <TextBlock Text="{Binding FileName}" TextTrimming="CharacterEllipsis" />
-                            </DockPanel>
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
-                <TextBlock Grid.Column="2" Text="{Binding PositionText}" VerticalAlignment="Center" Margin="10,0,10,0" Opacity="0.75" />
-                <Button Grid.Column="3" Content="Remove from list" Padding="10,2" Command="{Binding RemoveItemCommand}"
-                        ToolTip="Leave this file out of the remux" />
-            </Grid>
+        <!-- Main area: queue + selected file -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="360" MinWidth="240" />
+                <ColumnDefinition Width="6" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
 
-            <!-- Nothing opened -->
-            <StackPanel DockPanel.Dock="Top" Margin="0,60,0,0" HorizontalAlignment="Center"
-                        Visibility="{Binding HasItems, Converter={StaticResource boolToVisConverter}, ConverterParameter=true}">
-                <TextBlock Text="Open a video file, or a folder of videos, in the main window, then click Remux." FontSize="14" TextAlignment="Center" />
-                <TextBlock Text="(You can also drop video files on this window.)" Opacity="0.6" TextAlignment="Center" Margin="0,4,0,12" />
-                <Button Content="Choose Files…" Command="{Binding AddFilesCommand}" HorizontalAlignment="Center" Padding="14,4" />
-            </StackPanel>
+            <!-- Queue -->
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Queue  (drop videos or a folder here)" Style="{StaticResource SectionHeader}" Margin="0,0,0,4" />
+                <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}" HorizontalContentAlignment="Stretch"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="2,4">
+                                <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding SourcePath}" />
+                                <TextBlock Text="{Binding Summary}" Opacity="0.7" FontSize="11" />
+                                <Grid Margin="0,3,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ProgressBar Value="{Binding Progress}" Maximum="100" Height="6" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{Binding StatusText}" FontSize="11" Margin="8,0,0,0" MinWidth="70" />
+                                </Grid>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent" />
 
             <!-- Selected file -->
-            <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,4,0">
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Padding="4,0,0,0">
                 <Grid>
+                    <TextBlock Text="Select a file in the queue to choose its tracks."
+                               HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.6" Margin="0,80,0,0"
+                               Visibility="{Binding HasSelection, Converter={StaticResource boolToVisConverter}, ConverterParameter=true}" />
 
                     <StackPanel DataContext="{Binding SelectedItem}"
                                 Visibility="{Binding DataContext.HasSelection, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource boolToVisConverter}}"
@@ -197,17 +205,6 @@
 
                         <TextBlock Text="{Binding FileName}" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,2" TextTrimming="CharacterEllipsis" />
                         <TextBlock Text="{Binding SourcePath}" Opacity="0.6" FontSize="11" TextTrimming="CharacterEllipsis" />
-                        <Grid Margin="0,6,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <TextBlock Text="{Binding Summary}" Opacity="0.75" />
-                            <StackPanel Grid.Column="1" Orientation="Horizontal">
-                                <ProgressBar Width="160" Height="8" Maximum="100" Value="{Binding Progress}" VerticalAlignment="Center" />
-                                <TextBlock Text="{Binding StatusText}" Margin="8,0,0,0" MinWidth="80" />
-                            </StackPanel>
-                        </Grid>
 
                         <Border Margin="0,8,0,0" Padding="8" BorderThickness="1" CornerRadius="3" BorderBrush="#888888">
                             <Border.Style>
@@ -288,6 +285,6 @@
                     </StackPanel>
                 </Grid>
             </ScrollViewer>
-        </DockPanel>
+        </Grid>
     </DockPanel>
 </Window>
