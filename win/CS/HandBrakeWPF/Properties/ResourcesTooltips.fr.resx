@@ -169,8 +169,6 @@ Aucun désactive l'anamorphose. Les dimensions de stockage vidéo et les dimensi
 
 Automatique maximise la résolution de stockage tout en préservant le format d'affichage original. Conseillé.
 
-Perte est similaire à Automatique, mais tente de préserver le rapport de format de stockage. Cela peut entraîner une légère perte de résolution de stockage par rapport à Automatique.
-
 Personnalisé permet de définir manuellement tous les paramètres. Utile pour corriger un aspect d'affichage source incorrect et pour les professionnels ayant besoin d'un contrôle avancé en post-production.</value>
   </data>
   <data name="PictureSettingsView_AutoCrop" xml:space="preserve">
@@ -262,13 +260,16 @@ Remplace tous les autres paramètres.</value>
     <value>Active un framerate variable en sortie avec un taux de pic déterminé par le paramétrage du framerate.</value>
   </data>
   <data name="Video_Presets" xml:space="preserve">
-    <value>Ajuste les paramètres de l'encodeur pour privilégier la vitesse d'encodage à l'efficacité de la compression.
+    <value>Ajuste les paramètres de l'encodeur pour effectuer un compromis entre l'efficacité de la compression et la vitesse d'encodage.
 
 Ceci définit vos paramètres d'encodeur par défaut.
 Réglages, profils, niveaux et option avancée seront appliqués à cette opération.
-Vous devez régler cette option sur la vitesse la plus lente que vous puissiez
-supporter, car des réglages plus lents entraîneront une meilleure qualité ou
-des fichiers plus petits.</value>
+Vous devriez régler cette option sur la vitesse la plus lente que vous puissiez
+supporter, car meilleure est la qualité et/ou
+plus petit est le fichier final.
+
+Déplacer le curseur vers la droite pour augmenter la compression au détriment de la vitesse d'encodage,
+ou vers la gauche pour priviliégier la vitesse d'encodage par rapport à l'efficacité de la compression.</value>
   </data>
   <data name="Video_Profile" xml:space="preserve">
     <value>Définit et assure la conformité avec le profil spécifié.
@@ -559,5 +560,17 @@ Le débit variera d'une source à une autre.</value>
   </data>
   <data name="Options_RemovePunctuation" xml:space="preserve">
     <value>Tiret (-), Point (.) et Virgule (,)</value>
+  </data>
+  <data name="PictureSettingsView_OptimalSize" xml:space="preserve">
+    <value>Utilise la plus grande résolution permise par les réglages ci-dessus</value>
+  </data>
+  <data name="PictureSettingsView_AllowUpscaling" xml:space="preserve">
+    <value>Si non autorisé, le redimensionnement n'ira pas au-delà des dimensions d'origine.</value>
+  </data>
+  <data name="PictureSettingsView_AutomaticKeepAR" xml:space="preserve">
+    <value>Changer la dimension d'affichage va déformer la vidéo</value>
+  </data>
+  <data name="Video_ColourRange" xml:space="preserve">
+    <value>Plage de couleurs. Détermine les valeurs du noir et du blanc de référence. Réglez sur "limité" pour maximiser la compatibilité.</value>
   </data>
 </root>

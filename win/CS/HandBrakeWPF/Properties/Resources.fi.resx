@@ -198,10 +198,10 @@ MA 02110-1301, USA.
     <value>Oletko varma?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>ReBrake</value>
+    <value>HandBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>ReBrake koodaa jo.</value>
+    <value>HandBrake koodaa jo.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Jonossa on töitä, joilla on sama kohdesijainti. Valitse tälle työlle toinen sijainti.
@@ -370,12 +370,12 @@ Jos jatkat, kuvaan polttamattomat tekstitykset menetetään.</value>
     <value>Kelvollisia lähteitä tai nimikkeitä ei löytynyt.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>ReBrake ei kykene koodaamaan valittua lähdettä, koska se ei löytänyt siitä koodattavaksi kelvollisia nimekkeitä. Tämä voi johtuu seuraavista syistä:
+    <value>HandBrake ei kykene koodaamaan valittua lähdettä, koska se ei löytänyt siitä koodattavaksi kelvollisia nimekkeitä. Tämä voi johtuu seuraavista syistä:
 
 – Kunkin lähdenimekkeen kesto on alle ”Asetukset &gt; Lisäasetukset” -kohdassa anneetun ”Nimekkeen vähimmäiskesto” -arvon.
-– Lähdetiedosto ei ole kelvollinen videotiedosto ja on muotoa, jota ReBrake ei tue.
+– Lähdetiedosto ei ole kelvollinen videotiedosto ja on muotoa, jota HandBrake ei tue.
 – Tiedostoon ei ole lukuoikeuksia tai toinen sovellus on lukinnut sen.
-– Lähde on kopio- tai DRM-suojattu. Huomaa, ettei ReBrake tue kopiosuojausten poistamista.
+– Lähde on kopio- tai DRM-suojattu. Huomaa, ettei HandBrake tue kopiosuojausten poistamista.
 
 Lisätietoa voi löytyä toimintalokista.</value>
   </data>
@@ -446,11 +446,7 @@ Lisätietoa voi löytyä toimintalokista.</value>
     <value>Sattui tuntematon virhe.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>Uusi päivitys on saatavilla! Katso julkaisutiedot verkkosivustolta.</value>
-  </data>
-  <data name="OptionsViewModel_64bitAvailable" xml:space="preserve">
-    <value>Järjestelmä tukee HandBraken 64-bittistä versiota! Se parantaa suorituskykyä ja vakautta tähän 32-bittiseen versioon verrattuna.
-    Tarkista julkaisutiedot verkkosivustolta.</value>
+    <value>Nyt on saatavilla HandBrake {0}! Lue sivustolta  julkaisutiedot.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>Uusia päivityksiä ei juuri nyt ole.</value>
@@ -700,7 +696,7 @@ Haluatko jatkaa?</value>
     <value>Tiedosto voi olla vioittunut tai vanhemmasta, epäyhteensopivasta HandBraken versiosta.</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>ReBrake koodaa jo tiedostoa.</value>
+    <value>HandBrake koodaa jo tiedostoa.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Pysäytä nykyinen koodaus. Jos ongelma toistuu, käynnistä HandBrake uudelleen.</value>
@@ -1042,7 +1038,7 @@ Vihje: Tiedoston korvaamista voi hallita asetuksista.</value>
     <value>Esikatselu</value>
   </data>
   <data name="MainView_ProgressStatusWithTask" xml:space="preserve">
-    <value>Koodataan: {0}, {1:00.00} %, aikaa jäljellä: {2}, {3}</value>
+    <value>{0}, {1:00.00} %, aikaa jäljellä: {2}</value>
   </data>
   <data name="MainView_Range" xml:space="preserve">
     <value>Alue:</value>
@@ -1147,7 +1143,7 @@ Vihje: Tiedoston korvaamista voi hallita asetuksista.</value>
     <value>Tyhjennä 7 päivää vanhemmat lokit</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Tietoa ReBrakestä</value>
+    <value>Tietoa HandBrakestä</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Lisäasetukset</value>
@@ -1445,7 +1441,7 @@ VLC ja MPC-HC ovat tuettuja, muut toistimet voivat toimia, mutta sitä ei ole va
     <value>Kuva-asetukset:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Lopeta ReBrake</value>
+    <value>Lopeta HandBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Yritä kaikkia töitä uudelleen</value>
@@ -1648,6 +1644,9 @@ VLC ja MPC-HC ovat tuettuja, muut toistimet voivat toimia, mutta sitä ei ole va
   <data name="VideoView_Codec" xml:space="preserve">
     <value>Videokoodaaja:</value>
   </data>
+  <data name="VideoView_ColourRange" xml:space="preserve">
+    <value>Värialue:</value>
+  </data>
   <data name="VideoView_ConstantFramerate" xml:space="preserve">
     <value>Vakiokuvanopeus</value>
   </data>
@@ -1700,7 +1699,7 @@ VLC ja MPC-HC ovat tuettuja, muut toistimet voivat toimia, mutta sitä ei ole va
     <value>Käytä järjestelmän kieltä</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Tietoa ReBrakestä</value>
+    <value>Tietoa HandBrakestä</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Tai pudota tähän tiedosto tai tiedostoja…</value>
@@ -2138,7 +2137,7 @@ Sikäli kuin mahdollista, on tuotu käyttäjän esiasetukset.</value>
     <value>Saatavilla on uusi versio!</value>
   </data>
   <data name="About_Copyright" xml:space="preserve">
-    <value>Tekijänoikeudet © 2003–2004 HandBrake-työryhmä</value>
+    <value>Tekijänoikeudet © 2003–2026 HandBraken työryhmä</value>
   </data>
   <data name="Options_LowBatteryLevel" xml:space="preserve">
     <value>Akkutehon ollessa vähissä:</value>
@@ -2206,16 +2205,16 @@ Valitse toinen esiasetus.</value>
     <value>Mukautettu (ei rajoitettu)</value>
   </data>
   <data name="PaddingMode_Fill" xml:space="preserve">
-    <value>Täysi (Surround)</value>
+    <value>Leveys ja korkeus</value>
   </data>
   <data name="PaddingMode_Height" xml:space="preserve">
-    <value>Korkeus (Pillarbox)</value>
+    <value>Korkeus (laatikko)</value>
   </data>
   <data name="PaddingMode_None" xml:space="preserve">
     <value>Ei mitään</value>
   </data>
   <data name="PaddingMode_Width" xml:space="preserve">
-    <value>Leveys (Letterbox)</value>
+    <value>Leveys (pylväs)</value>
   </data>
   <data name="PictureSettingsView_Padding" xml:space="preserve">
     <value>Täyte:</value>
@@ -2270,9 +2269,6 @@ Valitse toinen esiasetus.</value>
   </data>
   <data name="PictureSettingsResLimitModes_none" xml:space="preserve">
     <value>Ei mitään</value>
-  </data>
-  <data name="PresetManger_Title" xml:space="preserve">
-    <value>Esiasetusten hallinta</value>
   </data>
   <data name="ManagePresetView_DeleteBuiltIn" xml:space="preserve">
     <value>Poista sisään rakennetut esiasetukset</value>
@@ -2460,9 +2456,8 @@ Valinnan voi muuttaa milloin vain kohdasta Asetukset → Yleisasetukset → Etsi
     <value>Etsitäänkö päivityksiä?</value>
   </data>
   <data name="OptionsViewModel_UpdateNotice" xml:space="preserve">
-    <value>Ennen päivittämistä:
-– Varmista, ettei jonossa ole odottavia koodauksia.
-– Varmuuskopioi tai tee muistiinpanot mahdollisista mukautetuista esiasetuksista, koska ne eivät välttämättä sovi yhteen uudempien versioiden kanssa.</value>
+    <value>– Varmista, ettei jonossa on odottavia koodauksia.
+– Varmuuskopioi tai muuten talleta mukauttamasi esiasetukset, koska ne eivät välttämättä sovi täysin yhteen uudempien versioiden kanssa.</value>
   </data>
   <data name="Preset_Default" xml:space="preserve">
     <value>(Oletus)</value>
@@ -2547,10 +2542,10 @@ Valinnan voi muuttaa milloin vain kohdasta Asetukset → Yleisasetukset → Etsi
 Vain nykyisen version jonotiedostoja tuetaan.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>ReBrake-koodauksesi on valmis!</value>
+    <value>HandBrake-koodauksesi on valmis!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>ReBrake-jonosi on valmis!</value>
+    <value>HandBrake-jonosi on valmis!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Tämä poistaa käytöstä myös näytä ikkunat -tehtäväpalkki-ilmoitusten valinnat ”Kun valmista” -välilehdeltä. Ota ne uudelleen käyttöön, jos haluat aktivoida piirteen uudelleen.</value>
@@ -2616,7 +2611,7 @@ Vain nykyisen version jonotiedostoja tuetaan.</value>
     <value>Suosii monien mediamoottorien käyttöä yksittäisen koodauksen nopeuttamiseksi, jos sitä tuetaan. Poista käytöstä, jos haluat käyttää useampien rinnakkaisten koodausten kuorman tasapainotusta mediamoottorien välillä.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Avaa ReBrake</value>
+    <value>Avaa HandBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Laitteistokoodaustuki on poistettu käytöstä, koska se on tavallinen syy käynnistysvaikeuksiin.
@@ -2626,13 +2621,13 @@ Vain nykyisen version jonotiedostoja tuetaan.</value>
 Laitteistokoodaustuen voi ottaa uudelleen käyttöön asetuksista.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>ReBrake ei kyennyt käynnistymään.</value>
+    <value>HandBrake ei kyennyt käynnistymään.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Käynnistä vikasietotilassa</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Käynnistä ReBrake uudelleen.</value>
+    <value>Käynnistä HandBrake uudelleen.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Vientijonon tilastotiedot (CSV)</value>
@@ -2844,7 +2839,7 @@ Usean rinnakkaisen koodauksen voi ottaa käyttöön asetuksella ”Prosessien er
     <value>Aloita myöhemmin</value>
   </data>
   <data name="QueueView_QueueStartTime" xml:space="preserve">
-    <value>Jonon aloitusaika:</value>
+    <value>Jono alkaa automaattisesti:</value>
   </data>
   <data name="QueueView_EncodeShutdown" xml:space="preserve">
     <value>Lopetetaan koodausta…</value>
@@ -2920,5 +2915,133 @@ Usean rinnakkaisen koodauksen voi ottaa käyttöön asetuksella ”Prosessien er
   </data>
   <data name="Options_MaxTitleScanDuration" xml:space="preserve">
     <value>DVD- ja Bluray-otsakkeiden enimmäiskesto sekunteina. Pidemmät otsakkeet ohitetaan:</value>
+  </data>
+  <data name="DefaultRangeMode_Chapters" xml:space="preserve">
+    <value>Luvut</value>
+  </data>
+  <data name="DefaultRangeMode_Seconds" xml:space="preserve">
+    <value>Sekunnit</value>
+  </data>
+  <data name="DefaultRangeMode_Frames" xml:space="preserve">
+    <value>Kuvat</value>
+  </data>
+  <data name="Options_RangeModeSelection" xml:space="preserve">
+    <value>Otsikkojen oletusaluetila:</value>
+  </data>
+  <data name="WhenDone_CustomAction" xml:space="preserve">
+    <value>Mukautettu toiminto</value>
+  </data>
+  <data name="OptionsView_CustomActionConfig" xml:space="preserve">
+    <value>”Mukautetun toiminnon” asetukset:</value>
+  </data>
+  <data name="MainView_OpenAutonamePreferences" xml:space="preserve">
+    <value>Avaa automaattinimeämisen valinnat</value>
+  </data>
+  <data name="Options_RunAction" xml:space="preserve">
+    <value>Suorita skripti tai ohjelmatiedosto:</value>
+  </data>
+  <data name="OptionsViewModel_PortableMode" xml:space="preserve">
+    <value>HandBrake on asetettu siirrettävään tilaan. Päivittääksesi siirrettävän asennuksen lataa sivustolta viimeisin päivitys.</value>
+  </data>
+  <data name="MetaData_Add" xml:space="preserve">
+    <value>Lisää rivi</value>
+  </data>
+  <data name="MainView_DebugMenu" xml:space="preserve">
+    <value>Vianjäljitysvalikko</value>
+  </data>
+  <data name="MainView_DebugExportData" xml:space="preserve">
+    <value>Vie vianjäljitystiedosto (JSON)</value>
+  </data>
+  <data name="MainView_DebugImportData" xml:space="preserve">
+    <value>Tuo vianjäljitystiedosto (JSON)</value>
+  </data>
+  <data name="MainView_DebugQualitySweep" xml:space="preserve">
+    <value>Lisää jonoon – laatupyyhkäisy</value>
+  </data>
+  <data name="LogView_ChooseLogFile" xml:space="preserve">
+    <value>Valitse lokitiedosto:</value>
+  </data>
+  <data name="LogView_AutoScrolling" xml:space="preserve">
+    <value>Automaattivieritys</value>
+  </data>
+  <data name="LogLevel_Minimised" xml:space="preserve">
+    <value>Pienennetty</value>
+  </data>
+  <data name="LogLevel_Standard" xml:space="preserve">
+    <value>Vakio</value>
+  </data>
+  <data name="LogLevel_Extended" xml:space="preserve">
+    <value>Laajennettu</value>
+  </data>
+  <data name="QueueView_CancelDelayStart" xml:space="preserve">
+    <value>Peru viive</value>
+  </data>
+  <data name="QueueView_StartQueueNow" xml:space="preserve">
+    <value>Aloita jono (välittömästi)</value>
+  </data>
+  <data name="AudioTrackNaming_None" xml:space="preserve">
+    <value>Ei mitään</value>
+  </data>
+  <data name="AudioTrackNaming_Unnamed" xml:space="preserve">
+    <value>Vain nimettömät</value>
+  </data>
+  <data name="AudioTrackNaming_All" xml:space="preserve">
+    <value>Kaikki raidat</value>
+  </data>
+  <data name="AudioDefaultsView_NamingBehaviour" xml:space="preserve">
+    <value>Raitojen nimeämisen toiminta:</value>
+  </data>
+  <data name="AudioDefaultsView_AutoNaming" xml:space="preserve">
+    <value>Automaattinimeäminen:</value>
+  </data>
+  <data name="AudioDefaultsView_PassthruTrackNames" xml:space="preserve">
+    <value>Läpipäästä raitojen nimet</value>
+  </data>
+  <data name="SubtitlesDefaultsView_PassthruTrackName" xml:space="preserve">
+    <value>Läpipäästä raitojen nimet</value>
+  </data>
+  <data name="VideoColourRange_SameAsSource" xml:space="preserve">
+    <value>Sama kuin lähteessä</value>
+  </data>
+  <data name="VideoColourRange_Full" xml:space="preserve">
+    <value>Täysi</value>
+  </data>
+  <data name="VideoColourRange_Limited" xml:space="preserve">
+    <value>Rajoitettu</value>
+  </data>
+  <data name="DarkTheme_Modern" xml:space="preserve">
+    <value>Nykyaikainen</value>
+  </data>
+  <data name="Options_BeforeUpdating" xml:space="preserve">
+    <value>Ennen päivittämistä</value>
+  </data>
+  <data name="Options_UpdateNotComplete" xml:space="preserve">
+    <value>Päivitysasennus peruttiin.</value>
+  </data>
+  <data name="AboutView_ReleaseNotes" xml:space="preserve">
+    <value>Julkaisutiedot</value>
+  </data>
+  <data name="Options_ReleaseNotesDesc" xml:space="preserve">
+    <value>HandBraken viimeisimmistä muutoksista löytää lisätietoa:</value>
+  </data>
+  <data name="PresetUiType_Menu" xml:space="preserve">
+    <value>valikkona</value>
+  </data>
+  <data name="PresetUiType_Overlay" xml:space="preserve">
+    <value>peittokuvana</value>
+  </data>
+  <data name="OptionsView_PresetUiType" xml:space="preserve">
+    <value>Näytä työkalurivin esiasetusten ponnahdusvalikko:</value>
+  </data>
+  <data name="QueueViewModel_CancelErrorWillBeCleared" xml:space="preserve">
+    <value>Jonossa on töitä, joiden tilana on ”peruttu” tai ”virhe”. Nämä poistetaan jonon käynnistyessä.
+
+Haluatko jatkaa?</value>
+  </data>
+  <data name="QueueView_ExportSelected" xml:space="preserve">
+    <value>Vie jono (valitut)</value>
+  </data>
+  <data name="VideoView_SameAsSource" xml:space="preserve">
+    <value>Sama kuin lähteessä</value>
   </data>
 </root>

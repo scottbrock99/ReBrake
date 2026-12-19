@@ -163,15 +163,13 @@ HQDN3D es un filtro de paso bajo adaptativo, más rápido que NLMeans, pero meno
 Los orígenes de Blu-ray y DVD a menudo tienen múltiples títulos, el más largo de los cuales es por lo general el principal.</value>
   </data>
   <data name="PictureSettingsView_Anamorphic" xml:space="preserve">
-    <value>Anamorfico permite dimensiones de almacenamiento arbitrarias al tiempo que conserva el aspecto original durante la reproducción.
+    <value>La opción anamórfica permite dimensiones de almacenamiento arbitrarias, conservando la relación de aspecto original durante la reproducción.
 
-Ninguno desactiva anamórfico. Las dimensiones de almacenamiento de video y las dimensiones de la pantalla serán idénticas. Solo es útil para la compatibilidad con ciertos dispositivos heredados.
+"Ninguno" desactiva la opción anamórfica. Las dimensiones de almacenamiento de vídeo y de visualización serán idénticas. Solo es útil para la compatibilidad con ciertos dispositivos antiguos.
 
-Automático maximiza la resolución de almacenamiento al tiempo que conserva la relación de aspecto de la pantalla original. Recomendado.
+La opción automática maximiza la resolución de almacenamiento, conservando la relación de aspecto original de la pantalla. Recomendado.
 
-Loose es similar a Auto, pero intenta preservar la relación de aspecto de almacenamiento. Esto puede resultar en una ligera pérdida de resolución de almacenamiento en comparación con Auto.
-
-Personalizado permite configurar manualmente todos los parámetros. Útil para corregir un aspecto de visualización de fuente incorrecto y para profesionales que necesitan un control avanzado en posproducción.</value>
+La opción personalizada permite configurar manualmente todos los parámetros. Útil para corregir una relación de aspecto incorrecta de la fuente de visualización y para profesionales que necesitan un control avanzado en la post-producción.</value>
   </data>
   <data name="PictureSettingsView_AutoCrop" xml:space="preserve">
     <value>Recortar automáticamente los bordes negros alrededor del video.</value>
@@ -263,12 +261,13 @@ Anula todas las demás configuraciones.</value>
     <value>Permite la salida de velocidad de fotogramas variable con una velocidad máxima determinada por la configuración de velocidad de fotogramas.</value>
   </data>
   <data name="Video_Presets" xml:space="preserve">
-    <value>Ajusta la configuración del codificador para compensar la eficiencia de compresión con la velocidad de codificación.
+    <value>Ajusta la configuración del codificador para equilibrar la eficiencia de la compresión con la velocidad de codificación.
 
 Esto establece la configuración predeterminada del codificador.
-Las melodías, los perfiles, los niveles y la cadena de opciones avanzadas se aplicarán a esto.
-En general, debe configurar esta opción lo más lento posible, ya que una configuración
-más lenta dará como resultado una mejor calidad o archivos más pequeños.</value>
+Se aplicarán ajustes, perfiles, niveles y la cadena de opciones avanzadas.
+Generalmente, debería configurar esta opción al mínimo, ya que una configuración más lenta resultará en una mejor calidad o archivos más pequeños.
+
+Ajuste el control deslizante hacia la derecha para aumentar la eficiencia de la compresión a expensas de la velocidad de codificación, o hacia la izquierda para aumentar la velocidad de codificación a expensas de la eficiencia de la compresión.</value>
   </data>
   <data name="Video_Profile" xml:space="preserve">
     <value>Establece y garantiza el cumplimiento del perfil especificado.
@@ -542,9 +541,9 @@ Tenga en cuenta que puede haber imperfecciones en el diseño de la interfaz de u
   </data>
   <data name="AudioView_Quality" xml:space="preserve">
     <value>Establezca un nivel de calidad específico para el audio.
-1 es la calidad más baja y 5 es la más alta.
+Cuanto mayor sea el valor, mayor será la calidad.
 
-La tasa de bits varía de una fuente a otra.</value>
+La tasa de bits varía según la fuente.</value>
   </data>
   <data name="OptionsView_DestinationReplacementOptions" xml:space="preserve">
     <value>Los siguientes elementos se pueden usar de forma individual o en conjunto para crear una ruta de destino
@@ -558,5 +557,17 @@ La tasa de bits varía de una fuente a otra.</value>
   </data>
   <data name="Options_RemovePunctuation" xml:space="preserve">
     <value>Guión (-), punto (.) y coma (,)</value>
+  </data>
+  <data name="PictureSettingsView_OptimalSize" xml:space="preserve">
+    <value>Use la resolución más alta permitida por la configuración anterior</value>
+  </data>
+  <data name="PictureSettingsView_AllowUpscaling" xml:space="preserve">
+    <value>Si no está activado, las dimensiones escaladas se limitarán a las dimensiones de origen.</value>
+  </data>
+  <data name="PictureSettingsView_AutomaticKeepAR" xml:space="preserve">
+    <value>Cambiar el tamaño de la pantalla estirará el vídeo</value>
+  </data>
+  <data name="Video_ColourRange" xml:space="preserve">
+    <value>Gama de colores. Determina los valores de referencia en blanco y negro. Limitar para maximizar la compatibilidad.</value>
   </data>
 </root>

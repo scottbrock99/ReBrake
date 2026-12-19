@@ -1,6 +1,6 @@
 /* hbffmpeg.c
 
-   Copyright (c) 2003-2024 HandBrake Team
+   Copyright (c) 2003-2026 HandBrake Team
    This file is part of the HandBrake source code
    Homepage: <http://handbrake.fr/>.
    It may be used under the terms of the GNU General Public License v2.
@@ -9,6 +9,7 @@
 
 #include "handbrake/handbrake.h"
 #include "handbrake/hbffmpeg.h"
+#include "libavutil/cpu.h"
 
 static int get_frame_type(int type)
 {
@@ -251,19 +252,9 @@ hb_buffer_t * hb_avframe_to_video_buffer(AVFrame *frame, AVRational time_base)
     int pp;
     for (pp = 0; pp <= buf->f.max_plane; pp++)
     {
-        int yy;
-        int stride    = buf->plane[pp].stride;
-        int height    = buf->plane[pp].height;
-        int linesize  = frame->linesize[pp];
-        int size = linesize < stride ? ABS(linesize) : stride;
-        uint8_t * dst = buf->plane[pp].data;
-        uint8_t * src = frame->data[pp];
-        for (yy = 0; yy < height; yy++)
-        {
-            memcpy(dst, src, size);
-            dst += stride;
-            src += linesize;
-        }
+        hb_image_copy_plane(buf->plane[pp].data, frame->data[pp],
+                            buf->plane[pp].stride, frame->linesize[pp],
+                            buf->plane[pp].height);
     }
     for (int i = 0; i < frame->nb_side_data; i++)
     {
@@ -680,8 +671,24 @@ hb_dovi_conf_t hb_dovi_ff_to_hb(AVDOVIDecoderConfigurationRecord dovi)
     return hb_dovi;
 }
 
+int hb_ff_mixdown_ch_xlat(AVChannelLayout *channel_layout, int hb_mixdown, int *downmix_mode)
+{
+    uint64_t layout = hb_ff_mixdown_xlat(hb_mixdown, downmix_mode);
+    return av_channel_layout_from_mask(channel_layout, layout);
+}
+
 uint64_t hb_ff_mixdown_xlat(int hb_mixdown, int *downmix_mode)
 {
+    /*
+     * When choosing a target layout with either side or back channels,
+     * always pick the variant with side channels for downmix purposes.
+     *
+     * For some encoders, we may need to remap the layout to the back variant
+     * before sending samples to the encoder, but doing it earlier (e.g. here)
+     * could result in a sub-optimal downmix (where regular surround channels
+     * are attenuated and then mixed into the rear surround channels, instead
+     * of the reverse).
+     */
     uint64_t ff_layout = 0;
     int mode = AV_MATRIX_ENCODING_NONE;
     switch (hb_mixdown)
@@ -723,9 +730,7 @@ uint64_t hb_ff_mixdown_xlat(int hb_mixdown, int *downmix_mode)
             break;
 
         case HB_AMIXDOWN_5_2_LFE:
-            ff_layout = (AV_CH_LAYOUT_5POINT1_BACK|
-                         AV_CH_FRONT_LEFT_OF_CENTER|
-                         AV_CH_FRONT_RIGHT_OF_CENTER);
+            ff_layout = AV_CH_LAYOUT_7POINT1_WIDE;
             break;
 
         default:
@@ -793,6 +798,13 @@ int hb_av_can_use_zscale(enum AVPixelFormat pix_fmt,
 {
 
 #if defined (__aarch64__) && defined(_WIN32)
+    {
+        return 0;
+    }
+#endif
+
+#if ARCH_X86_64 || ARCH_X86_32
+    if ((av_get_cpu_flags() & AV_CPU_FLAG_AVX2) == 0)
     {
         return 0;
     }

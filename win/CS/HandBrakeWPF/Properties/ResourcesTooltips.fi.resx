@@ -163,15 +163,13 @@ HQDN3D on mukautuva matalapäästäsuodatin, joka on NLMeansiä nopeampi mutta h
 Bluray- ja DVD-lähteissä on usein useampia nimikkeitä, joista varsinainen elokuva on tyypillisesti pisin.</value>
   </data>
   <data name="PictureSettingsView_Anamorphic" xml:space="preserve">
-    <value>Anamorfinen mahdollistaa mielivaltaisen tallennusmitan säilyttäen alkuperäisen kuvakulman toiston aikana.
+    <value>Anamorfia mahdollistaa mielivaltaiset toistotalletusmitat mutta säästää alkuperäisen kuvasuhteen.
 
-None poistaa anamorfisuuden käytöstä. Videon tallennusmitat ja näyttömitat ovat identtiset. Hyödyllinen vain yhteensopivuuden kannalta tiettyjen vanhojen laitteiden kanssa.
+”Ei mitään” poistaa anamorfian käytöstä. Videon talletus- ja näyttömitat ovat samat. Tästä on hyötyä vain yhteensopivuussyistä tiettyjen vanhojen laitteiden kanssa.
 
-Automaattinen maksimoi tallennustarkkuuden säilyttäen alkuperäisen kuvasuhteen. Suositellaan.
+”Automaattinen” maksimoi talletustarkkuuden mutta säästää alkuperäisen näyttökuvasuhteen. Suositeltu asetus.
 
-Loose on samanlainen kuin Auto, mutta yrittää säilyttää tallennuksen kuvasuhteen. Tämä voi johtaa pieneen tallennustarkkuuden menetykseen verrattuna Automaattiseen.
-
-Mukautettu mahdollistaa kaikkien parametrien asettamisen manuaalisesti. Hyödyllinen, kun korjataan väärää lähteen kuvasuhdetta ja kun ammattilaiset tarvitsevat edistynyttä ohjausta jälkituotannossa.</value>
+”Mukautettu” mahdollistaa kaikkien parametrien säätämisen. Avuksi korjattaessa virheellistä lähdekuvasuhdetta tai ammattilaisille, jotka jälkituotannossa vaativat täsmäsäätöä.</value>
   </data>
   <data name="PictureSettingsView_AutoCrop" xml:space="preserve">
     <value>Rajaa automaattisesti mustat reunat videon laidoilta.</value>
@@ -263,12 +261,15 @@ Ohittaa kaikki muut asetukset.</value>
     <value>Ottaa käyttöön vaihtelevan kuvanopeuden tulosteen, jonka huippunopeuden määrittää kuvanopeusasetus.</value>
   </data>
   <data name="Video_Presets" xml:space="preserve">
-    <value>Säätää kooderin asetuksia pakkaustehokkuuden ja koodausnopeuden tasapainottamiseksi.
+    <value>Säätää koodausasetuksia tasapainottaakseen suorituskykyä ja koodausnopeutta.
 
-Tämä määrittää kooderin oletusasetukset.
-Tähän sovelletaan virityksiä, profiileja, tasoja ja lisäasetusten merkkijonoa.
-Tämä asetus kannattaa yleensä asettaa hitaimmaksi, koska
-hitaammat asetukset johtavat parempaan laatuun tai pienempiin tiedostoihin.</value>
+Tämä asettaa koodauksen oletusasetukset.
+Säädöt, profiilit, tasot ja lisävalintajonot mukautuvat tähän arvoon.
+Yleisesti tulisi valita hitain asetus, jota siedät, koska hitaammat asetukset yleensä
+tuottavat parempaa laatua tai pienempiä tiedostoja.
+
+Lisää pakkaustehokkuutta koodausnopeuden kustannuksella vetämällä liukusäädintä oikealle,
+tai vedä vasemmalle nopeuttaaksesi koodausta pakkaustehokkuuden kustannuksella.</value>
   </data>
   <data name="Video_Profile" xml:space="preserve">
     <value>Asettaa ja varmistaa yhteensopivuuden annetun profiilin kanssa.
@@ -543,8 +544,8 @@ Kaikki laittomat polkumerkit poistetaan automaattisesti.</value>
 Huomaa, että käyttöliittymäasettelussa voi olla virheitä näitä tapoja käytettäessä. Kielittäin voi kokeilla kumpaakin tapaa parhaan löytämiseksi.</value>
   </data>
   <data name="AudioView_Quality" xml:space="preserve">
-    <value>Tavoittele tiettyä äänen laatutasoa.
-1 on heikoin ja 5 paras laatu.
+    <value>Tavoittele äänelle määrätasoa.
+Suuremmat arvot tarkoittavat parempaa laatua.
 
 Bittinopeus vaihtelee lähteittäin.</value>
   </data>
@@ -561,5 +562,17 @@ Bittinopeus vaihtelee lähteittäin.</value>
   </data>
   <data name="Options_RemovePunctuation" xml:space="preserve">
     <value>Viiva (-), piste (.) ja pilkku (,)</value>
+  </data>
+  <data name="PictureSettingsView_OptimalSize" xml:space="preserve">
+    <value>Käytä suurinta yllä olevien asetusten sallimaa tarkkuutta</value>
+  </data>
+  <data name="PictureSettingsView_AllowUpscaling" xml:space="preserve">
+    <value>Ellei ole käytössä, mittojen skaalaus rajoittuu lähteen mittoihin.</value>
+  </data>
+  <data name="PictureSettingsView_AutomaticKeepAR" xml:space="preserve">
+    <value>Näytön koon muuttaminen venyttää videota</value>
+  </data>
+  <data name="Video_ColourRange" xml:space="preserve">
+    <value>Väriala. Määrittää mustan ja valkoisen viitearvot. Yhteensopivuuden maksimoimiseksi aseta arvo ”rajoitettu”.</value>
   </data>
 </root>

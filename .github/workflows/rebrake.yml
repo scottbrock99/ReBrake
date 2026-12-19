@@ -1,0 +1,280 @@
+# ReBrake: weekly check for new HandBrake / FFmpeg releases, rebuild, and publish a GitHub release.
+#
+# - Runs every Monday, or by hand: Actions > "ReBrake update & release" > Run workflow.
+# - New HandBrake version: ReBrake's changes are re-applied to it as one "Update to HandBrake X" commit.
+#   If they don't apply cleanly, an issue is opened instead and nothing is released.
+# - Version bump (semver): new HandBrake major/minor -> ReBrake minor; HandBrake patch or FFmpeg -> ReBrake patch.
+# - Run by hand with "Release the current version" ticked to (re)build and publish the version in versions.json.
+
+name: ReBrake update & release
+
+on:
+  schedule:
+    - cron: '23 9 * * 1'   # Mondays 09:23 UTC
+  workflow_dispatch:
+    inputs:
+      release_current:
+        description: 'Release the current version (no update check)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: rebrake-release
+  cancel-in-progress: false
+
+env:
+  VERSIONS: win/CS/ReBrake/versions.json
+  INFO_CS: win/CS/HandBrakeWPF/Services/ReBrake/ReBrakeInfo.cs
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      release: ${{ steps.decide.outputs.release }}
+      tag: ${{ steps.decide.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
+
+      - name: Look up latest HandBrake and FFmpeg
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          hb=$(gh api repos/HandBrake/HandBrake/releases/latest --jq .tag_name)
+          ff=$(gh api repos/GyanD/codexffmpeg/releases/latest --jq .tag_name)
+          echo "Latest HandBrake: $hb   Latest FFmpeg: $ff"
+          echo "hb=$hb" >> "$GITHUB_OUTPUT"
+          echo "ff=$ff" >> "$GITHUB_OUTPUT"
+
+      - name: Decide what to do
+        id: decide
+        env:
+          LATEST_HB: ${{ steps.latest.outputs.hb }}
+          LATEST_FF: ${{ steps.latest.outputs.ff }}
+          RELEASE_CURRENT: ${{ github.event.inputs.release_current || 'false' }}
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          v = json.load(open(os.environ["VERSIONS"]))
+          cur_hb, cur_ff, cur_rb = v["handbrake"], v["ffmpeg"], v["rebrake"]
+          new_hb, new_ff = os.environ["LATEST_HB"], os.environ["LATEST_FF"]
+          def parts(s):
+              p = [int(x) for x in s.split(".")[:3] if x.isdigit()]
+              return (p + [0, 0, 0])[:3]
+          ma, mi, pa = parts(cur_rb)
+          hb_changed = parts(new_hb) > parts(cur_hb)
+          ff_changed = parts(new_ff) > parts(cur_ff)
+          if os.environ["RELEASE_CURRENT"] == "true":
+              action, nv = "release", cur_rb
+          elif hb_changed and parts(new_hb)[:2] != parts(cur_hb)[:2]:
+              action, nv = "update", f"{ma}.{mi+1}.0"
+          elif hb_changed or ff_changed:
+              action, nv = "update", f"{ma}.{mi}.{pa+1}"
+          else:
+              action, nv = "none", cur_rb
+          out = {
+              "action": action, "new_version": nv,
+              "hb_changed": str(hb_changed).lower(), "ff_changed": str(ff_changed).lower(),
+              "cur_hb": cur_hb, "new_hb": new_hb if hb_changed else cur_hb,
+              "new_ff": new_ff if ff_changed else cur_ff,
+          }
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              for k, val in out.items():
+                  f.write(f"{k}={val}\n")
+              f.write(f"release={'true' if action != 'none' else 'false'}\n")
+              f.write(f"tag=v{nv}\n")
+          print(out)
+          EOF
+
+      - name: Re-apply ReBrake to the new HandBrake version
+        if: steps.decide.outputs.action == 'update' && steps.decide.outputs.hb_changed == 'true'
+        env:
+          OLD_HB: ${{ steps.decide.outputs.cur_hb }}
+          NEW_HB: ${{ steps.decide.outputs.new_hb }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/HandBrake/HandBrake.git
+          git fetch --no-tags --depth=1 upstream "refs/tags/$OLD_HB:refs/tags/$OLD_HB" "refs/tags/$NEW_HB:refs/tags/$NEW_HB"
+
+          # ReBrake's changes = everything that differs from the old HandBrake release (automation folder excluded).
+          git diff --binary "$OLD_HB" HEAD -- . ':(exclude).github' > /tmp/rebrake.patch
+          echo "ReBrake patch: $(wc -l < /tmp/rebrake.patch) lines"
+
+          # Build the new tree in a scratch index: new HandBrake release + this repo's .github + ReBrake's changes.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/update.idx"
+          git read-tree "$NEW_HB"
+          git rm -r -q --cached --ignore-unmatch .github
+          git ls-tree -r HEAD .github | git update-index --index-info
+          if ! git apply --3way --cached /tmp/rebrake.patch 2> /tmp/apply.err; then
+            cat /tmp/apply.err
+            grep -oE "patch to '[^']+' with conflicts|patch failed: [^:]+" /tmp/apply.err | sed -E "s/patch to '([^']+)' with conflicts/\1/; s/patch failed: //" | sort -u > /tmp/conflicts.txt
+            echo "CONFLICT=1" >> "$GITHUB_ENV"
+            exit 1
+          fi
+          tree=$(git write-tree)
+          unset GIT_INDEX_FILE
+
+          # One commit on top of the current branch (not HandBrake's history), so the push never touches .github.
+          commit=$(git commit-tree "$tree" -p HEAD -m "Update to HandBrake $NEW_HB")
+          git reset -q --hard "$commit"
+
+      - name: Open an issue if ReBrake didn't apply cleanly
+        if: failure() && env.CONFLICT == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEW_HB: ${{ steps.decide.outputs.new_hb }}
+        run: |
+          body="HandBrake $NEW_HB is out, but ReBrake's changes didn't apply cleanly to it, so no release was made.
+
+          Files with conflicts:
+          \`\`\`
+          $(cat /tmp/conflicts.txt 2>/dev/null)
+          \`\`\`
+          Ask Claude to \"update ReBrake to HandBrake $NEW_HB\" to fix this by hand."
+          gh issue create --title "Update to HandBrake $NEW_HB needs attention" --body "$body"
+
+      - name: Bump version, commit and tag
+        if: steps.decide.outputs.action == 'update'
+        env:
+          NEW_VERSION: ${{ steps.decide.outputs.new_version }}
+          NEW_HB: ${{ steps.decide.outputs.new_hb }}
+          NEW_FF: ${{ steps.decide.outputs.new_ff }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 - <<'EOF'
+          import json, os, re
+          p = os.environ["VERSIONS"]
+          v = json.load(open(p))
+          v.update(rebrake=os.environ["NEW_VERSION"], handbrake=os.environ["NEW_HB"], ffmpeg=os.environ["NEW_FF"])
+          open(p, "w").write(json.dumps(v, indent=2) + "\n")
+          cs = open(os.environ["INFO_CS"]).read()
+          cs = re.sub(r'public const string Version = "[^"]*";', f'public const string Version = "{os.environ["NEW_VERSION"]}";', cs)
+          open(os.environ["INFO_CS"], "w").write(cs)
+          EOF
+          git add -A .
+          git commit -q -m "ReBrake v$NEW_VERSION: HandBrake $NEW_HB, FFmpeg $NEW_FF"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+          git tag "v$NEW_VERSION"
+          git push origin "v$NEW_VERSION"
+
+  build:
+    needs: check
+    if: needs.check.outputs.release == 'true'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.release_current == 'true' && github.ref_name || needs.check.outputs.tag }}
+
+      - name: Read versions
+        id: v
+        shell: pwsh
+        run: |
+          $v = Get-Content $env:VERSIONS | ConvertFrom-Json
+          $tfm = Select-String -Path win/CS/HandBrakeWPF/HandBrakeWPF.csproj -Pattern '<TargetFramework>net(\d+)\.' | Select-Object -First 1
+          $net = $tfm.Matches[0].Groups[1].Value
+          "rebrake=$($v.rebrake)" >> $env:GITHUB_OUTPUT
+          "handbrake=$($v.handbrake)" >> $env:GITHUB_OUTPUT
+          "ffmpeg=$($v.ffmpeg)" >> $env:GITHUB_OUTPUT
+          "dotnet=$net.0.x" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ steps.v.outputs.dotnet }}
+
+      - name: Apply ReBrake branding
+        run: python win/CS/ReBrake/apply_branding.py
+
+      - name: Build ReBrake
+        shell: pwsh
+        run: |
+          $out = "$env:RUNNER_TEMP\stage\ReBrake"
+          dotnet publish win/CS/HandBrakeWPF/HandBrakeWPF.csproj -c Release -r win-x64 --self-contained true -p:DebugType=none -o $out
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          dotnet publish win/CS/HandBrake.Worker/HandBrake.Worker.csproj -c Release -r win-x64 --self-contained true -p:DebugType=none -o $out
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (-not (Test-Path "$out\ReBrake.exe")) { throw "ReBrake.exe was not produced" }
+
+      - name: Add HandBrake engine and FFmpeg
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $out = "$env:RUNNER_TEMP\stage\ReBrake"
+          $dl = "$env:RUNNER_TEMP\dl"; New-Item -ItemType Directory -Force $dl | Out-Null
+          $hb = "${{ steps.v.outputs.handbrake }}"; $ff = "${{ steps.v.outputs.ffmpeg }}"
+
+          gh release download $hb -R HandBrake/HandBrake -p "HandBrake-$hb-x86_64-Win_GUI.zip" -D $dl
+          Expand-Archive "$dl\HandBrake-$hb-x86_64-Win_GUI.zip" "$dl\hb"
+          Copy-Item (Get-ChildItem "$dl\hb" -Recurse -Filter hb.dll | Select-Object -First 1).FullName $out
+          $doc = Get-ChildItem "$dl\hb" -Recurse -Directory -Filter doc | Select-Object -First 1
+          if ($doc) { Copy-Item $doc.FullName "$out\doc" -Recurse }
+
+          gh release download $ff -R GyanD/codexffmpeg -p "ffmpeg-$ff-essentials_build.zip" -D $dl
+          Expand-Archive "$dl\ffmpeg-$ff-essentials_build.zip" "$dl\ff"
+          New-Item -ItemType Directory -Force "$out\ffmpeg" | Out-Null
+          foreach ($f in "ffmpeg.exe", "ffprobe.exe") { Copy-Item (Get-ChildItem "$dl\ff" -Recurse -Filter $f | Select-Object -First 1).FullName "$out\ffmpeg" }
+          $lic = Get-ChildItem "$dl\ff" -Recurse -Filter LICENSE* | Select-Object -First 1
+          if ($lic) { Copy-Item $lic.FullName "$out\ffmpeg\LICENSE.txt" }
+
+          (Get-Content win/CS/ReBrake/installer/README.template.txt -Raw).Replace('{VERSION}', "${{ steps.v.outputs.rebrake }}").Replace('{HANDBRAKE}', $hb).Replace('{FFMPEG}', $ff) |
+            Set-Content "$out\README.txt" -Encoding utf8
+          if (-not (Test-Path "$out\hb.dll")) { throw "hb.dll missing" }
+          if (-not (Test-Path "$out\ffmpeg\ffmpeg.exe")) { throw "ffmpeg.exe missing" }
+
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (-not (Test-Path $nsis)) { choco install nsis -y --no-progress | Out-Null }
+          $rb = "${{ steps.v.outputs.rebrake }}"
+          $parts = ($rb.Split('.') + @('0','0','0'))[0..2]
+          $pv = "$($parts -join '.').0"
+          Push-Location win/CS/ReBrake/installer
+          & $nsis /V2 "/DVERSION=$rb" "/DPRODUCTVERSION=$pv" "/DHBVERSION=${{ steps.v.outputs.handbrake }}" "/DSRC=$env:RUNNER_TEMP\stage\ReBrake" "/DICON=$env:GITHUB_WORKSPACE\graphics\rebrake\rebrake.ico" ReBrake.nsi
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          Pop-Location
+          if (-not (Test-Path "win/CS/ReBrake/installer/ReBrake-v$rb-Setup.exe")) { throw "installer missing" }
+
+      - name: Publish GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $rb = "${{ steps.v.outputs.rebrake }}"; $hb = "${{ steps.v.outputs.handbrake }}"; $ff = "${{ steps.v.outputs.ffmpeg }}"
+          $notes = @"
+          **ReBrake v$rb**, based on HandBrake $hb, with FFmpeg $ff.
+
+          > Unofficial build. Not made or supported by the HandBrake Team.
+
+          ### Download
+          **ReBrake-v$rb-Setup.exe** (below, under Assets). Windows 10/11, 64-bit. No .NET install needed. Installing over an older ReBrake upgrades it.
+
+          The installer isn't code-signed, so Windows may show *"Windows protected your PC"*. Click **More info → Run anyway**.
+
+          ### What's in it
+          - Everything from [HandBrake $hb](https://github.com/HandBrake/HandBrake/releases/tag/$hb).
+          - **Remux** (Ctrl+R): change the container without re-encoding; keep or drop tracks, Select all / Deselect all, English subtitles only by default, add subtitle files, batch queue.
+          - **Tools → Theme**, ReBrake update notices (Help → Check for Updates), and its own settings folder.
+
+          ### Licenses
+          GPL v2, like HandBrake. The installer bundles HandBrake's official $hb engine and FFmpeg $ff (GPL build from [gyan.dev](https://www.gyan.dev/ffmpeg/builds/)). The source is in this repository.
+          "@
+          $notes = ($notes -split "`n" | ForEach-Object { $_ -replace '^\s{10}', '' }) -join "`n"
+          $tag = "v$rb"
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag "win/CS/ReBrake/installer/ReBrake-v$rb-Setup.exe" --clobber
+          } else {
+            gh release create $tag "win/CS/ReBrake/installer/ReBrake-v$rb-Setup.exe" --target $env:GITHUB_SHA --title "ReBrake v$rb (based on HandBrake $hb)" --notes $notes --latest
+          }

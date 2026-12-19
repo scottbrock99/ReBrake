@@ -74,7 +74,7 @@ namespace HandBrakeWPF.ViewModels
         private Mp4Behaviour selectedMp4Extension;
         private int selectedPreviewCount;
         private ProcessPriority selectedPriority;
-        private int selectedVerbosity;
+        private LogLevel selectedVerbosity;
         private bool sendFileAfterEncode;
         private string sendFileTo;
         private string sendFileToPath;
@@ -106,7 +106,7 @@ namespace HandBrakeWPF.ViewModels
         private string prePostFilenameText;
         private bool showPrePostFilenameBox;
         private bool whenDonePerformActionImmediately;
-        private DarkThemeMode darkThemeMode;
+        private AppThemeMode appThemeMode;
         private bool alwaysUseDefaultPath;
         private bool pauseOnLowBattery;
         private int lowBatteryLevel;
@@ -122,8 +122,13 @@ namespace HandBrakeWPF.ViewModels
         private BindingList<string> excludedFileExtensions;
         private bool recursiveFolderScan;
         private bool keepDuplicateTitles;
-
         private bool maxDurationEnabled;
+        private DefaultRangeMode selectedDefaultRangeMode;
+        private string queueDoneAction;
+        private string queueDoneArguments;
+        private bool queueDoneCustomActionEnabled;
+
+        private PresetUiType selectedPresetUiType;
 
         public OptionsViewModel(
             IUserSettingService userSettingService,
@@ -145,7 +150,7 @@ namespace HandBrakeWPF.ViewModels
             this.OnLoad();
 
             this.SelectedTab = OptionsTab.General;
-            this.UpdateMessage = Resources.OptionsViewModel_CheckForUpdatesMsg;
+           // this.UpdateMessage = Resources.OptionsViewModel_CheckForUpdatesMsg;
             this.RemoveExtensionCommand = new SimpleRelayCommand<string>(this.RemoveExcludedExtension);
         }
 
@@ -197,6 +202,8 @@ namespace HandBrakeWPF.ViewModels
         }
 
         public bool CheckForUpdatesAllowed { get; set; }
+
+        public bool IsUpdateFound { get; set; }
 
         public bool ResetWhenDoneAction
         {
@@ -277,16 +284,22 @@ namespace HandBrakeWPF.ViewModels
             }
         }
 
-        public BindingList<DarkThemeMode> DarkThemeModes { get; } = new BindingList<DarkThemeMode>(EnumHelper<DarkThemeMode>.GetEnumList().ToList());
+        public BindingList<AppThemeMode> DarkThemeModes { get; } = new BindingList<AppThemeMode>()
+                                                                   {
+                                                                       AppThemeMode.System,
+                                                                       AppThemeMode.Light,
+                                                                       AppThemeMode.Dark,
+                                                                       AppThemeMode.None
+                                                                   };
 
-        public DarkThemeMode DarkThemeMode
+        public AppThemeMode AppThemeMode
         {
-            get => this.darkThemeMode;
+            get => this.appThemeMode;
             set
             {
-                if (value == this.darkThemeMode) return;
-                this.darkThemeMode = value;
-                this.NotifyOfPropertyChange(() => this.DarkThemeMode);
+                if (value == this.appThemeMode) return;
+                this.appThemeMode = value;
+                this.NotifyOfPropertyChange(() => this.AppThemeMode);
             }
         }
 
@@ -300,6 +313,23 @@ namespace HandBrakeWPF.ViewModels
                 if (value == this.selectedPresetDisplayMode) return;
                 this.selectedPresetDisplayMode = value;
                 this.NotifyOfPropertyChange(() => this.SelectedPresetDisplayMode);
+            }
+        }
+
+        public BindingList<PresetUiType> PresetUiTypes { get; } = new BindingList<PresetUiType>(EnumHelper<PresetUiType>.GetEnumList().ToList());
+        
+        public PresetUiType SelectedPresetUiType
+        {
+            get => this.selectedPresetUiType;
+            set
+            {
+                if (value == this.selectedPresetUiType)
+                {
+                    return;
+                }
+
+                this.selectedPresetUiType = value;
+                this.NotifyOfPropertyChange(() => this.SelectedPresetUiType);
             }
         }
 
@@ -392,8 +422,7 @@ namespace HandBrakeWPF.ViewModels
                 this.NotifyOfPropertyChange(() => this.SendFileAfterEncode);
             }
         }
-
-
+        
         public WhenDone WhenDone
         {
             get => this.whenDone;
@@ -402,6 +431,7 @@ namespace HandBrakeWPF.ViewModels
             {
                 this.whenDone = value;
                 this.NotifyOfPropertyChange(() => this.WhenDone);
+                this.NotifyOfPropertyChange(() => this.IsQueueDoneCustomActionEnabled);
             }
         }
 
@@ -411,6 +441,66 @@ namespace HandBrakeWPF.ViewModels
 
         public bool SendSystemNotificationOnQueueDone { get; set; }
 
+        public bool IsQueueDoneCustomActionEnabled => this.WhenDone == WhenDone.CustomAction;
+
+        public bool QueueDoneCustomActionEnabled
+        {
+            get => this.queueDoneCustomActionEnabled;
+            set
+            {
+                if (value == this.queueDoneCustomActionEnabled)
+                {
+                    return;
+                }
+
+                this.queueDoneCustomActionEnabled = value;
+                this.NotifyOfPropertyChange(() => this.QueueDoneCustomActionEnabled);
+            }
+        }
+
+        public string QueueDoneAction
+        {
+            get => this.queueDoneAction;
+            set
+            {
+                if (value == this.queueDoneAction)
+                {
+                    return;
+                }
+
+                this.queueDoneAction = value;
+                this.NotifyOfPropertyChange(() => this.QueueDoneAction);
+            }
+        }
+
+        public string QueueDoneActionFullPath { get; set; }
+
+        public string QueueDoneArguments
+        {
+            get => this.queueDoneArguments;
+            set
+            {
+                if (value == this.queueDoneArguments)
+                {
+                    return;
+                }
+
+                this.queueDoneArguments = value;
+                this.NotifyOfPropertyChange(() => this.QueueDoneArguments);
+            }
+        }
+
+        public BindingList<PlaceHolderBucket> QueueDoneArgumentsOptions
+        {
+            get
+            {
+                return new BindingList<PlaceHolderBucket>
+                       {
+                           new PlaceHolderBucket { Name = Constants.AutonameOutputFolder },
+                       };
+            }
+        }
+        
         /* Output Files */
 
         public string AutoNameDefaultPath
@@ -577,6 +667,7 @@ namespace HandBrakeWPF.ViewModels
                 {
                     new PlaceHolderBucket { Name = Constants.Source },
                     new PlaceHolderBucket { Name = Constants.Title },
+                    new PlaceHolderBucket { Name = Constants.Angle },
                     new PlaceHolderBucket { Name = Constants.Chapters},
                     new PlaceHolderBucket { Name = Constants.CreationDate },
                     new PlaceHolderBucket { Name = Constants.CreationTime },
@@ -609,7 +700,6 @@ namespace HandBrakeWPF.ViewModels
             }
         }
 
-
         public BindingList<PlaceHolderBucket> WhenDoneArguments
         {
             get
@@ -618,7 +708,8 @@ namespace HandBrakeWPF.ViewModels
                        {
                            new PlaceHolderBucket { Name = Constants.SourceArg },
                            new PlaceHolderBucket { Name = Constants.DestinationArg },
-                           new PlaceHolderBucket { Name = Constants.ExitCodeArg }
+                           new PlaceHolderBucket { Name = Constants.ExitCodeArg },
+                           new PlaceHolderBucket { Name = Constants.DestinationFolder }
                        };
             }
         }
@@ -806,17 +897,8 @@ namespace HandBrakeWPF.ViewModels
                 this.NotifyOfPropertyChange(() => this.DisableLibdvdNav);
             }
         }
-
-        public BindingList<int> LogVerbosityOptions
-        {
-            get => this.logVerbosityOptions;
-
-            set
-            {
-                this.logVerbosityOptions = value;
-                this.NotifyOfPropertyChange(() => this.LogVerbosityOptions);
-            }
-        }
+		
+		public BindingList<LogLevel> LogVerbosityOptions { get; } = new BindingList<LogLevel>(EnumHelper<LogLevel>.GetEnumList().ToList());
 
         public long MinLength
         {
@@ -893,7 +975,7 @@ namespace HandBrakeWPF.ViewModels
             }
         }
 
-        public int SelectedVerbosity
+        public LogLevel SelectedVerbosity
         {
             get => this.selectedVerbosity;
 
@@ -970,6 +1052,23 @@ namespace HandBrakeWPF.ViewModels
                 if (value == this.keepDuplicateTitles) return;
                 this.keepDuplicateTitles = value;
                 this.NotifyOfPropertyChange(() => this.KeepDuplicateTitles);
+            }
+        }
+
+        public BindingList<DefaultRangeMode> DefaultRangeModes { get; } = new BindingList<DefaultRangeMode>(EnumHelper<DefaultRangeMode>.GetEnumList().ToList());
+
+        public DefaultRangeMode SelectedDefaultRangeMode
+        {
+            get => this.selectedDefaultRangeMode;
+            set
+            {
+                if (value == this.selectedDefaultRangeMode)
+                {
+                    return;
+                }
+
+                this.selectedDefaultRangeMode = value;
+                this.NotifyOfPropertyChange(() => this.SelectedDefaultRangeMode);
             }
         }
 
@@ -1103,8 +1202,20 @@ namespace HandBrakeWPF.ViewModels
             {
                 this.updateMessage = value;
                 this.NotifyOfPropertyChange(() => this.UpdateMessage);
+
+                if (!string.IsNullOrEmpty(this.updateMessage))
+                {
+                    IsUpdateMessageSet = true;
+                }
+                else
+                {
+                    this.IsUpdateMessageSet = false;
+                }
+                this.NotifyOfPropertyChange(() => this.IsUpdateMessageSet);
             }
         }
+
+        public bool IsUpdateMessageSet { get; set; }
 
         public bool UpdateAvailable
         {
@@ -1113,7 +1224,19 @@ namespace HandBrakeWPF.ViewModels
             {
                 this.updateAvailable = value;
                 this.NotifyOfPropertyChange(() => this.UpdateAvailable);
+                this.NotifyOfPropertyChange(() => this.IsPortableModeUpdateAvailable);
+                this.NotifyOfPropertyChange(() => this.DownloadAvailable);
             }
+        }
+
+        public bool DownloadAvailable
+        {
+            get => !Portable.IsPortable() && UpdateAvailable;
+        }
+
+        public bool IsPortableModeUpdateAvailable
+        {
+            get => Portable.IsPortable() && UpdateAvailable;
         }
 
         public int DownloadProgressPercentage
@@ -1216,6 +1339,29 @@ namespace HandBrakeWPF.ViewModels
             }
         }
 
+        public void BrowseQueueDoneAction()
+        {
+            OpenFileDialog dialog = new OpenFileDialog { Filter = "All files (*.*)|*.*", FileName = this.sendFileToPath };
+            bool? dialogResult = dialog.ShowDialog();
+            if (dialogResult.HasValue && dialogResult.Value)
+            {
+                this.QueueDoneAction = Path.GetFileNameWithoutExtension(dialog.FileName);
+                this.QueueDoneActionFullPath = dialog.FileName;
+            }
+        }
+
+        public void ClearQueueDoneAction()
+        {
+            this.QueueDoneAction = null;
+            this.QueueDoneActionFullPath = null;
+        }
+
+        public void ClearSendFileToAction()
+        {
+            this.SendFileTo = null;
+            this.SendFileToPath = null;
+        }
+
         public void BrowseAutoNamePath()
         {
             FolderBrowserDialog dialog = new FolderBrowserDialog { Description = Resources.OptionsView_SelectFolder, SelectedPath = this.AutoNameDefaultPath };
@@ -1268,13 +1414,15 @@ namespace HandBrakeWPF.ViewModels
         public void DownloadUpdate()
         {
             this.UpdateMessage = Resources.OptionsView_PreparingUpdate;
-            this.updateService.DownloadFile(this.updateInfo.DownloadFile, this.updateInfo.Signature, this.DownloadComplete, this.DownloadProgress);
+            this.updateService.DownloadFile(this.updateInfo, this.DownloadComplete, this.DownloadProgress);
         }
 
         public void PerformUpdateCheck()
         {
             this.UpdateMessage = Resources.OptionsView_CheckingForUpdates;
             this.updateService.CheckForUpdates(this.UpdateCheckComplete);
+            this.IsUpdateFound = true;
+            this.NotifyOfPropertyChange(() =>this.IsUpdateFound);
         }
 
         public void BrowseWhenDoneAudioFile()
@@ -1388,9 +1536,10 @@ namespace HandBrakeWPF.ViewModels
             this.ShowPreviewOnSummaryTab = this.userSettingService.GetUserSetting<bool>(UserSettingConstants.ShowPreviewOnSummaryTab);
             this.ShowAddAllToQueue = this.userSettingService.GetUserSetting<bool>(UserSettingConstants.ShowAddAllToQueue);
             this.ShowAddSelectionToQueue = this.userSettingService.GetUserSetting<bool>(UserSettingConstants.ShowAddSelectionToQueue);
-            this.DarkThemeMode = (DarkThemeMode)this.userSettingService.GetUserSetting<int>(UserSettingConstants.DarkThemeMode);
+            this.AppThemeMode = (AppThemeMode)this.userSettingService.GetUserSetting<int>(UserSettingConstants.DarkThemeMode);
             this.SelectedPresetDisplayMode = (PresetDisplayMode)this.userSettingService.GetUserSetting<int>(UserSettingConstants.PresetMenuDisplayMode);
-
+            this.SelectedPresetUiType = (PresetUiType)this.userSettingService.GetUserSetting<int>(UserSettingConstants.PresetUiType);
+            
             // #############################
             // When Done
             // #############################
@@ -1413,7 +1562,11 @@ namespace HandBrakeWPF.ViewModels
             this.PlaySoundWhenQueueDone = this.userSettingService.GetUserSetting<bool>(UserSettingConstants.PlaySoundWhenQueueDone);
             this.SendSystemNotificationOnEncodeDone = this.userSettingService.GetUserSetting<bool>(UserSettingConstants.NotifyOnEncodeDone);
             this.SendSystemNotificationOnQueueDone = this.userSettingService.GetUserSetting<bool>(UserSettingConstants.NotifyOnQueueDone);
-
+            this.QueueDoneCustomActionEnabled = this.userSettingService.GetUserSetting<bool>(UserSettingConstants.QueueDoneCustomActionEnabled);
+            this.QueueDoneAction = Path.GetFileNameWithoutExtension(this.userSettingService.GetUserSetting<string>(UserSettingConstants.QueueDoneAction)) ?? string.Empty;
+            this.QueueDoneActionFullPath = this.userSettingService.GetUserSetting<string>(UserSettingConstants.QueueDoneAction) ?? string.Empty;
+            this.QueueDoneArguments = this.userSettingService.GetUserSetting<string>(UserSettingConstants.QueueDoneArguments);
+            
             // #############################
             // Output Settings
             // #############################
@@ -1496,7 +1649,7 @@ namespace HandBrakeWPF.ViewModels
             this.logVerbosityOptions.Add(0);
             this.logVerbosityOptions.Add(1);
             this.logVerbosityOptions.Add(2);
-            this.SelectedVerbosity = userSettingService.GetUserSetting<int>(UserSettingConstants.Verbosity);
+            this.SelectedVerbosity = (LogLevel)userSettingService.GetUserSetting<int>(UserSettingConstants.Verbosity);
 
             // Logs
             this.CopyLogToEncodeDirectory = userSettingService.GetUserSetting<bool>(UserSettingConstants.SaveLogWithVideo);
@@ -1556,6 +1709,8 @@ namespace HandBrakeWPF.ViewModels
             this.ExcludedFileExtensions = new BindingList<string>(userSettingService.GetUserSetting<List<string>>(UserSettingConstants.ExcludedExtensions));
             this.RecursiveFolderScan = userSettingService.GetUserSetting<bool>(UserSettingConstants.RecursiveFolderScan);
 
+            this.SelectedDefaultRangeMode = userSettingService.GetUserSetting<DefaultRangeMode>(UserSettingConstants.DefaultRangeMode);
+
             // #############################
             // Safe Mode
             // #############################
@@ -1564,6 +1719,7 @@ namespace HandBrakeWPF.ViewModels
 
 
             // Warnings
+            // Reset Settings where incompatible drivers are found
             ThreadPool.QueueUserWorkItem(
                 delegate
                 {
@@ -1572,13 +1728,24 @@ namespace HandBrakeWPF.ViewModels
                         GpuInfo info = SystemInfo.GetGPUInfo.FirstOrDefault(s => s.IsIntel);
                         if (info != null)
                         {
-                            this.DisplayIntelDriverWarning = !info.IsIntelDriverSupported;
+                            if (!info.IsIntelDriverSupported)
+                            {
+                                this.DisplayIntelDriverWarning = !info.IsIntelDriverSupported;
+                                this.EnableQuickSyncDecoding = false;
+                                this.UseQSVDecodeForNonQSVEnc = false;
+                                this.Save();
+                            }
                         }
 
                         info = SystemInfo.GetGPUInfo.FirstOrDefault(s => s.IsNvidia);
                         if (info != null)
                         {
-                            this.DisplayNvidiaDriverWarning = !info.IsNvidiaDriverSupported;
+                            if (!info.IsNvidiaDriverSupported)
+                            {
+                                this.DisplayNvidiaDriverWarning = true;
+                                this.EnableNvDecSupport = false;
+                                this.Save();
+                            }
                         }
 
                         this.NotifyOfPropertyChange(() => this.DisplayIntelDriverWarning);
@@ -1587,6 +1754,7 @@ namespace HandBrakeWPF.ViewModels
                     catch (Exception exc)
                     {
                         // Nothing to do. Just don't display the warnings.
+                        Debug.WriteLine(exc);
                     }
                 });
         }
@@ -1651,18 +1819,17 @@ namespace HandBrakeWPF.ViewModels
             /* General */
             this.userSettingService.SetUserSetting(UserSettingConstants.UpdateStatus, this.CheckForUpdates);
             this.userSettingService.SetUserSetting(UserSettingConstants.DaysBetweenUpdateCheck, this.CheckForUpdatesFrequency);
-            this.userSettingService.SetUserSetting(UserSettingConstants.SendFileTo, this.SendFileToPath);
-            this.userSettingService.SetUserSetting(UserSettingConstants.SendFile, this.SendFileAfterEncode);
-            this.userSettingService.SetUserSetting(UserSettingConstants.SendFileToArgs, this.Arguments);
             this.userSettingService.SetUserSetting(UserSettingConstants.ShowStatusInTitleBar, this.ShowStatusInTitleBar);
             this.userSettingService.SetUserSetting(UserSettingConstants.ShowPreviewOnSummaryTab, this.ShowPreviewOnSummaryTab);
-            this.userSettingService.SetUserSetting(UserSettingConstants.DarkThemeMode, this.DarkThemeMode);
+            this.userSettingService.SetUserSetting(UserSettingConstants.DarkThemeMode, this.AppThemeMode);
             this.userSettingService.SetUserSetting(UserSettingConstants.UiLanguage, this.SelectedLanguage?.Culture);
             this.userSettingService.SetUserSetting(UserSettingConstants.RightToLeftUi, this.SelectedRightToLeftMode);
 
             this.userSettingService.SetUserSetting(UserSettingConstants.ShowAddAllToQueue, this.ShowAddAllToQueue);
             this.userSettingService.SetUserSetting(UserSettingConstants.ShowAddSelectionToQueue, this.ShowAddSelectionToQueue);
             this.userSettingService.SetUserSetting(UserSettingConstants.PresetMenuDisplayMode, this.SelectedPresetDisplayMode);
+            this.userSettingService.SetUserSetting(UserSettingConstants.PresetUiType, this.SelectedPresetUiType);
+
 
             /* When Done */
             this.userSettingService.SetUserSetting(UserSettingConstants.WhenCompleteAction, (int)this.WhenDone);
@@ -1673,6 +1840,12 @@ namespace HandBrakeWPF.ViewModels
             this.userSettingService.SetUserSetting(UserSettingConstants.WhenDoneAudioFile, this.WhenDoneAudioFileFullPath);
             this.userSettingService.SetUserSetting(UserSettingConstants.NotifyOnEncodeDone, this.SendSystemNotificationOnEncodeDone);
             this.userSettingService.SetUserSetting(UserSettingConstants.NotifyOnQueueDone, this.SendSystemNotificationOnQueueDone);
+            this.userSettingService.SetUserSetting(UserSettingConstants.SendFileTo, this.SendFileToPath);
+            this.userSettingService.SetUserSetting(UserSettingConstants.SendFile, this.SendFileAfterEncode);
+            this.userSettingService.SetUserSetting(UserSettingConstants.SendFileToArgs, this.Arguments);
+            this.userSettingService.SetUserSetting(UserSettingConstants.QueueDoneCustomActionEnabled, this.QueueDoneCustomActionEnabled);
+            this.userSettingService.SetUserSetting(UserSettingConstants.QueueDoneAction, this.QueueDoneActionFullPath);
+            this.userSettingService.SetUserSetting(UserSettingConstants.QueueDoneArguments, this.QueueDoneArguments);
 
             /* Output Files */
             this.userSettingService.SetUserSetting(UserSettingConstants.AutoNaming, this.AutomaticallyNameFiles);
@@ -1740,6 +1913,7 @@ namespace HandBrakeWPF.ViewModels
             this.userSettingService.SetUserSetting(UserSettingConstants.ProcessIsolationEnabled, this.RemoteServiceEnabled);
             this.userSettingService.SetUserSetting(UserSettingConstants.ProcessIsolationPort, this.RemoteServicePort);
             this.userSettingService.SetUserSetting(UserSettingConstants.SimultaneousEncodes, this.SimultaneousEncodes);
+            this.userSettingService.SetUserSetting(UserSettingConstants.DefaultRangeMode, this.SelectedDefaultRangeMode);
         }
 
         public void LaunchHelp()
@@ -1752,12 +1926,7 @@ namespace HandBrakeWPF.ViewModels
             this.updateInfo = info;
             if (info.NewVersionAvailable)
             {
-                this.UpdateMessage = Resources.OptionsViewModel_NewUpdate;
-                this.UpdateAvailable = true;
-            }
-            else if (Environment.Is64BitOperatingSystem && !System.Environment.Is64BitProcess)
-            {
-                this.UpdateMessage = Resources.OptionsViewModel_64bitAvailable;
+                this.UpdateMessage = string.Format(Resources.OptionsViewModel_NewUpdate, info.Version);
                 this.UpdateAvailable = true;
             }
             else
@@ -1810,6 +1979,10 @@ namespace HandBrakeWPF.ViewModels
                 }
                 catch (Exception exc)
                 {
+                    this.IsUpdateFound = false;
+                    this.UpdateMessage = Resources.Options_UpdateNotComplete;
+                    this.DownloadProgressPercentage = 0;
+                    this.NotifyOfPropertyChange(() => this.IsUpdateFound);
                     Console.WriteLine(exc);
                 }
             }

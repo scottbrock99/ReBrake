@@ -168,7 +168,6 @@ Off disabilita l'anamorfico. Le dimensioni di archiviazione video e le dimension
 
 Auto ottimizza la risoluzione di archiviazione preservando le proporzioni originali dello schermo. Raccomandato.
 
-Loose è simile a Auto, ma tenta di preservare le proporzioni di archiviazione. Ciò può comportare una leggera perdita di risoluzione di archiviazione rispetto a Auto.
 Custom consente di impostare manualmente tutti i parametri. Utile per correggere un aspetto di visualizzazione sorgente errato e per i professionisti che necessitano di controllo avanzato in fase di post-produzione.</value>
   </data>
   <data name="PictureSettingsView_AutoCrop" xml:space="preserve">
@@ -264,7 +263,10 @@ Sovrascrive tutte le altre opzioni.</value>
 Definisce le opzioni predefinite del codificatore.
 Regolazioni, profili, livelli ed altre opzioni avanzate verranno applicate su questa base.
 In genere questa opzione andrebbe regolata sulla più lenta possibile in quanto i settaggi
-più lenti risulteranno in una migliore qualità o in file più piccoli.</value>
+più lenti risulteranno in una migliore qualità o in file più piccoli.
+
+Porta lo slider sulla destra per aumentare l'efficienza di compressione a scapito della velocità,
+sulla sinistra invece per velocizzare la codifica a scapito dell'efficienza di compressione.</value>
   </data>
   <data name="Video_Profile" xml:space="preserve">
     <value>Imposta ed assicura conformità con il profilo specificato.
@@ -539,9 +541,9 @@ Usando una di queste modalità, potrebbero esserci dei problemi nella visualizza
   </data>
   <data name="AudioView_Quality" xml:space="preserve">
     <value>Imposta un livello di qualità specifico per l'audio.
-1 è la qualità più bassa mentre 5 è quella più alta.
+Valori più alti corrispondono a una qualità più alta.
 
-Il Bitrate cambierà da sorgente a sorgente.</value>
+La frequenza di dati cambierà da sorgente a sorgente.</value>
   </data>
   <data name="OptionsView_DestinationReplacementOptions" xml:space="preserve">
     <value>Le seguenti possono essere usate singolarmente o contemporaneamente per formare un percorso di destinazione.
@@ -554,6 +556,18 @@ Il Bitrate cambierà da sorgente a sorgente.</value>
     <value>Apre il sito web della documentazione su https://handbrake.fr/docs</value>
   </data>
   <data name="Options_RemovePunctuation" xml:space="preserve">
-    <value>Trattino (-), Punto (.) and Virgola (,)</value>
+    <value>Trattino (-), punto (.) e virgola (,)</value>
+  </data>
+  <data name="PictureSettingsView_OptimalSize" xml:space="preserve">
+    <value>Usa la risoluzione più alta permessa dalle impostazioni</value>
+  </data>
+  <data name="PictureSettingsView_AllowUpscaling" xml:space="preserve">
+    <value>Se non abilitato, le dimensioni riscalate saranno limitate alle dimensioni della sorgente.</value>
+  </data>
+  <data name="PictureSettingsView_AutomaticKeepAR" xml:space="preserve">
+    <value>La modifica delle dimensioni di visualizzazione modificherà il rapporto d'aspetto del video</value>
+  </data>
+  <data name="Video_ColourRange" xml:space="preserve">
+    <value>Intervallo colori. Determina i valori del bianco e nero di riferimento. Impostare su "limitato" per massimizzare la compatibilità.</value>
   </data>
 </root>

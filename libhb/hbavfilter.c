@@ -1,6 +1,6 @@
 /* hbavfilter.c
 
-   Copyright (c) 2003-2024 HandBrake Team
+   Copyright (c) 2003-2026 HandBrake Team
    This file is part of the HandBrake source code
    Homepage: <http://handbrake.fr/>.
    It may be used under the terms of the GNU General Public License v2.
@@ -15,11 +15,6 @@
 #include "handbrake/hbavfilter.h"
 #include "handbrake/avfilter_priv.h"
 #include "handbrake/hwaccel.h"
-
-
-#if HB_PROJECT_FEATURE_QSV
-#include "handbrake/qsv_common.h"
-#endif
 
 struct hb_avfilter_graph_s
 {
@@ -67,97 +62,54 @@ hb_avfilter_graph_init(hb_value_t * settings, hb_filter_init_t * init)
 #endif
 
     // Build filter input
-#if HB_PROJECT_FEATURE_QSV
-    // Need to handle preview as special case
-    if (hb_qsv_full_path_is_enabled(graph->job) && init->pix_fmt != AV_PIX_FMT_YUV420P)
+
+    if (init->hw_pix_fmt != AV_PIX_FMT_NONE)
     {
-        enum AVPixelFormat pix_fmt = init->hw_pix_fmt;
-        if (pix_fmt == AV_PIX_FMT_NONE)
-        {
-            pix_fmt = init->pix_fmt;
-        }
+        int initial_pool_size = init->hw_pix_fmt == AV_PIX_FMT_QSV ? 32 : 0;
 
         par = av_buffersrc_parameters_alloc();
-        par->format = pix_fmt;
-        // TODO: qsv_vpp changes time_base, adapt settings to hb pipeline
-        par->frame_rate.num = init->time_base.den;
-        par->frame_rate.den = init->time_base.num;
-        par->width = init->geometry.width;
+        par->format = init->hw_pix_fmt;
+        if (init->hw_pix_fmt == AV_PIX_FMT_QSV)
+        {
+            // TODO: qsv_vpp changes time_base
+            // adapt settings to hb pipeline
+            par->frame_rate.num = init->time_base.den;
+            par->frame_rate.den = init->time_base.num;
+        }
+        else
+        {
+            par->frame_rate.num = init->vrate.num;
+            par->frame_rate.den = init->vrate.den;
+        }
+        par->width  = init->geometry.width;
         par->height = init->geometry.height;
         par->sample_aspect_ratio.num = init->geometry.par.num;
         par->sample_aspect_ratio.den = init->geometry.par.den;
         par->time_base.num = init->time_base.num;
         par->time_base.den = init->time_base.den;
-
-        filter_args = hb_strdup_printf(
-                "video_size=%dx%d:pix_fmt=%d:sar=%d/%d:"
-                "colorspace=%d:range=%d:"
-                "time_base=%d/%d:frame_rate=%d/%d",
-                init->geometry.width, init->geometry.height, pix_fmt,
-                init->geometry.par.num, init->geometry.par.den,
-                init->color_matrix, init->color_range,
-                init->time_base.num, init->time_base.den,
-                init->vrate.num, init->vrate.den);
-
-        AVBufferRef *hb_hw_frames_ctx = NULL;
-
-        if (pix_fmt == AV_PIX_FMT_QSV)
+        par->color_space = init->color_matrix;
+        par->color_range = init->color_range;
+        par->hw_frames_ctx = hb_hwaccel_init_hw_frames_ctx((AVBufferRef *)init->job->hw_device_ctx,
+                                                           init->pix_fmt,
+                                                           init->hw_pix_fmt,
+                                                           par->width,
+                                                           par->height,
+                                                           initial_pool_size);
+        if (!par->hw_frames_ctx)
         {
-            result = hb_qsv_create_ffmpeg_pool(graph->job, init->geometry.width, init->geometry.height, init->pix_fmt, HB_QSV_POOL_SURFACE_SIZE, 0, &hb_hw_frames_ctx);
-            if (result < 0)
-            {
-                hb_error("hb_create_ffmpeg_pool failed");
-                goto fail;
-            }
+            goto fail;
         }
-        else
-        {
-            hb_qsv_device_init(graph->job);
-            for (int i = 0; i < graph->avgraph->nb_filters; i++)
-            {
-                graph->avgraph->filters[i]->hw_device_ctx = av_buffer_ref(graph->job->qsv.ctx->hb_hw_device_ctx);
-            }
-        }
-        par->hw_frames_ctx = hb_hw_frames_ctx;
     }
-    else
-#endif
-    {
-        enum AVPixelFormat pix_fmt = init->pix_fmt;
-        if (init->hw_pix_fmt == AV_PIX_FMT_CUDA)
-        {
-            par = av_buffersrc_parameters_alloc();
-            par->format = init->hw_pix_fmt;
-            par->frame_rate.num = init->geometry.par.num;
-            par->frame_rate.den = init->time_base.den;
-            par->width = init->geometry.width;
-            par->height = init->geometry.height;
-            par->hw_frames_ctx = hb_hwaccel_init_hw_frames_ctx((AVBufferRef*)init->job->hw_device_ctx,
-                                                    init->pix_fmt,
-                                                    init->hw_pix_fmt,
-                                                    par->width,
-                                                    par->height);
-            if (!par->hw_frames_ctx)
-            {   
-                goto fail;
-            }
-            par->sample_aspect_ratio.num = init->geometry.par.num;
-            par->sample_aspect_ratio.den = init->geometry.par.den;
-            par->time_base.num = init->time_base.num;
-            par->time_base.den = init->time_base.den;
 
-            pix_fmt = init->hw_pix_fmt;
-        }
-        filter_args = hb_strdup_printf(
+    filter_args = hb_strdup_printf(
                     "width=%d:height=%d:pix_fmt=%d:sar=%d/%d:"
                     "colorspace=%d:range=%d:"
                     "time_base=%d/%d:frame_rate=%d/%d",
-                    init->geometry.width, init->geometry.height, pix_fmt,
+                    init->geometry.width, init->geometry.height, init->pix_fmt,
                     init->geometry.par.num, init->geometry.par.den,
                     init->color_matrix, init->color_range,
                     init->time_base.num, init->time_base.den,
                     init->vrate.num, init->vrate.den);
-    }
 
     // buffer video source: the decoded frames from the decoder will be inserted here.
     result = avfilter_graph_create_filter(&graph->input, avfilter_get_by_name("buffer"), "in",
@@ -168,11 +120,13 @@ hb_avfilter_graph_init(hb_value_t * settings, hb_filter_init_t * init)
         hb_error("hb_avfilter_graph_init: failed to create buffer source filter");
         goto fail;
     }
+
     if (par)
     {
         result = av_buffersrc_parameters_set(graph->input, par);
         if (result < 0)
         {
+            hb_error("hb_avfilter_graph_init: failed to set buffer source parameters");
             goto fail;
         }
     }
@@ -310,22 +264,10 @@ int hb_avfilter_add_buf(hb_avfilter_graph_t * graph, hb_buffer_t ** buf_in)
 
 hb_buffer_t * hb_avfilter_get_buf(hb_avfilter_graph_t * graph)
 {
-    int           result;
-
-    result = av_buffersink_get_frame(graph->output, graph->frame);
+    int result = av_buffersink_get_frame(graph->output, graph->frame);
     if (result >= 0)
     {
-        hb_buffer_t * buf;
-#if HB_PROJECT_FEATURE_QSV
-        if (hb_qsv_hw_filters_via_video_memory_are_enabled(graph->job))
-        {
-            buf = hb_qsv_copy_avframe_to_video_buffer(graph->job, graph->frame, graph->out_time_base, 1);
-        }
-        else
-#endif
-        {
-            buf = hb_avframe_to_video_buffer(graph->frame, graph->out_time_base);
-        }
+        hb_buffer_t *buf = hb_avframe_to_video_buffer(graph->frame, graph->out_time_base);
         av_frame_unref(graph->frame);
         return buf;
     }
@@ -400,6 +342,22 @@ void hb_avfilter_combine( hb_list_t * list)
                     {
                         hb_dict_merge(avfilter_settings_dict_qsv, cur_settings_dict_qsv);
                     }
+                }
+            }
+            else
+#endif
+#if HB_PROJECT_FEATURE_MF
+            // Concat d3d11 settings as one scale_d3d11 filter to optimize pipeline
+            hb_dict_t * avfilter_settings_dict = hb_value_array_get(avfilter->settings, 0);
+            hb_dict_t * cur_settings_dict = hb_value_array_get(settings, 0);
+            if (cur_settings_dict && avfilter_settings_dict && hb_dict_get(avfilter_settings_dict, "scale_d3d11"))
+            {
+                hb_dict_t *avfilter_settings_dict_d3d11 = hb_dict_get(avfilter_settings_dict, "scale_d3d11");
+                hb_dict_t *cur_settings_dict_d3d11 = hb_dict_get(cur_settings_dict, "scale_d3d11");
+                if (avfilter_settings_dict_d3d11 && cur_settings_dict_d3d11)
+                {
+                    hb_dict_merge(avfilter_settings_dict_d3d11, cur_settings_dict_d3d11);
+                    
                 }
             }
             else

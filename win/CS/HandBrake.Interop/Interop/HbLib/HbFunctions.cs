@@ -1,9 +1,9 @@
-﻿// --------------------------------------------------------------------------------------------------------------------
-// <copyright file="HBFunctions.cs" company="HandBrake Project (https://handbrake.fr)">
+// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="HBFunctions64.cs" company="HandBrake Project (https://handbrake.fr)">
 //   This file is part of the HandBrake source code - It may be used under the terms of the GNU General Public License.
 // </copyright>
 // <summary>
-//   Defines the HBFunctions type.
+//   Contains p-invoke function declarations to libhb x64 edition.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
@@ -12,9 +12,6 @@ namespace HandBrake.Interop.Interop.HbLib
     using System;
     using System.Runtime.InteropServices;
 
-    /// <summary>
-    /// Contains p-invoke function declarations to hblib.
-    /// </summary>
     internal static class HBFunctions
     {
         [DllImport("hb", EntryPoint = "hb_register_logger", CallingConvention = CallingConvention.Cdecl)]
@@ -143,6 +140,12 @@ namespace HandBrake.Interop.Interop.HbLib
         [DllImport("hb", EntryPoint = "hb_audio_bitrate_get_next", CallingConvention = CallingConvention.Cdecl)]
         public static extern IntPtr hb_audio_bitrate_get_next(IntPtr last);
 
+        [DllImport("hb", EntryPoint = "hb_audio_autonaming_behavior_get_from_name", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int hb_audio_autonaming_behavior_get_from_name(IntPtr name);
+
+        [DllImport("hb", EntryPoint = "hb_audio_name_generate_s", CallingConvention = CallingConvention.Cdecl)]
+        public static extern IntPtr hb_audio_name_generate_s(IntPtr name, IntPtr layout, int mixdown, int keep_name, int behaviour);
+
         [DllImport("hb", EntryPoint = "hb_video_quality_get_limits", CallingConvention = CallingConvention.Cdecl)]
         public static extern void hb_video_quality_get_limits(uint codec, ref float low, ref float high, ref float granularity, ref int direction);
 
@@ -176,8 +179,8 @@ namespace HandBrake.Interop.Interop.HbLib
         [DllImport("hb", EntryPoint = "hb_audio_encoder_get_fallback_for_passthru", CallingConvention = CallingConvention.Cdecl)]
         public static extern int hb_audio_encoder_get_fallback_for_passthru(int passthru);
         
-        [DllImport("hb", EntryPoint = "hb_mixdown_is_supported", CallingConvention = CallingConvention.Cdecl)]
-        public static extern int hb_mixdown_is_supported(int mixdown, uint codec, ulong layout);
+        [DllImport("hb", EntryPoint = "hb_mixdown_is_supported_s", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int hb_mixdown_is_supported_s(int mixdown, uint codec, IntPtr layout);
 
         [DllImport("hb", EntryPoint = "hb_mixdown_has_codec_support", CallingConvention = CallingConvention.Cdecl)]
         public static extern int hb_mixdown_has_codec_support(int mixdown, uint codec);
@@ -185,11 +188,11 @@ namespace HandBrake.Interop.Interop.HbLib
         [DllImport("hb", EntryPoint = "hb_mixdown_has_remix_support", CallingConvention = CallingConvention.Cdecl)]
         public static extern int hb_mixdown_has_remix_support(int mixdown, ulong layout);
 
-        [DllImport("hb", EntryPoint = "hb_mixdown_get_best", CallingConvention = CallingConvention.Cdecl)]
-        public static extern int hb_mixdown_get_best(uint codec, ulong layout, int mixdown);
+        [DllImport("hb", EntryPoint = "hb_mixdown_get_best_s", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int hb_mixdown_get_best_s(uint codec, IntPtr layout, int mixdown);
 
-        [DllImport("hb", EntryPoint = "hb_mixdown_get_default", CallingConvention = CallingConvention.Cdecl)]
-        public static extern int hb_mixdown_get_default(uint codec, ulong layout);
+        [DllImport("hb", EntryPoint = "hb_mixdown_get_default_s", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int hb_mixdown_get_default_s(uint codec, IntPtr layout);
 
         [DllImport("hb", EntryPoint = "hb_mixdown_get_next", CallingConvention = CallingConvention.Cdecl)]
         public static extern IntPtr hb_mixdown_get_next(IntPtr last);
@@ -302,6 +305,9 @@ namespace HandBrake.Interop.Interop.HbLib
 
         [DllImport("hb", EntryPoint = "hb_get_preview_params_json", CallingConvention = CallingConvention.Cdecl)]
         public static extern IntPtr hb_get_preview_params_json(int title_idx, int preview_idx, int deinterlace, ref hb_geometry_settings_s settings);
+        
+        [DllImport("hb", EntryPoint = "hb_get_title_coverarts", CallingConvention = CallingConvention.Cdecl)]
+        public static extern IntPtr hb_get_title_coverarts(IntPtr hbHandle, int title_index);
 
         [DllImport("hb", EntryPoint = "hb_presets_builtin_init", CallingConvention = CallingConvention.Cdecl)]
         public static extern void hb_presets_builtin_init();
@@ -352,7 +358,6 @@ namespace HandBrake.Interop.Interop.HbLib
         [DllImport("hb", EntryPoint = "hb_qsv_adapters_list", CallingConvention = CallingConvention.Cdecl)]
         public static extern IntPtr hb_qsv_adapters_list();
         
-        // hb_get_preview3(hb_handle_t* h, int picture, const char * job_dict)
         [DllImport("hb", EntryPoint = "hb_get_preview3_json", CallingConvention = CallingConvention.Cdecl)]
         public static extern IntPtr hb_get_preview3_json(IntPtr hbHandle, int preview_idx, [In][MarshalAs(UnmanagedType.LPStr)] string job_dict);
     }

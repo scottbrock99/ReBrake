@@ -70,6 +70,7 @@
 		A900E6BD1D7B1B5A00CB6C0A /* libopus.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A900E6BC1D7B1B4800CB6C0A /* libopus.a */; };
 		A900E6BE1D7B1B6800CB6C0A /* libopus.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A900E6BC1D7B1B4800CB6C0A /* libopus.a */; };
 		A903C5601CCE78060026B0ED /* NSWindow+HBAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = A903C55F1CCE78060026B0ED /* NSWindow+HBAdditions.m */; };
+		A910FA612E92A77200F5740A /* HandBrake.icon in Resources */ = {isa = PBXBuildFile; fileRef = A910FA602E92A77200F5740A /* HandBrake.icon */; };
 		A91119A21C7DD58B001C463C /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 273F203B14ADBC210021BE6D /* Cocoa.framework */; };
 		A91119A31C7DD591001C463C /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 273F202214ADB8650021BE6D /* IOKit.framework */; };
 		A91119A41C7DD614001C463C /* HBSubtitlesDefaults.h in Headers */ = {isa = PBXBuildFile; fileRef = A9F4728B1976BAA70009EC65 /* HBSubtitlesDefaults.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -223,6 +224,7 @@
 		A957EBCD218DBE5900007988 /* HBAutoNamer.m in Sources */ = {isa = PBXBuildFile; fileRef = A957EBCC218DBE5900007988 /* HBAutoNamer.m */; };
 		A958EAC222E24D6400D83AF4 /* HBQueueTableViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = A958EAC422E24D6400D83AF4 /* HBQueueTableViewController.xib */; };
 		A958EAC522E24D6800D83AF4 /* HBQueueInfoViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = A958EAC722E24D6800D83AF4 /* HBQueueInfoViewController.xib */; };
+		A95967382D26A1E900EDF58D /* HBOutlineView.m in Sources */ = {isa = PBXBuildFile; fileRef = A95967372D26A1E900EDF58D /* HBOutlineView.m */; };
 		A95BA15D220C968500A2F9F9 /* HBQueueJobItem.m in Sources */ = {isa = PBXBuildFile; fileRef = A95BA15C220C968500A2F9F9 /* HBQueueJobItem.m */; };
 		A95BC1E71CD2548A008D6A33 /* volHighTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = A95BC1E51CD2548A008D6A33 /* volHighTemplate.pdf */; };
 		A95BC1E81CD2548A008D6A33 /* volLowTemplate.pdf in Resources */ = {isa = PBXBuildFile; fileRef = A95BC1E61CD2548A008D6A33 /* volLowTemplate.pdf */; };
@@ -236,13 +238,15 @@
 		A96664B51CCE48F700DA4A57 /* HBPictureHUDController.m in Sources */ = {isa = PBXBuildFile; fileRef = A96664B31CCE48F700DA4A57 /* HBPictureHUDController.m */; };
 		A96664BA1CCE493D00DA4A57 /* HBEncodingProgressHUDController.m in Sources */ = {isa = PBXBuildFile; fileRef = A96664B81CCE493D00DA4A57 /* HBEncodingProgressHUDController.m */; };
 		A96E20642B90B0A20043CFCD /* HBBadgeView.m in Sources */ = {isa = PBXBuildFile; fileRef = A96E20632B90B0A20043CFCD /* HBBadgeView.m */; };
+		A96E35732D44F35800642601 /* IOSurface.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A96E35722D44F35800642601 /* IOSurface.framework */; };
+		A96E35742D44F35F00642601 /* IOSurface.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A96E35722D44F35800642601 /* IOSurface.framework */; };
 		A96E461B278D99840016DCBB /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = A96E461A278D99840016DCBB /* Sparkle */; };
 		A9706CB41AC1436F00BAEAA8 /* HBApplication.m in Sources */ = {isa = PBXBuildFile; fileRef = A9706CB31AC1436F00BAEAA8 /* HBApplication.m */; };
 		A9706CB71AC1437800BAEAA8 /* HBExceptionAlertController.m in Sources */ = {isa = PBXBuildFile; fileRef = A9706CB61AC1437800BAEAA8 /* HBExceptionAlertController.m */; };
 		A9736F051C7DA5FE008F1D18 /* HandBrakeKit.h in Headers */ = {isa = PBXBuildFile; fileRef = A9736F041C7DA5FE008F1D18 /* HandBrakeKit.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A9736F0C1C7DA5FE008F1D18 /* HandBrakeKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A9736F021C7DA5FE008F1D18 /* HandBrakeKit.framework */; };
 		A9736F171C7DA5FE008F1D18 /* HandBrakeKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A9736F021C7DA5FE008F1D18 /* HandBrakeKit.framework */; };
-		A9736F181C7DA5FE008F1D18 /* HandBrakeKit.framework in CopyFiles */ = {isa = PBXBuildFile; fileRef = A9736F021C7DA5FE008F1D18 /* HandBrakeKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A9736F181C7DA5FE008F1D18 /* HandBrakeKit.framework in Copy Files */ = {isa = PBXBuildFile; fileRef = A9736F021C7DA5FE008F1D18 /* HandBrakeKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		A973E109216E74AC00D498EC /* HBImageUtilities.h in Headers */ = {isa = PBXBuildFile; fileRef = A9CE0A931F57EC4600724577 /* HBImageUtilities.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		A975B02220F7AF29004675CC /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A975B02020F7AF29004675CC /* Localizable.strings */; };
 		A97D8DCF24DBD3C000B16AF5 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = A91CE2D11C7DABDA0068F46F /* libz.tbd */; };
@@ -259,7 +263,7 @@
 		A9906B2C1A710920001D82D5 /* HBQueueController.m in Sources */ = {isa = PBXBuildFile; fileRef = A9906B2B1A710920001D82D5 /* HBQueueController.m */; };
 		A990C55322FF4FBA00E07CE2 /* HandBrakeKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A9736F021C7DA5FE008F1D18 /* HandBrakeKit.framework */; };
 		A992CA7F2C47B35C0087BF70 /* HBTitleSelectionRange.xib in Resources */ = {isa = PBXBuildFile; fileRef = A992CA7D2C47B35C0087BF70 /* HBTitleSelectionRange.xib */; };
-		A9998605278868220019E76F /* QuickLookUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A99985F3278868220019E76F /* QuickLookUI.framework */; };
+		A9998605278868220019E76F /* QuickLookUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A99985F3278868220019E76F /* QuickLookUI.framework */; settings = {ATTRIBUTES = (Weak, ); }; };
 		A99B98A027957FCE00DCD062 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A99B989F27957FCE00DCD062 /* Metal.framework */; };
 		A99B98A127957FD400DCD062 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A99B989F27957FCE00DCD062 /* Metal.framework */; };
 		A99E13382833B97A0006D720 /* libSvtAv1Enc.a in Frameworks */ = {isa = PBXBuildFile; fileRef = A99E13372833B97A0006D720 /* libSvtAv1Enc.a */; };
@@ -410,6 +414,34 @@
 			remoteGlobalIDString = A9736F011C7DA5FE008F1D18;
 			remoteInfo = HandBrakeKit;
 		};
+		A98CA6E82F430A6E00FDB5A7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 273F1FE014AD9DA40021BE6D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A9736F011C7DA5FE008F1D18;
+			remoteInfo = HandBrakeKit;
+		};
+		A98CA6EA2F430A7300FDB5A7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 273F1FE014AD9DA40021BE6D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A9736F011C7DA5FE008F1D18;
+			remoteInfo = HandBrakeKit;
+		};
+		A98CA6EC2F430A7600FDB5A7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 273F1FE014AD9DA40021BE6D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A9736F011C7DA5FE008F1D18;
+			remoteInfo = HandBrakeKit;
+		};
+		A98CA6EE2F430A7800FDB5A7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 273F1FE014AD9DA40021BE6D /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A9736F011C7DA5FE008F1D18;
+			remoteInfo = HandBrakeKit;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -422,14 +454,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 1;
 		};
-		273F20CA14ADC86C0021BE6D /* CopyFiles */ = {
+		273F20CA14ADC86C0021BE6D /* Copy Files */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				A9736F181C7DA5FE008F1D18 /* HandBrakeKit.framework in CopyFiles */,
+				A9736F181C7DA5FE008F1D18 /* HandBrakeKit.framework in Copy Files */,
 			);
+			name = "Copy Files";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		A939855522315630001DCAEB /* Copy Files */ = {
@@ -548,6 +581,7 @@
 		A90A0CAE1988D57200DA65CE /* HBAudioTrackPreset.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HBAudioTrackPreset.m; sourceTree = "<group>"; };
 		A91017B21A64440A00039BFB /* HBSubtitles.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HBSubtitles.h; sourceTree = "<group>"; };
 		A91017B31A64440A00039BFB /* HBSubtitles.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HBSubtitles.m; sourceTree = "<group>"; };
+		A910FA602E92A77200F5740A /* HandBrake.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = HandBrake.icon; sourceTree = "<group>"; };
 		A91485FC1F61296100374C12 /* HBFiltersViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HBFiltersViewController.h; sourceTree = "<group>"; };
 		A91485FD1F61296100374C12 /* HBFiltersViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HBFiltersViewController.m; sourceTree = "<group>"; };
 		A914BCB11BC441C700157917 /* HBPreviewView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HBPreviewView.h; sourceTree = "<group>"; };
@@ -665,6 +699,8 @@
 		A958605B2216A5E5002092B1 /* it */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A958EAC322E24D6400D83AF4 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/HBQueueTableViewController.xib; sourceTree = "<group>"; };
 		A958EAC622E24D6800D83AF4 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/HBQueueInfoViewController.xib; sourceTree = "<group>"; };
+		A95967362D26A1E900EDF58D /* HBOutlineView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HBOutlineView.h; sourceTree = "<group>"; };
+		A95967372D26A1E900EDF58D /* HBOutlineView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HBOutlineView.m; sourceTree = "<group>"; };
 		A9597A281A49749D00007771 /* HBRange+UIAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "HBRange+UIAdditions.h"; sourceTree = "<group>"; };
 		A9597A291A49749D00007771 /* HBRange+UIAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "HBRange+UIAdditions.m"; sourceTree = "<group>"; };
 		A95BA15B220C968500A2F9F9 /* HBQueueJobItem.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HBQueueJobItem.h; sourceTree = "<group>"; };
@@ -725,6 +761,7 @@
 		A96CD1751BCC5F9100F372F1 /* HBMutablePreset.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HBMutablePreset.m; sourceTree = "<group>"; };
 		A96E20622B90B0A20043CFCD /* HBBadgeView.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = HBBadgeView.h; sourceTree = "<group>"; };
 		A96E20632B90B0A20043CFCD /* HBBadgeView.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HBBadgeView.m; sourceTree = "<group>"; };
+		A96E35722D44F35800642601 /* IOSurface.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOSurface.framework; path = System/Library/Frameworks/IOSurface.framework; sourceTree = SDKROOT; };
 		A9706CB21AC1436F00BAEAA8 /* HBApplication.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HBApplication.h; sourceTree = "<group>"; };
 		A9706CB31AC1436F00BAEAA8 /* HBApplication.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HBApplication.m; sourceTree = "<group>"; };
 		A9706CB51AC1437800BAEAA8 /* HBExceptionAlertController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HBExceptionAlertController.h; sourceTree = "<group>"; };
@@ -1262,6 +1299,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A96E35732D44F35800642601 /* IOSurface.framework in Frameworks */,
 				A9C3A8F7278DFFA500839EDF /* Foundation.framework in Frameworks */,
 				A9A25D9C21182741005A8A0F /* CoreMedia.framework in Frameworks */,
 				A9AB9AA821181CC700BB3C7E /* CoreVideo.framework in Frameworks */,
@@ -1311,12 +1349,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				273F203C14ADBC210021BE6D /* Cocoa.framework in Frameworks */,
+				A9E1467B16BC2ABD00C307BC /* QuartzCore.framework in Frameworks */,
 				A913DDFC2AAB828D004D2C5E /* Metal.framework in Frameworks */,
 				A9998605278868220019E76F /* QuickLookUI.framework in Frameworks */,
-				273F203C14ADBC210021BE6D /* Cocoa.framework in Frameworks */,
-				A96E461B278D99840016DCBB /* Sparkle in Frameworks */,
-				A9E1467B16BC2ABD00C307BC /* QuartzCore.framework in Frameworks */,
 				A9736F171C7DA5FE008F1D18 /* HandBrakeKit.framework in Frameworks */,
+				A96E461B278D99840016DCBB /* Sparkle in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1356,6 +1394,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A96E35742D44F35F00642601 /* IOSurface.framework in Frameworks */,
 				A9A25D9D21182753005A8A0F /* CoreMedia.framework in Frameworks */,
 				A9AB9AA5211819A500BB3C7E /* VideoToolbox.framework in Frameworks */,
 				A9ABD1AA1E2A0F8F00EC8B65 /* CoreGraphics.framework in Frameworks */,
@@ -1413,7 +1452,6 @@
 		271BA4C714B1236D00BC1D2C /* Static Libraries */ = {
 			isa = PBXGroup;
 			children = (
-				A9E34AD4297871FE00C5DD82 /* libdovi.a */,
 				1CDCF0C1241F28D400FB62C6 /* libturbojpeg.a */,
 				1C280BF320BD58DD00D5ECC2 /* libspeex.a */,
 				1CBC683320BE014800A26CC2 /* liblzma.a */,
@@ -1500,6 +1538,7 @@
 		273F203414ADBAC30021BE6D /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				A96E35722D44F35800642601 /* IOSurface.framework */,
 				A99B989F27957FCE00DCD062 /* Metal.framework */,
 				273F202214ADB8650021BE6D /* IOKit.framework */,
 				A95798DA278DEAE500AA7C7D /* AppKit.framework */,
@@ -1548,6 +1587,7 @@
 			isa = PBXGroup;
 			children = (
 				3490BCB31614CF8D002A5AD7 /* HandBrake.icns */,
+				A910FA602E92A77200F5740A /* HandBrake.icon */,
 				A975B02020F7AF29004675CC /* Localizable.strings */,
 				273F217914ADDDA10021BE6D /* English.lproj */,
 				D86C9DD41C6D372500F06F1B /* Assets.xcassets */,
@@ -1592,6 +1632,7 @@
 			children = (
 				277EFE9217ED799E001D4A6A /* libfdk-aac.a */,
 				22CC9E74191EBEA500C69D81 /* libx265.a */,
+				A9E34AD4297871FE00C5DD82 /* libdovi.a */,
 			);
 			name = "Static Libraries (optional)";
 			sourceTree = "<group>";
@@ -2001,6 +2042,8 @@
 				A9F7102519A475EC00F61301 /* HBDockTile.m */,
 				A9EA43661A2210C400785E95 /* HBTableView.h */,
 				A9EA43671A2210C400785E95 /* HBTableView.m */,
+				A95967362D26A1E900EDF58D /* HBOutlineView.h */,
+				A95967372D26A1E900EDF58D /* HBOutlineView.m */,
 				A9D0FA751C1C284D0003F2A9 /* HBFocusRingView.h */,
 				A9D0FA761C1C284D0003F2A9 /* HBFocusRingView.m */,
 				A9C61F9C22E31CDB00C28E7C /* HBFlippedClipView.h */,
@@ -2138,7 +2181,7 @@
 				273F203514ADBC200021BE6D /* Sources */,
 				273F203614ADBC200021BE6D /* Frameworks */,
 				273F203714ADBC200021BE6D /* Resources */,
-				273F20CA14ADC86C0021BE6D /* CopyFiles */,
+				273F20CA14ADC86C0021BE6D /* Copy Files */,
 				A939855522315630001DCAEB /* Copy Files */,
 			);
 			buildRules = (
@@ -2169,6 +2212,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				A98CA6EB2F430A7300FDB5A7 /* PBXTargetDependency */,
 			);
 			name = HandBrakeXPCService2;
 			productName = HandBrakeXPCService;
@@ -2186,6 +2230,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				A98CA6ED2F430A7600FDB5A7 /* PBXTargetDependency */,
 			);
 			name = HandBrakeXPCService3;
 			productName = HandBrakeXPCService;
@@ -2203,6 +2248,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				A98CA6EF2F430A7800FDB5A7 /* PBXTargetDependency */,
 			);
 			name = HandBrakeXPCService4;
 			productName = HandBrakeXPCService;
@@ -2220,6 +2266,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				A98CA6E92F430A6E00FDB5A7 /* PBXTargetDependency */,
 			);
 			name = HandBrakeXPCService;
 			productName = HandBrakeXPCService;
@@ -2270,8 +2317,9 @@
 		273F1FE014AD9DA40021BE6D /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
+				BuildIndependentTargetsInParallel = YES;
 				CLASSPREFIX = HB;
-				LastUpgradeCheck = 1610;
+				LastUpgradeCheck = 2620;
 				ORGANIZATIONNAME = HandBrake;
 				TargetAttributes = {
 					273F203814ADBC200021BE6D = {
@@ -2374,6 +2422,7 @@
 				A9A96BD420CAD63000A39AFB /* Queue.xib in Resources */,
 				A9A96BE020CAD66500A39AFB /* Preferences.xib in Resources */,
 				A91AD3471FB5D9AA00AEA822 /* AddPreset.xib in Resources */,
+				A910FA612E92A77200F5740A /* HandBrake.icon in Resources */,
 				A9E1468216BC2AD800C307BC /* PlayTemplate.pdf in Resources */,
 				A9A96BAD20CAD5A200A39AFB /* MainMenu.xib in Resources */,
 				A992CA7F2C47B35C0087BF70 /* HBTitleSelectionRange.xib in Resources */,
@@ -2555,6 +2604,7 @@
 				A96127DF22E0994E0086E6DC /* HBQueueInfoViewController.m in Sources */,
 				A97ECB8222E1D85500570935 /* HBQueue.m in Sources */,
 				A93CD3172C47CAFC00B11335 /* HBTitleSelectionRange.m in Sources */,
+				A95967382D26A1E900EDF58D /* HBOutlineView.m in Sources */,
 				A92B148220CA9F7700146FD8 /* HBHUDView.m in Sources */,
 				A9150DAE243F7BE200694870 /* HBQueueDockTileController.m in Sources */,
 				A9B3B63922E2EA58001CEB9A /* HBQueueItemWorkingView.m in Sources */,
@@ -2715,6 +2765,26 @@
 			isa = PBXTargetDependency;
 			target = A9736F011C7DA5FE008F1D18 /* HandBrakeKit */;
 			targetProxy = A9736F0D1C7DA5FE008F1D18 /* PBXContainerItemProxy */;
+		};
+		A98CA6E92F430A6E00FDB5A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A9736F011C7DA5FE008F1D18 /* HandBrakeKit */;
+			targetProxy = A98CA6E82F430A6E00FDB5A7 /* PBXContainerItemProxy */;
+		};
+		A98CA6EB2F430A7300FDB5A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A9736F011C7DA5FE008F1D18 /* HandBrakeKit */;
+			targetProxy = A98CA6EA2F430A7300FDB5A7 /* PBXContainerItemProxy */;
+		};
+		A98CA6ED2F430A7600FDB5A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A9736F011C7DA5FE008F1D18 /* HandBrakeKit */;
+			targetProxy = A98CA6EC2F430A7600FDB5A7 /* PBXContainerItemProxy */;
+		};
+		A98CA6EF2F430A7800FDB5A7 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A9736F011C7DA5FE008F1D18 /* HandBrakeKit */;
+			targetProxy = A98CA6EE2F430A7800FDB5A7 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -3726,7 +3796,8 @@
 		273F205414ADBC210021BE6D /* debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = HandBrake;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ANALYZER_SECURITY_FLOATLOOPCOUNTER = YES;
 				CLANG_ANALYZER_SECURITY_INSECUREAPI_RAND = YES;
 				CLANG_ANALYZER_SECURITY_INSECUREAPI_STRCPY = YES;
@@ -3759,7 +3830,8 @@
 		273F205514ADBC210021BE6D /* release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = HandBrake;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ANALYZER_SECURITY_FLOATLOOPCOUNTER = YES;
 				CLANG_ANALYZER_SECURITY_INSECUREAPI_RAND = YES;
 				CLANG_ANALYZER_SECURITY_INSECUREAPI_STRCPY = YES;
@@ -5300,7 +5372,8 @@
 		A9A5CD9E1E32072F00947914 /* debug-sandbox */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = HandBrake;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ANALYZER_SECURITY_FLOATLOOPCOUNTER = YES;
 				CLANG_ANALYZER_SECURITY_INSECUREAPI_RAND = YES;
 				CLANG_ANALYZER_SECURITY_INSECUREAPI_STRCPY = YES;
@@ -5572,7 +5645,8 @@
 		A9A5CDA41E32073800947914 /* release-sandbox */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				ASSETCATALOG_COMPILER_APPICON_NAME = HandBrake;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CLANG_ANALYZER_SECURITY_FLOATLOOPCOUNTER = YES;
 				CLANG_ANALYZER_SECURITY_INSECUREAPI_RAND = YES;
 				CLANG_ANALYZER_SECURITY_INSECUREAPI_STRCPY = YES;
@@ -5614,7 +5688,7 @@
 				A9A5CD9F1E32073800947914 /* release-sandbox */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = release;
+			defaultConfigurationName = "release-sandbox";
 		};
 		273F200714ADAE950021BE6D /* Build configuration list for PBXNativeTarget "HandBrakeCLI" */ = {
 			isa = XCConfigurationList;
@@ -5625,7 +5699,7 @@
 				A9A5CDA11E32073800947914 /* release-sandbox */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = release;
+			defaultConfigurationName = "release-sandbox";
 		};
 		273F205314ADBC210021BE6D /* Build configuration list for PBXNativeTarget "HandBrake" */ = {
 			isa = XCConfigurationList;
@@ -5636,7 +5710,7 @@
 				A9A5CDA41E32073800947914 /* release-sandbox */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = release;
+			defaultConfigurationName = "release-sandbox";
 		};
 		273F217114ADD2170021BE6D /* Build configuration list for PBXLegacyTarget "external" */ = {
 			isa = XCConfigurationList;
@@ -5647,7 +5721,7 @@
 				A9A5CDA01E32073800947914 /* release-sandbox */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = release;
+			defaultConfigurationName = "release-sandbox";
 		};
 		A93341BF243E1583003A82C2 /* Build configuration list for PBXNativeTarget "HandBrakeXPCService2" */ = {
 			isa = XCConfigurationList;
@@ -5658,7 +5732,7 @@
 				A93341C3243E1583003A82C2 /* release-sandbox */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = release;
+			defaultConfigurationName = "release-sandbox";
 		};
 		A93341D0243E158B003A82C2 /* Build configuration list for PBXNativeTarget "HandBrakeXPCService3" */ = {
 			isa = XCConfigurationList;
@@ -5669,7 +5743,7 @@
 				A93341D4243E158B003A82C2 /* release-sandbox */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = release;
+			defaultConfigurationName = "release-sandbox";
 		};
 		A93341E1243E158E003A82C2 /* Build configuration list for PBXNativeTarget "HandBrakeXPCService4" */ = {
 			isa = XCConfigurationList;
@@ -5680,7 +5754,7 @@
 				A93341E5243E158E003A82C2 /* release-sandbox */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = release;
+			defaultConfigurationName = "release-sandbox";
 		};
 		A964D3A522FDE8EE00DFCAEA /* Build configuration list for PBXNativeTarget "HandBrakeXPCService" */ = {
 			isa = XCConfigurationList;
@@ -5691,7 +5765,7 @@
 				A964D3A422FDE8EE00DFCAEA /* release-sandbox */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = release;
+			defaultConfigurationName = "release-sandbox";
 		};
 		A96A4F81217A4C2B00755E35 /* Build configuration list for PBXAggregateTarget "FakeTarget" */ = {
 			isa = XCConfigurationList;
@@ -5702,7 +5776,7 @@
 				A96A4F80217A4C2B00755E35 /* release-sandbox */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = release;
+			defaultConfigurationName = "release-sandbox";
 		};
 		A9736F1D1C7DA5FE008F1D18 /* Build configuration list for PBXNativeTarget "HandBrakeKit" */ = {
 			isa = XCConfigurationList;
@@ -5713,7 +5787,7 @@
 				A9A5CDA21E32073800947914 /* release-sandbox */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = release;
+			defaultConfigurationName = "release-sandbox";
 		};
 		A9736F1E1C7DA5FE008F1D18 /* Build configuration list for PBXNativeTarget "HandBrakeKitTests" */ = {
 			isa = XCConfigurationList;
@@ -5724,7 +5798,7 @@
 				A9A5CDA31E32073800947914 /* release-sandbox */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = release;
+			defaultConfigurationName = "release-sandbox";
 		};
 /* End XCConfigurationList section */
 
@@ -5734,7 +5808,7 @@
 			repositoryURL = "https://github.com/HandBrake/Sparkle";
 			requirement = {
 				kind = exactVersion;
-				version = "2.6.4-handbrake";
+				version = "2.9.2-handbrake";
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */

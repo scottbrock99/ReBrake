@@ -31,11 +31,14 @@ NSString * const HBVideoChangedNotification = @"HBVideoChangedNotification";
 - (instancetype)initWithJob:(HBJob *)job
 {
     self = [super init];
-    if (self) {
+    if (self)
+    {
         _encoder = HB_VCODEC_X264;
         _avgBitrate = 1000;
         _quality = 18.0;
         _qualityMaxValue = 51.0f;
+        _colorRange = HBVideoColorRangeLimited;
+        _passthruHDRDynamicMetadata = HBVideoHDRDynamicMetadataPassthruAll;
         _job = job;
 
         _preset = @"medium";
@@ -165,6 +168,16 @@ NSString * const HBVideoChangedNotification = @"HBVideoChangedNotification";
         [[self.undo prepareWithInvocationTarget:self] setFrameRateMode:_frameRateMode];
     }
     _frameRateMode = frameRateMode;
+    [self postChangedNotification];
+}
+
+- (void)setColorRange:(HBVideoColorRange)colorRange
+{
+    if (colorRange != _colorRange)
+    {
+        [[self.undo prepareWithInvocationTarget:self] setColorRange:_colorRange];
+    }
+    _colorRange = colorRange;
     [self postChangedNotification];
 }
 
@@ -395,8 +408,6 @@ NSString * const HBVideoChangedNotification = @"HBVideoChangedNotification";
 {
     NSMutableArray<NSString *> *temp = [NSMutableArray array];
 
-    [temp addObject:@"none"];
-
     const char * const *tunes = hb_video_encoder_get_tunes(self.encoder);
 
     for (int i = 0; tunes != NULL && tunes[i] != NULL; i++)
@@ -476,8 +487,12 @@ NSString * const HBVideoChangedNotification = @"HBVideoChangedNotification";
         copy->_frameRate = _frameRate;
         copy->_frameRateMode = _frameRateMode;
 
+        copy->_colorRange = _colorRange;
+
         copy->_multiPass = _multiPass;
         copy->_turboMultiPass = _turboMultiPass;
+
+        copy->_passthruHDRDynamicMetadata = _passthruHDRDynamicMetadata;
 
         copy->_preset = [_preset copy];
         copy->_tune = [_tune copy];
@@ -515,8 +530,12 @@ NSString * const HBVideoChangedNotification = @"HBVideoChangedNotification";
     encodeInt(_frameRate);
     encodeInteger(_frameRateMode);
 
+    encodeInteger(_colorRange);
+
     encodeBool(_multiPass);
     encodeBool(_turboMultiPass);
+
+    encodeInteger(_passthruHDRDynamicMetadata);
 
     encodeObject(_preset);
     encodeObject(_tune);
@@ -543,8 +562,13 @@ NSString * const HBVideoChangedNotification = @"HBVideoChangedNotification";
 
     decodeInt(_frameRate); if (_frameRate < 0) { goto fail; }
     decodeInteger(_frameRateMode); if (_frameRateMode < HBVideoFrameRateModeVFR_PFR || _frameRateMode > HBVideoFrameRateModeCFR) { goto fail; }
+
+    decodeInteger(_colorRange); if (_colorRange != HBVideoColorRangeAuto && _colorRange != HBVideoColorRangeLimited && _colorRange != HBVideoColorRangeFull) { goto fail; }
+
     decodeBool(_multiPass);
     decodeBool(_turboMultiPass);
+
+    decodeInteger(_passthruHDRDynamicMetadata); if (_passthruHDRDynamicMetadata < HBVideoHDRDynamicMetadataPassthruOff || _passthruHDRDynamicMetadata > HBVideoHDRDynamicMetadataPassthruAll) { goto fail; }
 
     decodeObjectOrFail(_preset, NSString);
     decodeObjectOrFail(_tune, NSString);
@@ -701,11 +725,30 @@ fail:
     }
     self.frameRate = intValue;
 
+    self.colorRange = (HBVideoColorRange)[settings[@"Video"][@"ColorRange"] intValue];
+
     // 2 Pass Encoding.
     self.multiPass = [preset[@"VideoMultiPass"] boolValue];
 
     // Turbo 1st pass for 2 Pass Encoding.
     self.turboMultiPass = [preset[@"VideoTurboMultiPass"] boolValue];
+
+    if ([preset[@"VideoPasshtruHDRDynamicMetadata"] isEqualToString:@"off"])
+    {
+        self.passthruHDRDynamicMetadata = HBVideoHDRDynamicMetadataPassthruOff;
+    }
+    else if ([preset[@"VideoPasshtruHDRDynamicMetadata"] isEqualToString:@"hdr10plus"])
+    {
+        self.passthruHDRDynamicMetadata = HBVideoHDRDynamicMetadataPassthruHDR10Plus;
+    }
+    else if ([preset[@"VideoPasshtruHDRDynamicMetadata"] isEqualToString:@"dovi"])
+    {
+        self.passthruHDRDynamicMetadata = HBVideoHDRDynamicMetadataPassthruDolbyVision;
+    }
+    else
+    {
+        self.passthruHDRDynamicMetadata = HBVideoHDRDynamicMetadataPassthruAll;
+    }
 
     self.notificationsEnabled = YES;
 }
@@ -761,8 +804,37 @@ fail:
         }
     }
 
+    switch (self.colorRange)
+    {
+        case HBVideoColorRangeAuto:
+            preset[@"VideoColorRange"] = @"auto";
+            break;
+        case HBVideoColorRangeFull:
+            preset[@"VideoColorRange"] = @"full";
+            break;
+        case HBVideoColorRangeLimited:
+            preset[@"VideoColorRange"] = @"limited";
+            break;
+    }
+
     preset[@"VideoMultiPass"] = @(self.multiPass);
     preset[@"VideoTurboMultiPass"] = @(self.turboMultiPass);
+
+    switch (self.passthruHDRDynamicMetadata)
+    {
+        case HBVideoHDRDynamicMetadataPassthruOff:
+            preset[@"VideoPasshtruHDRDynamicMetadata"] = @"off";
+            break;
+        case HBVideoHDRDynamicMetadataPassthruHDR10Plus:
+            preset[@"VideoPasshtruHDRDynamicMetadata"] = @"hdr10plus";
+            break;
+        case HBVideoHDRDynamicMetadataPassthruDolbyVision:
+            preset[@"VideoPasshtruHDRDynamicMetadata"] = @"dolbyvision";
+            break;
+        case HBVideoHDRDynamicMetadataPassthruAll:
+            preset[@"VideoPasshtruHDRDynamicMetadata"] = @"all";
+            break;
+    }
 }
 
 @end

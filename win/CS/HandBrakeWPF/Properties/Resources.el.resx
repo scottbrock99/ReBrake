@@ -195,10 +195,10 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Είστε σίγουροι;</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>ReBrake</value>
+    <value>HandBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>Το ReBrake κωδικοποιεί ήδη.</value>
+    <value>Το HandBrake κωδικοποιεί ήδη.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Υπάρχουν εργασίες στην ουρά με την ίδια διαδρομή προορισμού. Επιλέξτε διαφορετική διαδρομή για αυτήν την εργασία.</value>
@@ -364,12 +364,12 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Δεν βρέθηκε έγκυρη πηγή ή τίτλοι.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>Το ReBrake δεν μπορεί να κωδικοποιήσει την επιλεγμένη πηγή, καθώς δεν βρήκε έγκυρη πηγή με τίτλους προς κωδικοποίηση.
+    <value>Το HandBrake δεν μπορεί να κωδικοποιήσει την επιλεγμένη πηγή, καθώς δεν βρήκε έγκυρη πηγή με τίτλους προς κωδικοποίηση.
 Αυτό μπορεί να οφείλεται σε έναν από τους παρακάτω λόγους:
 
 - Η διάρκεια κάθε τίτλου πηγής είναι κάτω από την επιλογή "Ελάχιστη διάρκεια τίτλου" στο "Προτιμήσεις &gt; Προχωρημένες'. 
-- Το αρχείο προέλευσης δεν είναι έγκυρο αρχείο βίντεο ή είναι σε μορφή που δεν υποστηρίζει το ReBrake.
-- Η πηγή μπορεί να προστατεύεται από αντιγραφή ή να περιέχει DRM. Λάβετε υπόψη ότι το ReBrake δεν υποστηρίζει την αφαίρεση των προστασιών αντιγραφής.
+- Το αρχείο προέλευσης δεν είναι έγκυρο αρχείο βίντεο ή είναι σε μορφή που δεν υποστηρίζει το HandBrake.
+- Η πηγή μπορεί να προστατεύεται από αντιγραφή ή να περιέχει DRM. Λάβετε υπόψη ότι το HandBrake δεν υποστηρίζει την αφαίρεση των προστασιών αντιγραφής.
 
 Το αρχείο καταγραφής δραστηριότητας μπορεί να έχει περισσότερες πληροφορίες.</value>
   </data>
@@ -440,11 +440,7 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Προέκυψε ένα άγνωστο σφάλμα.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>Μια νέα ενημέρωση είναι διαθέσιμη! Ελέγξτε τον ιστότοπο για σημειώσεις έκδοσης.</value>
-  </data>
-  <data name="OptionsViewModel_64bitAvailable" xml:space="preserve">
-    <value>Το σύστημά σας υποστηρίζει την έκδοση 64bit του HandBrake! Αυτό προσφέρει βελτιώσεις απόδοσης και σταθερότητας σε σχέση με την έκδοση των 32bit.
-    Ελέγξτε τον ιστότοπο για σημειώσεις έκδοσης.</value>
+    <value>HandBrake {0} is now Available! Please check the website for release notes.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>Δεν υπάρχουν νέες ενημερώσεις αυτήν τη στιγμή.</value>
@@ -694,7 +690,7 @@ Encoding 1 Job</value>
     <value>Το αρχείο μπορεί να είναι κατεστραμμένο ή από παλαιότερη μη συμβατή έκδοση του HandBrake</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>Το ReBrake κωδικοποιεί ήδη ένα αρχείο.</value>
+    <value>Το HandBrake κωδικοποιεί ήδη ένα αρχείο.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Σταματήστε την τρέχουσα κωδικοποίηση. Εάν το πρόβλημα παραμένει, επανεκκινήστε το HandBrake.</value>
@@ -1038,7 +1034,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Προεπισκόπηση</value>
   </data>
   <data name="MainView_ProgressStatusWithTask" xml:space="preserve">
-    <value>Κωδικοποίηση: {0}, {1:00.00}%, Χρονος που απομένει: {2}, {3}</value>
+    <value>{0}, {1:00.00}%, Time Remaining: {2}</value>
   </data>
   <data name="MainView_Range" xml:space="preserve">
     <value>Επιλογή εύρους πηγής. Από προεπιλογή, επιλέγονται όλα τα κεφάλαια και κωδικοποιείται ολόκληρη η πηγή.</value>
@@ -1144,7 +1140,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Εκκαθάριση αρχείων καταγραφής παλαιότερα των 7 ημερών</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Σχετικά με το ReBrake</value>
+    <value>Σχετικά με το HandBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Προχωρημένο</value>
@@ -1454,7 +1450,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Ρυθμίσεις εικόνας:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Κλείστε το ReBrake</value>
+    <value>Κλείστε το HandBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Επανάληψη όλων των εργασιών</value>
@@ -1657,6 +1653,9 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
   <data name="VideoView_Codec" xml:space="preserve">
     <value>Κωδικοποιητής βίντεο:</value>
   </data>
+  <data name="VideoView_ColourRange" xml:space="preserve">
+    <value>Color Range:</value>
+  </data>
   <data name="VideoView_ConstantFramerate" xml:space="preserve">
     <value>Σταθερός ρυθμός καρέ</value>
   </data>
@@ -1709,7 +1708,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Χρήση Γλώσσας Συστήματος</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Σχετικά με το ReBrake</value>
+    <value>Σχετικά με το HandBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Or drop a file, set of files or folder here ...</value>
@@ -2156,7 +2155,7 @@ You can drag/drop or enter the text above.</value>
     <value>Μια νέα έκδοση του HandBrake είναι διαθέσιμη!</value>
   </data>
   <data name="About_Copyright" xml:space="preserve">
-    <value>Copyright (C) 2003-2024 The HandBrake Team</value>
+    <value>Copyright (C) 2003-2026 The HandBrake Team</value>
   </data>
   <data name="Options_LowBatteryLevel" xml:space="preserve">
     <value>Χαμηλό επίπεδο μπαταρίας:</value>
@@ -2224,16 +2223,16 @@ You can drag/drop or enter the text above.</value>
     <value>Προσαρμοσμένο (Δεν Περιορίζεται)</value>
   </data>
   <data name="PaddingMode_Fill" xml:space="preserve">
-    <value>Γέμισμα (Surround)</value>
+    <value>Width &amp; Height</value>
   </data>
   <data name="PaddingMode_Height" xml:space="preserve">
-    <value>Ύψος (Pillarbox)</value>
+    <value>Height (Letterbox)</value>
   </data>
   <data name="PaddingMode_None" xml:space="preserve">
     <value>Κανένα</value>
   </data>
   <data name="PaddingMode_Width" xml:space="preserve">
-    <value>Πλάτος (Letterbox)</value>
+    <value>Width (Pillarbox)</value>
   </data>
   <data name="PictureSettingsView_Padding" xml:space="preserve">
     <value>Γέμισμα:</value>
@@ -2288,9 +2287,6 @@ You can drag/drop or enter the text above.</value>
   </data>
   <data name="PictureSettingsResLimitModes_none" xml:space="preserve">
     <value>Κανένα</value>
-  </data>
-  <data name="PresetManger_Title" xml:space="preserve">
-    <value>Διαχείριση προεπιλογών</value>
   </data>
   <data name="ManagePresetView_DeleteBuiltIn" xml:space="preserve">
     <value>Διαγραφή ενσωματωμένων προεπιλογών</value>
@@ -2478,9 +2474,8 @@ You can drag/drop or enter the text above.</value>
     <value>Έλεγχος για ενημερώσεις;</value>
   </data>
   <data name="OptionsViewModel_UpdateNotice" xml:space="preserve">
-    <value>Πριν από την ενημέρωση:
-- Βεβαιωθείτε ότι δεν υπάρχουν κωδικοποιήσεις σε εκκρεμότητα στην ουρά. 
-- Δημιουργήστε αντίγραφα ασφαλείας ή σημειώστε τυχόν προσαρμοσμένες προεπιλογές που έχετε δημιουργήσει, καθώς ενδέχεται να μην είναι πλήρως συμβατές με νεότερες εκδόσεις.</value>
+    <value>- Make sure there are no pending encodes in the queue. 
+- Backup or make a note of any custom presets you have created as they may not be fully compatible with newer versions.</value>
   </data>
   <data name="Preset_Default" xml:space="preserve">
     <value>(Προκαθορισμένο)</value>
@@ -2565,10 +2560,10 @@ You can drag/drop or enter the text above.</value>
 Υποστηρίζονται μόνο αρχεία ουράς από την τρέχουσα έκδοση.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Η κωδικοποίηση στο ReBrake ολοκληρώθηκε!</value>
+    <value>Η κωδικοποίηση στο HandBrake ολοκληρώθηκε!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Η ουρά στο ReBrake ολοκληρώθηκε!</value>
+    <value>Η ουρά στο HandBrake ολοκληρώθηκε!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Αυτό θα απενεργοποιήσει επίσης τις επιλογές εμφάνισης ειδοποιήσεων στη γραμμή εργασιών των Windows στην καρτέλα "Όταν τελειώσει". Ενεργοποιήστε την ξανά εάν θέλετε πάλι αυτήν τη δυνατότητα.</value>
@@ -2636,7 +2631,7 @@ You can drag/drop or enter the text above.</value>
     <value>Προτιμά τη χρήση πολλαπλών μηχανών πολυμέσων για την επιτάχυνση μιας μεμονωμένης κωδικοποίησης όπου υποστηρίζεται. Απενεργοποιήστε για να επιτρέψετε την εξισορρόπηση φορτίου πολλαπλών παράλληλων κωδικοποιήσεων σε μηχανές πολυμέσων.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Ανοίξτε το ReBrake</value>
+    <value>Ανοίξτε το HandBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Η υποστήριξη κωδικοποίησης υλικού έχει απενεργοποιηθεί καθώς αποτελεί συχνή αιτία προβλημάτων εκκίνησης.
@@ -2645,13 +2640,13 @@ You can drag/drop or enter the text above.</value>
 Η υποστήριξη κωδικοποίησης υλικού μπορεί να ενεργοποιηθεί ξανά στις προτιμήσεις.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>Το ReBrake δεν μπόρεσε να ξεκινήσει.</value>
+    <value>Το HandBrake δεν μπόρεσε να ξεκινήσει.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Επαναφορά Ασφαλής Λειτουργία</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Επανεκκινήστε το ReBrake.</value>
+    <value>Επανεκκινήστε το HandBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Εξαγωγή Στατιστικών Δεδομένων Ουράς (csv)</value>
@@ -2863,7 +2858,7 @@ To allow multiple simultaneous encodes, turn on "Process Isolation" in Tools Men
     <value>Start Later</value>
   </data>
   <data name="QueueView_QueueStartTime" xml:space="preserve">
-    <value>Queue Start Time:</value>
+    <value>Queue will automatically start at:</value>
   </data>
   <data name="QueueView_EncodeShutdown" xml:space="preserve">
     <value>Shutting Down Encode ...</value>
@@ -2939,5 +2934,133 @@ To allow multiple simultaneous encodes, turn on "Process Isolation" in Tools Men
   </data>
   <data name="Options_MaxTitleScanDuration" xml:space="preserve">
     <value>Maximum DVD and Blu-ray title duration in seconds. Longer titles will be skipped:</value>
+  </data>
+  <data name="DefaultRangeMode_Chapters" xml:space="preserve">
+    <value>Κεφάλαια</value>
+  </data>
+  <data name="DefaultRangeMode_Seconds" xml:space="preserve">
+    <value>Δευτερόλεπτα</value>
+  </data>
+  <data name="DefaultRangeMode_Frames" xml:space="preserve">
+    <value>Εικόνες</value>
+  </data>
+  <data name="Options_RangeModeSelection" xml:space="preserve">
+    <value>Default Range Mode for Titles:</value>
+  </data>
+  <data name="WhenDone_CustomAction" xml:space="preserve">
+    <value>Custom Action</value>
+  </data>
+  <data name="OptionsView_CustomActionConfig" xml:space="preserve">
+    <value>'Custom Action' Configuration:</value>
+  </data>
+  <data name="MainView_OpenAutonamePreferences" xml:space="preserve">
+    <value>Open Autoname Preferences</value>
+  </data>
+  <data name="Options_RunAction" xml:space="preserve">
+    <value>Run Script / Executable: </value>
+  </data>
+  <data name="OptionsViewModel_PortableMode" xml:space="preserve">
+    <value>HandBrake is currently configured in portable mode. To update a portable install, please download the latest update from the website.</value>
+  </data>
+  <data name="MetaData_Add" xml:space="preserve">
+    <value>Add Row</value>
+  </data>
+  <data name="MainView_DebugMenu" xml:space="preserve">
+    <value>Debug Menu</value>
+  </data>
+  <data name="MainView_DebugExportData" xml:space="preserve">
+    <value>Export debug file (JSON)</value>
+  </data>
+  <data name="MainView_DebugImportData" xml:space="preserve">
+    <value>Import debug file (JSON)</value>
+  </data>
+  <data name="MainView_DebugQualitySweep" xml:space="preserve">
+    <value>Add to Queue - Quality Sweep</value>
+  </data>
+  <data name="LogView_ChooseLogFile" xml:space="preserve">
+    <value>Choose log file :</value>
+  </data>
+  <data name="LogView_AutoScrolling" xml:space="preserve">
+    <value>Auto Scroll</value>
+  </data>
+  <data name="LogLevel_Minimised" xml:space="preserve">
+    <value>Minimised</value>
+  </data>
+  <data name="LogLevel_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="LogLevel_Extended" xml:space="preserve">
+    <value>Extended</value>
+  </data>
+  <data name="QueueView_CancelDelayStart" xml:space="preserve">
+    <value>Cancel Delay</value>
+  </data>
+  <data name="QueueView_StartQueueNow" xml:space="preserve">
+    <value>Start Queue (Immediately)</value>
+  </data>
+  <data name="AudioTrackNaming_None" xml:space="preserve">
+    <value>Κανένα</value>
+  </data>
+  <data name="AudioTrackNaming_Unnamed" xml:space="preserve">
+    <value>Unnamed Only</value>
+  </data>
+  <data name="AudioTrackNaming_All" xml:space="preserve">
+    <value>All Tracks</value>
+  </data>
+  <data name="AudioDefaultsView_NamingBehaviour" xml:space="preserve">
+    <value>Track Naming Behaviour:</value>
+  </data>
+  <data name="AudioDefaultsView_AutoNaming" xml:space="preserve">
+    <value>Autonaming:</value>
+  </data>
+  <data name="AudioDefaultsView_PassthruTrackNames" xml:space="preserve">
+    <value>Passthru Track Names</value>
+  </data>
+  <data name="SubtitlesDefaultsView_PassthruTrackName" xml:space="preserve">
+    <value>Passthru Track Names</value>
+  </data>
+  <data name="VideoColourRange_SameAsSource" xml:space="preserve">
+    <value>Το ίδιο με την πηγή</value>
+  </data>
+  <data name="VideoColourRange_Full" xml:space="preserve">
+    <value>Full</value>
+  </data>
+  <data name="VideoColourRange_Limited" xml:space="preserve">
+    <value>Limited</value>
+  </data>
+  <data name="DarkTheme_Modern" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="Options_BeforeUpdating" xml:space="preserve">
+    <value>Before Updating</value>
+  </data>
+  <data name="Options_UpdateNotComplete" xml:space="preserve">
+    <value>The update install was cancelled. </value>
+  </data>
+  <data name="AboutView_ReleaseNotes" xml:space="preserve">
+    <value>Release Notes</value>
+  </data>
+  <data name="Options_ReleaseNotesDesc" xml:space="preserve">
+    <value>You can find out about the latest changes to HandBrake at:</value>
+  </data>
+  <data name="PresetUiType_Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="PresetUiType_Overlay" xml:space="preserve">
+    <value>Overlay</value>
+  </data>
+  <data name="OptionsView_PresetUiType" xml:space="preserve">
+    <value>Display toolbar preset popup as:</value>
+  </data>
+  <data name="QueueViewModel_CancelErrorWillBeCleared" xml:space="preserve">
+    <value>The queue currently has jobs which are in a Cancelled or Errored State. These will be cleared when the queue starts.  
+
+Do you wish to proceed?</value>
+  </data>
+  <data name="QueueView_ExportSelected" xml:space="preserve">
+    <value>Export Queue (Selected)</value>
+  </data>
+  <data name="VideoView_SameAsSource" xml:space="preserve">
+    <value>Το ίδιο με την πηγή</value>
   </data>
 </root>

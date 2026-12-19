@@ -43,7 +43,9 @@
 @property (nonatomic) NSPopover *croppingPopover;
 
 @property (nonatomic) NSPoint windowCenterPoint;
+
 @property (nonatomic, weak) IBOutlet HBPreviewView *previewView;
+@property (nonatomic) BOOL wantsDisplayLayer;
 
 @end
 
@@ -61,6 +63,7 @@
     self.window.excludedFromWindowsMenu = YES;
     self.window.acceptsMouseMovedEvents = YES;
     self.window.contentView.wantsLayer = YES;
+    self.wantsDisplayLayer = NO;
 
     // Read the window center position
     // We need the center and we can't use the
@@ -229,7 +232,8 @@
         else
         {
             // Get the optimal view size for the image
-            NSSize windowSize = [self.previewView optimalViewSizeForImageSize:self.generator.imageSize
+            NSSize windowSize = [self.previewView optimalViewSizeForImageSize:NSMakeSize(self.generator.imageSize.width  + 64,
+                                                                                         self.generator.imageSize.height + 64)
                                                                       minSize:NSMakeSize(MIN_WIDTH, MIN_HEIGHT)
                                                                   scaleFactor:self.window.backingScaleFactor];
 
@@ -496,10 +500,12 @@
 {
     if (self.generator && self.window.isVisible)
     {
-        CGImageRef image = [self.generator copyImageAtIndex:idx shouldCache:YES];
+        CFTypeRef image = self.wantsDisplayLayer ?
+                        (CFTypeRef)[self.generator copyPixelBufferAtIndex:idx shouldCache:NO] :
+                        (CFTypeRef)[self.generator copyImageAtIndex:idx shouldCache:YES];
         if (image)
         {
-            self.previewView.image = image;
+            self.previewView.image = (__bridge id _Nullable)(image);
             CFRelease(image);
         }
     }

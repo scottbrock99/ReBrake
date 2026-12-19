@@ -162,15 +162,13 @@ HQDN3D е адаптивен нискочестотен филтър, по-бъ�
 Blu-ray и DVD източници често имат множество заглавия, най-дългото от които е главния филм</value>
   </data>
   <data name="PictureSettingsView_Anamorphic" xml:space="preserve">
-    <value>"Анаморфотен" позволява за произволни размери в хранилището, запазвайки оригиналното съотношение по време на възпроизвеждане.
+    <value>Anamorphic allows arbitrary storage dimensions while preserving the original aspect during playback.
 
-"Никакво" изключва "Анаморфотен". Размерите на видеото в хранилището и тези на екрана ще са еднакви. Единствено е полезно за стари устройства.
+None disables anamorphic. Video storage dimensions and display dimensions will be identical. Only useful for compatibility with certain legacy devices.
 
-Автоматично максимизира разделителна способност на хранилището, докато запазва оригиналното съотношение на страните. Препоръчително.
+Automatic maximizes storage resolution while preserving the original display aspect ratio. Recommended.
 
-Свободно е подобно на "Автоматично", но се опитва да запази съотношението на страните на хранилището. Това може да доведе до лека загуба на разделителна способност в хранилището в сравнение с "Автоматично".
-
-Персонализиран позволява ръчно настройване на всички параметри. Полезно е за поправяне на грешно съотношение на страните на източника и за професионалисти, на които им трябва по-напреднал контрол върху постпродукцията.</value>
+Custom allows manually setting all parameters. Useful for correcting an incorrect source display aspect and for professionals needing advanced control in post-production.</value>
   </data>
   <data name="PictureSettingsView_AutoCrop" xml:space="preserve">
     <value>Автоматично изрязване на черните рамки в ъглите на видеото</value>
@@ -261,11 +259,15 @@ Blu-ray и DVD източници често имат множество заг�
     <value>Наглася променлива кадрова честота с максимална кадрова честота определена от настройката за кадрова честота.</value>
   </data>
   <data name="Video_Presets" xml:space="preserve">
-    <value>Настройва енкодера да разменя ефикасност откъм компресия за скорост при кодиране.
+    <value>Adjusts encoder settings to trade off compression efficiency against encoding speed.
 
-Това настройва вашите настройки по подразбиране на енкодера.
-Настройки, профили, нива и разширени настройки ще се прилагат върху това.
-В общия случай, слагате тази настройка до най-бавната, която можете да понесете, защото с по-бавни настройки се получават по-добро качество или по-малки файлове.</value>
+This establishes your default encoder settings.
+Tunes, profiles, levels and advanced option string will be applied to this.
+You should generally set this option to the slowest you can bear since slower
+settings will result in better quality or smaller files.
+
+Adjust the slider to the right to increase compression efficiency at the expense of encoding speed,
+or to the left to increase encoding speed at the expense of compression efficiency.</value>
   </data>
   <data name="Video_Profile" xml:space="preserve">
     <value>Наглася и подсигурява покриване на стандартите на определения профил.
@@ -536,10 +538,10 @@ Any illegal path characters will be removed automatically.</value>
 Имайте предвид, че може интерфейсът да не е съвършен в тези режими. В зависимост от езика, може да е полезно да се пробват и двата режима и прецени кой е по-добрия.</value>
   </data>
   <data name="AudioView_Quality" xml:space="preserve">
-    <value>Избира определено ниво за качество на аудиото.
-1 е най-ниското качество, а 5 е най-високото качество.
+    <value>Target a specific quality level for audio.
+Higher values mean higher quality.
 
-Побитовата скорост варира за различните източници.</value>
+Bitrate will vary source to source.</value>
   </data>
   <data name="OptionsView_DestinationReplacementOptions" xml:space="preserve">
     <value>The following can be used singularly, or together to build up a destination path
@@ -553,5 +555,17 @@ Any illegal path characters will be removed automatically.</value>
   </data>
   <data name="Options_RemovePunctuation" xml:space="preserve">
     <value>Dash (-), Period (.) and Comma (,)</value>
+  </data>
+  <data name="PictureSettingsView_OptimalSize" xml:space="preserve">
+    <value>Use highest resolution permitted by above settings</value>
+  </data>
+  <data name="PictureSettingsView_AllowUpscaling" xml:space="preserve">
+    <value>If not enabled, scaled dimensions will be limited to source dimensions.</value>
+  </data>
+  <data name="PictureSettingsView_AutomaticKeepAR" xml:space="preserve">
+    <value>Changing the displays size will stretch the video</value>
+  </data>
+  <data name="Video_ColourRange" xml:space="preserve">
+    <value>Color Range. Determines the values of the reference black and white. Set to limited to maximize compatibility.</value>
   </data>
 </root>

@@ -194,10 +194,10 @@ Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA라고 적으�
     <value>확실합니까?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>ReBrake</value>
+    <value>HandBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>ReBrake는 이미 인코딩 중 입니다.</value>
+    <value>HandBrake는 이미 인코딩 중 입니다.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>대상 경로가 동일한 작업이 대기열에 있습니다. 이 작업에 대해 다른 경로를 선택하십시오.
@@ -366,12 +366,12 @@ Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA라고 적으�
     <value>올바른 원본 또는 제목을 찾을 수 없습니다.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>ReBrake는 인코딩할 제목을 가진 올바른 소스를 찾지 못했기 때문에 선택한 소스를 인코딩할 수 없습니다. 다음 이유 중 하나가 원인일 수 있습니다.
+    <value>HandBrake는 인코딩할 제목을 가진 올바른 소스를 찾지 못했기 때문에 선택한 소스를 인코딩할 수 없습니다. 다음 이유 중 하나가 원인일 수 있습니다.
 
 - 각 소스 제목의 재생 시간은 '환경설정 &gt; 고급'의 "최소 제목 재생 시간" 임계값 옵션보다 낮습니다.
-- 소스 파일이 유효한 비디오 파일이 아니거나 ReBrake가 지원하지 않는 형식입니다.
+- 소스 파일이 유효한 비디오 파일이 아니거나 HandBrake가 지원하지 않는 형식입니다.
 - 파일에 대한 읽기 권한이 없거나 다른 응용 프로그램에서 파일을 잠글 수 있습니다.
-- 소스가 복사 방지되거나 DRM을 포함할 수 있습니다. ReBrake는 복사 방지 제거를 지원하지 않습니다.
+- 소스가 복사 방지되거나 DRM을 포함할 수 있습니다. HandBrake는 복사 방지 제거를 지원하지 않습니다.
 
 활동 로그에 추가 정보가 있을 수 있습니다.</value>
   </data>
@@ -442,11 +442,7 @@ Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA라고 적으�
     <value>알 수 없는 오류가 발생했습니다.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>새 업데이트가 가능합니다! 웹 사이트에서 출시 정보를 확인하십시오.</value>
-  </data>
-  <data name="OptionsViewModel_64bitAvailable" xml:space="preserve">
-    <value>사용자의 시스템은 64비트 버전의 HandBrake!를 지원합니다! 이것은 이 32비트 버전에 비해 성능과 안정성이 향상되었습니다.
-    릴리스 정보는 웹사이트를 확인하십시오.</value>
+    <value>HandBrake {0} is now Available! Please check the website for release notes.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>현재 새로운 업데이트가 없습니다.</value>
@@ -696,7 +692,7 @@ HandBrake를 종료하시겠습니까?</value>
     <value>파일이 손상되었거나 HandBrake의 호환되지 않는 이전 버전입니다.</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>ReBrake는 이미 파일을 인코딩 중 입니다.</value>
+    <value>HandBrake는 이미 파일을 인코딩 중 입니다.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>현재 진행 중인 인코딩을 멈추십시오. 문제가 계속되는 경우, HandBrake를 다시 시작하십시오.</value>
@@ -1038,7 +1034,7 @@ HandBrake를 종료하시겠습니까?</value>
     <value>미리보기</value>
   </data>
   <data name="MainView_ProgressStatusWithTask" xml:space="preserve">
-    <value>인코딩: {0}, {1:00.00}%, 남은 시간: {2}, {3}</value>
+    <value>{0}, {1:00.00}%, Time Remaining: {2}</value>
   </data>
   <data name="MainView_Range" xml:space="preserve">
     <value>범위:</value>
@@ -1143,7 +1139,7 @@ HandBrake를 종료하시겠습니까?</value>
     <value>7일보다 오래된 로그 파일 지우기</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>ReBrake에 대해서</value>
+    <value>HandBrake에 대해서</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>고급</value>
@@ -1441,7 +1437,7 @@ VLC 및 MPC-HC가 지원됩니다. 다른 재생기들도 작업을 할 수 있�
     <value>사진 설정:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>ReBrake 종료</value>
+    <value>HandBrake 종료</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>모든 작업 재시도</value>
@@ -1644,6 +1640,9 @@ VLC 및 MPC-HC가 지원됩니다. 다른 재생기들도 작업을 할 수 있�
   <data name="VideoView_Codec" xml:space="preserve">
     <value>비디오 인코더:</value>
   </data>
+  <data name="VideoView_ColourRange" xml:space="preserve">
+    <value>Color Range:</value>
+  </data>
   <data name="VideoView_ConstantFramerate" xml:space="preserve">
     <value>일정한 프레임률</value>
   </data>
@@ -1696,7 +1695,7 @@ VLC 및 MPC-HC가 지원됩니다. 다른 재생기들도 작업을 할 수 있�
     <value>시스템 언어 사용</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>ReBrake에 대해서</value>
+    <value>HandBrake에 대해서</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>또는 여기에 파일, 파일 세트 또는 폴더를 놓으세요...</value>
@@ -2134,7 +2133,7 @@ VLC 및 MPC-HC가 지원됩니다. 다른 재생기들도 작업을 할 수 있�
     <value>새 버전을 사용할 수 있습니다!</value>
   </data>
   <data name="About_Copyright" xml:space="preserve">
-    <value>Copyright (C) 2003-2024 HandBrake 팀</value>
+    <value>Copyright (C) 2003-2026 The HandBrake Team</value>
   </data>
   <data name="Options_LowBatteryLevel" xml:space="preserve">
     <value>저전력 단계:</value>
@@ -2202,16 +2201,16 @@ VLC 및 MPC-HC가 지원됩니다. 다른 재생기들도 작업을 할 수 있�
     <value>사용자 지정 (제한되지 않음)</value>
   </data>
   <data name="PaddingMode_Fill" xml:space="preserve">
-    <value>채우기 (서라운드)</value>
+    <value>Width &amp; Height</value>
   </data>
   <data name="PaddingMode_Height" xml:space="preserve">
-    <value>높이 (필러박스)</value>
+    <value>Height (Letterbox)</value>
   </data>
   <data name="PaddingMode_None" xml:space="preserve">
     <value>없음</value>
   </data>
   <data name="PaddingMode_Width" xml:space="preserve">
-    <value>너비 (레터박스)</value>
+    <value>Width (Pillarbox)</value>
   </data>
   <data name="PictureSettingsView_Padding" xml:space="preserve">
     <value>채우기:</value>
@@ -2266,9 +2265,6 @@ VLC 및 MPC-HC가 지원됩니다. 다른 재생기들도 작업을 할 수 있�
   </data>
   <data name="PictureSettingsResLimitModes_none" xml:space="preserve">
     <value>없음</value>
-  </data>
-  <data name="PresetManger_Title" xml:space="preserve">
-    <value>프리셋 관리</value>
   </data>
   <data name="ManagePresetView_DeleteBuiltIn" xml:space="preserve">
     <value>기본 제공된 프리셋 삭제</value>
@@ -2456,9 +2452,8 @@ VLC 및 MPC-HC가 지원됩니다. 다른 재생기들도 작업을 할 수 있�
     <value>업데이트를 확인하시겠습니까?</value>
   </data>
   <data name="OptionsViewModel_UpdateNotice" xml:space="preserve">
-    <value>업데이트 전:
-- 대기열에 보류 중인 인코딩이 없는지 확인하십시오.
-- 최신 버전과 완전히 호환되지 않을 수 있으므로 생성한 사용자 지정 프리셋을 백업하거나 기록해 두십시오.</value>
+    <value>- Make sure there are no pending encodes in the queue. 
+- Backup or make a note of any custom presets you have created as they may not be fully compatible with newer versions.</value>
   </data>
   <data name="Preset_Default" xml:space="preserve">
     <value>(기본값)</value>
@@ -2543,10 +2538,10 @@ VLC 및 MPC-HC가 지원됩니다. 다른 재생기들도 작업을 할 수 있�
 현재 버전의 대기열 파일만 지원됩니다.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>ReBrake 인코딩이 완료되었습니다!</value>
+    <value>HandBrake 인코딩이 완료되었습니다!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>ReBrake 작업 대기열이 완료되었습니다! </value>
+    <value>HandBrake 작업 대기열이 완료되었습니다! </value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>이렇게 하면 '완료 시' 탭에서 창 표시 작업 표시줄 알림 옵션도 비활성화됩니다. 이 기능을 다시 활성화하려면 다시 활성화하십시오.</value>
@@ -2612,7 +2607,7 @@ VLC 및 MPC-HC가 지원됩니다. 다른 재생기들도 작업을 할 수 있�
     <value>지원되는 경우 단일 인코딩 속도를 높이기 위해 여러 미디어 엔진을 사용하는 것을 선호합니다. 미디어 엔진에서 여러 병렬 인코딩의 로드 밸런싱을 허용하려면 비활성화합니다.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>ReBrake 열기</value>
+    <value>HandBrake 열기</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>하드웨어 인코딩 지원은 시작 문제의 일반적인 원인이므로 비활성화되었습니다.
@@ -2622,13 +2617,13 @@ VLC 및 MPC-HC가 지원됩니다. 다른 재생기들도 작업을 할 수 있�
 하드웨어 인코딩 지원은 환경 설정에서 다시 활성화할 수 있습니다.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>ReBrake를 시작할 수 없습니다.</value>
+    <value>HandBrake를 시작할 수 없습니다.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>안전 모드 재설정</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>ReBrake를 다시 시작하십시오.</value>
+    <value>HandBrake를 다시 시작하십시오.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>대기열 통계 데이터 내보내기 (csv)</value>
@@ -2840,7 +2835,7 @@ AV1 또는 HEVC와 같은 특정 코덱을 재생하려면 Microsoft Store의 Mi
     <value>나중에 시작</value>
   </data>
   <data name="QueueView_QueueStartTime" xml:space="preserve">
-    <value>대기열 시작 시간:</value>
+    <value>Queue will automatically start at:</value>
   </data>
   <data name="QueueView_EncodeShutdown" xml:space="preserve">
     <value>인코딩 종료 ...</value>
@@ -2916,5 +2911,133 @@ AV1 또는 HEVC와 같은 특정 코덱을 재생하려면 Microsoft Store의 Mi
   </data>
   <data name="Options_MaxTitleScanDuration" xml:space="preserve">
     <value>최대 DVD 및 블루레이 타이틀 재생 시간(초). 더 긴 타이틀은 건너뜁니다:</value>
+  </data>
+  <data name="DefaultRangeMode_Chapters" xml:space="preserve">
+    <value>챕터</value>
+  </data>
+  <data name="DefaultRangeMode_Seconds" xml:space="preserve">
+    <value>초</value>
+  </data>
+  <data name="DefaultRangeMode_Frames" xml:space="preserve">
+    <value>프레임</value>
+  </data>
+  <data name="Options_RangeModeSelection" xml:space="preserve">
+    <value>제목의 기본 범위 모드:</value>
+  </data>
+  <data name="WhenDone_CustomAction" xml:space="preserve">
+    <value>사용자 지정 작업</value>
+  </data>
+  <data name="OptionsView_CustomActionConfig" xml:space="preserve">
+    <value>'사용자 지정 작업' 구성:</value>
+  </data>
+  <data name="MainView_OpenAutonamePreferences" xml:space="preserve">
+    <value>자동 이름 환경설정 열기</value>
+  </data>
+  <data name="Options_RunAction" xml:space="preserve">
+    <value>스크립트 실행 / 실행 파일:</value>
+  </data>
+  <data name="OptionsViewModel_PortableMode" xml:space="preserve">
+    <value>HandBrake is currently configured in portable mode. To update a portable install, please download the latest update from the website.</value>
+  </data>
+  <data name="MetaData_Add" xml:space="preserve">
+    <value>Add Row</value>
+  </data>
+  <data name="MainView_DebugMenu" xml:space="preserve">
+    <value>Debug Menu</value>
+  </data>
+  <data name="MainView_DebugExportData" xml:space="preserve">
+    <value>Export debug file (JSON)</value>
+  </data>
+  <data name="MainView_DebugImportData" xml:space="preserve">
+    <value>Import debug file (JSON)</value>
+  </data>
+  <data name="MainView_DebugQualitySweep" xml:space="preserve">
+    <value>Add to Queue - Quality Sweep</value>
+  </data>
+  <data name="LogView_ChooseLogFile" xml:space="preserve">
+    <value>Choose log file :</value>
+  </data>
+  <data name="LogView_AutoScrolling" xml:space="preserve">
+    <value>Auto Scroll</value>
+  </data>
+  <data name="LogLevel_Minimised" xml:space="preserve">
+    <value>Minimised</value>
+  </data>
+  <data name="LogLevel_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="LogLevel_Extended" xml:space="preserve">
+    <value>Extended</value>
+  </data>
+  <data name="QueueView_CancelDelayStart" xml:space="preserve">
+    <value>Cancel Delay</value>
+  </data>
+  <data name="QueueView_StartQueueNow" xml:space="preserve">
+    <value>Start Queue (Immediately)</value>
+  </data>
+  <data name="AudioTrackNaming_None" xml:space="preserve">
+    <value>없음</value>
+  </data>
+  <data name="AudioTrackNaming_Unnamed" xml:space="preserve">
+    <value>Unnamed Only</value>
+  </data>
+  <data name="AudioTrackNaming_All" xml:space="preserve">
+    <value>All Tracks</value>
+  </data>
+  <data name="AudioDefaultsView_NamingBehaviour" xml:space="preserve">
+    <value>Track Naming Behaviour:</value>
+  </data>
+  <data name="AudioDefaultsView_AutoNaming" xml:space="preserve">
+    <value>Autonaming:</value>
+  </data>
+  <data name="AudioDefaultsView_PassthruTrackNames" xml:space="preserve">
+    <value>Passthru Track Names</value>
+  </data>
+  <data name="SubtitlesDefaultsView_PassthruTrackName" xml:space="preserve">
+    <value>Passthru Track Names</value>
+  </data>
+  <data name="VideoColourRange_SameAsSource" xml:space="preserve">
+    <value>원본과 동일</value>
+  </data>
+  <data name="VideoColourRange_Full" xml:space="preserve">
+    <value>Full</value>
+  </data>
+  <data name="VideoColourRange_Limited" xml:space="preserve">
+    <value>Limited</value>
+  </data>
+  <data name="DarkTheme_Modern" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="Options_BeforeUpdating" xml:space="preserve">
+    <value>Before Updating</value>
+  </data>
+  <data name="Options_UpdateNotComplete" xml:space="preserve">
+    <value>The update install was cancelled. </value>
+  </data>
+  <data name="AboutView_ReleaseNotes" xml:space="preserve">
+    <value>Release Notes</value>
+  </data>
+  <data name="Options_ReleaseNotesDesc" xml:space="preserve">
+    <value>You can find out about the latest changes to HandBrake at:</value>
+  </data>
+  <data name="PresetUiType_Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="PresetUiType_Overlay" xml:space="preserve">
+    <value>Overlay</value>
+  </data>
+  <data name="OptionsView_PresetUiType" xml:space="preserve">
+    <value>Display toolbar preset popup as:</value>
+  </data>
+  <data name="QueueViewModel_CancelErrorWillBeCleared" xml:space="preserve">
+    <value>The queue currently has jobs which are in a Cancelled or Errored State. These will be cleared when the queue starts.  
+
+Do you wish to proceed?</value>
+  </data>
+  <data name="QueueView_ExportSelected" xml:space="preserve">
+    <value>Export Queue (Selected)</value>
+  </data>
+  <data name="VideoView_SameAsSource" xml:space="preserve">
+    <value>원본과 동일</value>
   </data>
 </root>

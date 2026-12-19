@@ -132,7 +132,8 @@ namespace HandBrakeWPF.Services
                                 DownloadFile = reader.DownloadFile,
                                 Build = reader.Build,
                                 Version = reader.Version,
-                                Signature = reader.Hash
+                                Signature = reader.Signature,
+                                UseLargerKey = reader.IsLargerKey
                             };
 
                         this.userSettingService.SetUserSetting(UserSettingConstants.IsUpdateAvailableBuild, latest);
@@ -150,11 +151,8 @@ namespace HandBrakeWPF.Services
         /// <summary>
         /// Download the update file.
         /// </summary>
-        /// <param name="url">
-        /// The url.
-        /// </param>
-        /// <param name="expectedSignature">
-        /// The expected DSA SHA265 Signature
+        /// <param name="update">
+        /// Update Check Information
         /// </param>
         /// <param name="completed">
         /// The complete.
@@ -162,7 +160,7 @@ namespace HandBrakeWPF.Services
         /// <param name="progress">
         /// The progress.
         /// </param>
-        public void DownloadFile(string url, string expectedSignature, Action<DownloadStatus> completed, Action<DownloadStatus> progress)
+        public void DownloadFile(UpdateCheckInformation update, Action<DownloadStatus> completed, Action<DownloadStatus> progress)
         {
             ThreadPool.QueueUserWorkItem(
                delegate
@@ -171,11 +169,10 @@ namespace HandBrakeWPF.Services
                    {
                        string tempPath = Path.Combine(Path.GetTempPath(), "handbrake-setup.exe");
 
-
-                       Task.Run(() => DownloadSetupFile(url, progress, tempPath)).GetAwaiter().GetResult();
+                       Task.Run(() => DownloadSetupFile(update.DownloadFile, progress, tempPath)).GetAwaiter().GetResult();
 
                        completed(
-                           this.VerifyDownload(expectedSignature, tempPath)
+                           this.VerifyDownload(update.Signature, tempPath, update.UseLargerKey)
                                ? new DownloadStatus { WasSuccessful = true, Message = "Download Complete." } :
                                  new DownloadStatus
                                    {
@@ -193,12 +190,12 @@ namespace HandBrakeWPF.Services
         /// <summary>
         /// Verify the HandBrake download is Valid.
         /// </summary>
-        /// <param name="signature">The DSA SHA256 Signature from the appcast</param>
+        /// <param name="signature">The RSA SHA256 Signature from the appcast</param>
         /// <param name="updateFile">Path to the downloaded update file</param>
+        /// <param name="useLargerKey">Use the 4096 bit key</param>
         /// <returns>True if the file is valid, false otherwise.</returns>
-        public bool VerifyDownload(string signature, string updateFile)
+        public bool VerifyDownload(string signature, string updateFile, bool useLargerKey)
         {
-            // Sanity Checks
             if (!File.Exists(updateFile))
             {
                 return false;
@@ -210,28 +207,21 @@ namespace HandBrakeWPF.Services
             }
 
             // Fetch our Public Key
-            string publicKey;
-            using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream("HandBrakeWPF.public.key"))
+            // For now, we'll have the ability to fall-back to the old key if there is a problem. 
+            // This ability will be removed later.
+            string publicKey = GetPulicKey(useLargerKey ? "HandBrakeWPF.public.4096.key" : "HandBrakeWPF.public.key");
+            if (string.IsNullOrEmpty(publicKey))
             {
-                if (stream == null)
-                {
-                    return false;
-                }
-
-                using (StreamReader reader = new StreamReader(stream))
-                {
-                    publicKey = reader.ReadToEnd();
-                }
+                return false;
             }
-            
-            // Verify the file against the Signature. 
+
             try
             {
                 byte[] file = File.ReadAllBytes(updateFile);
-                using (RSACryptoServiceProvider verifyProvider = new RSACryptoServiceProvider())
+                using (RSA rsa = RSA.Create())
                 {
-                    verifyProvider.FromXmlString(publicKey);
-                    return verifyProvider.VerifyData(file, "SHA256", Convert.FromBase64String(signature));
+                    rsa.FromXmlString(publicKey);
+                    return rsa.VerifyData(file, Convert.FromBase64String(signature), HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
                 }
             }
             catch (Exception e)
@@ -245,7 +235,8 @@ namespace HandBrakeWPF.Services
         {
             using (var httpClient = new HttpClient())
             {
-                httpClient.DefaultRequestHeaders.Add("User-Agent", string.Format("HandBrakeWinUpdate {0}", HandBrakeVersionHelper.Version));
+                string armDevice = SystemInfo.IsArmDevice ? "_ARM" : string.Empty;
+                httpClient.DefaultRequestHeaders.Add("User-Agent", string.Format("HandBrakeWinUpdate{0} {1}", armDevice, HandBrakeVersionHelper.Version));
 
                 var httpResponse = await httpClient.GetAsync(url);
                 httpResponse.EnsureSuccessStatusCode();
@@ -265,7 +256,9 @@ namespace HandBrakeWPF.Services
 
             using (HttpClient httpClient = new HttpClient())
             {
-                httpClient.DefaultRequestHeaders.Add("User-Agent", string.Format("HandBrakeWinUpdate {0}", HandBrakeVersionHelper.Version));
+                string armDevice = SystemInfo.IsArmDevice ? "_ARM" : string.Empty;
+
+                httpClient.DefaultRequestHeaders.Add("User-Agent", string.Format("HandBrakeWinUpdate{0} {1}", armDevice, HandBrakeVersionHelper.Version));
 
                 using (HttpResponseMessage httpResponse = await httpClient.GetAsync(new Uri(url), HttpCompletionOption.ResponseHeadersRead))
                 {
@@ -305,6 +298,25 @@ namespace HandBrakeWPF.Services
             }
 
             return true;
+        }
+
+        private string GetPulicKey(string keyFile)
+        {
+            string publicKey;
+            using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(keyFile))
+            {
+                if (stream == null)
+                {
+                    return null;
+                }
+
+                using (StreamReader reader = new StreamReader(stream))
+                {
+                    publicKey = reader.ReadToEnd();
+                }
+            }
+
+            return publicKey;
         }
     }
 }

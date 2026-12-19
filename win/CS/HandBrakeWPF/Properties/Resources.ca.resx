@@ -195,10 +195,10 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 0211
     <value>N'esteu segur?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>ReBrake</value>
+    <value>HandBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>El ReBrake ja està codificant.</value>
+    <value>El HandBrake ja està codificant.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Hi ha tasques a la cua amb el mateix camí de destinació. Seleccioneu un camí diferent per a la tasca.
@@ -365,11 +365,11 @@ Si procediu, els subtítols no incrustats es perdran.</value>
     <value>No s'han trobat títols ni fitxers d'origen vàlids.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>El ReBrake no podrà codificar el fitxer seleccionat atès que no ha trobat un títol vàlid a codificar. Això pot ser a causa de diverses raons:
+    <value>El HandBrake no podrà codificar el fitxer seleccionat atès que no ha trobat un títol vàlid a codificar. Això pot ser a causa de diverses raons:
 - La durada de cada fitxer és inferior a la de l'opció «Durada mínima del títol» establerta a «Preferències &gt; Avançat».
-- El fitxer d'origen no és un fitxer de vídeo vàlid o té un format que el ReBrake no admet.
+- El fitxer d'origen no és un fitxer de vídeo vàlid o té un format que el HandBrake no admet.
 - No teniu accés al fitxer o un altre programa el bloca.
-- El fitxer d'origen és una còpia o té DRM. Tingueu en compte que el ReBrake no ofereix l'eliminació de protecció de còpia.
+- El fitxer d'origen és una còpia o té DRM. Tingueu en compte que el HandBrake no ofereix l'eliminació de protecció de còpia.
 És possible que el registre d'activitat en tingui informació addicional.</value>
   </data>
   <data name="Main_QueueLabel" xml:space="preserve">
@@ -439,11 +439,7 @@ Si procediu, els subtítols no incrustats es perdran.</value>
     <value>S'ha produït un error desconegut</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>Hi ha una nova versió disponible. Visiteu al lloc web per a veure'n les notes de la versió.</value>
-  </data>
-  <data name="OptionsViewModel_64bitAvailable" xml:space="preserve">
-    <value>El sistema és compatible amb la versió 64 bits del HandBrake. Aquesta versió suposa una millora d'estabilitat i rendiment en comparació amb la de 32 bits.
-Visiteu el lloc web per veure'n les notes de la versió.</value>
+    <value>HandBrake {0} is now Available! Please check the website for release notes.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>No hi ha actualitzacions ara mateix.</value>
@@ -693,7 +689,7 @@ Voleu continuar?</value>
     <value>És possible que el fitxer s'hagi corromput o que sigui d'una versió anterior del HandBrake ja no compatible.</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>El ReBrake ja està codificant un fitxer.</value>
+    <value>El HandBrake ja està codificant un fitxer.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Atureu la codificació actual. Si el problema persisteix, reinicieu el HandBrake.</value>
@@ -1035,7 +1031,7 @@ Consell: El comportament de la sobreescriptura de fitxers es pot modificar a «P
     <value>Previsualització</value>
   </data>
   <data name="MainView_ProgressStatusWithTask" xml:space="preserve">
-    <value>Codificació: {0}, {1:00.00} %, Temps restant: {2}, {3}</value>
+    <value>{0}, {1:00.00}%, Time Remaining: {2}</value>
   </data>
   <data name="MainView_Range" xml:space="preserve">
     <value>Interval:</value>
@@ -1140,7 +1136,7 @@ Consell: El comportament de la sobreescriptura de fitxers es pot modificar a «P
     <value>Esborra els fitxers de registre de més de 7 dies d'antiguitat</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Quant al ReBrake</value>
+    <value>Quant al HandBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Avançat</value>
@@ -1438,7 +1434,7 @@ Els reproductors VLC i MPC-HC són compatibles. Potser uns altres reproductors t
     <value>Opcions d'imatge:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Surt del ReBrake</value>
+    <value>Surt del HandBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Reintenta totes les tasques</value>
@@ -1641,6 +1637,9 @@ Els reproductors VLC i MPC-HC són compatibles. Potser uns altres reproductors t
   <data name="VideoView_Codec" xml:space="preserve">
     <value>Codificador de vídeo:</value>
   </data>
+  <data name="VideoView_ColourRange" xml:space="preserve">
+    <value>Gamma de colors:</value>
+  </data>
   <data name="VideoView_ConstantFramerate" xml:space="preserve">
     <value>Velocitat de fotogrames constants</value>
   </data>
@@ -1693,7 +1692,7 @@ Els reproductors VLC i MPC-HC són compatibles. Potser uns altres reproductors t
     <value>Utilitza la llengua del sistema</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Quant al ReBrake</value>
+    <value>Quant al HandBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>O deixeu anar aquí un fitxer, un conjunt de fitxers, una carpeta...</value>
@@ -2131,7 +2130,7 @@ Quan sigui possible, s'importaran les configuracions predefinides de l'usuari.</
     <value>Hi ha una nova versió disponible!</value>
   </data>
   <data name="About_Copyright" xml:space="preserve">
-    <value>Drets d'autor © 2003-2024 The HandBrake Team</value>
+    <value>Copyright (C) 2003-2026 The HandBrake Team</value>
   </data>
   <data name="Options_LowBatteryLevel" xml:space="preserve">
     <value>Nivell de bateria baix:</value>
@@ -2199,16 +2198,16 @@ Seleccioneu una configuració predefinida diferent.</value>
     <value>Personalitzat (Sense límit)</value>
   </data>
   <data name="PaddingMode_Fill" xml:space="preserve">
-    <value>Emplenament (Envoltant)</value>
+    <value>Amplada i alçada</value>
   </data>
   <data name="PaddingMode_Height" xml:space="preserve">
-    <value>Alçada (enquadrament horitzontal)</value>
+    <value>Alçada (format de bústia)</value>
   </data>
   <data name="PaddingMode_None" xml:space="preserve">
     <value>Cap</value>
   </data>
   <data name="PaddingMode_Width" xml:space="preserve">
-    <value>Amplada (format de bústia)</value>
+    <value>Amplada (enquadrament horitzontal)</value>
   </data>
   <data name="PictureSettingsView_Padding" xml:space="preserve">
     <value>Emplenament:</value>
@@ -2264,9 +2263,6 @@ Seleccioneu una configuració predefinida diferent.</value>
   <data name="PictureSettingsResLimitModes_none" xml:space="preserve">
     <value>Cap</value>
   </data>
-  <data name="PresetManger_Title" xml:space="preserve">
-    <value>Gestiona les configuracions predefinides</value>
-  </data>
   <data name="ManagePresetView_DeleteBuiltIn" xml:space="preserve">
     <value>Elimina les configuracions predefinides</value>
   </data>
@@ -2316,7 +2312,7 @@ Seleccioneu una configuració predefinida diferent.</value>
     <value>Avisa quan el disc tingui poc espai a partir de:</value>
   </data>
   <data name="OptionsView_SimultaneousHardwareLimitNotice" xml:space="preserve">
-    <value>Notice: This is the upper limit of simultaneous jobs. Hardware limitations may take effect which lowers the actual number of simultaneous jobs during encoding. Setting will only take effect on the next queue batch or app restart.</value>
+    <value>Alerta: Has arribat al límit superior de tasques simultànies. Es poden produir limitacions de maquinari que disminueixin el nombre de tasques simultànies actuals durant la codificació. Aquest paràmetre només tindrà efecte a partir del següent lot de la cua o quan es reiniciï el programa.</value>
   </data>
   <data name="Preset_NotAvailable" xml:space="preserve">
     <value>(No disponible)</value>
@@ -2453,9 +2449,8 @@ Podeu canviar la vostra elecció sempre que vulgueu anant a Preferències -&gt; 
     <value>Voleu comprovar les actualitzacions?</value>
   </data>
   <data name="OptionsViewModel_UpdateNotice" xml:space="preserve">
-    <value>Abans d'actualitzar:
-- Comproveu que no hi hagi codificacions pendents a la cua.
-- Feu una còpia de seguretat o apunteu-vos les configuracions predefinides personalitzades que hàgiu creat perquè potser no són del tot compatibles amb les versions més noves.</value>
+    <value>- Make sure there are no pending encodes in the queue. 
+- Backup or make a note of any custom presets you have created as they may not be fully compatible with newer versions.</value>
   </data>
   <data name="Preset_Default" xml:space="preserve">
     <value>(Per defecte)</value>
@@ -2540,10 +2535,10 @@ Podeu canviar la vostra elecció sempre que vulgueu anant a Preferències -&gt; 
 Només són compatibles els fitxers de cua de la versió actual.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>ReBrake ha finalitzat la codificació!</value>
+    <value>HandBrake ha finalitzat la codificació!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>ReBrake ha completat la cua!</value>
+    <value>HandBrake ha completat la cua!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Això també deshabilitarà les opcions per mostrar les notificacions de la barra de tasques del Windows a la pestanya «En acabat». Torneu-les a habilitar si voleu recuperar aquesta característica.</value>
@@ -2609,7 +2604,7 @@ Només són compatibles els fitxers de cua de la versió actual.</value>
     <value>Dona preferència a l'ús de diversos motors multimèdia per accelerar una sola codificació on sigui possible. Desactiveu l'opció per permetre l'equilibri de càrrega de diverses codificacions paral·leles entre els motors multimèdia.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Obre el ReBrake</value>
+    <value>Obre el HandBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>La codificació per maquinari ha estat desactivada perquè és la causa més comuna dels problemes d'arrencada.
@@ -2619,13 +2614,13 @@ Només són compatibles els fitxers de cua de la versió actual.</value>
 Podeu tornar a activar la codificació de maquinar a les preferències.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>El ReBrake no s'ha pogut executar.</value>
+    <value>El HandBrake no s'ha pogut executar.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Restableix el Mode segur</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Reinicieu el ReBrake.</value>
+    <value>Reinicieu el HandBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Exporta les estadístiques de la cua (csv)</value>
@@ -2837,16 +2832,16 @@ Si voleu permetre múltiples codificacions simultànies, activeu "Aïllament de 
     <value>Inicia més tard</value>
   </data>
   <data name="QueueView_QueueStartTime" xml:space="preserve">
-    <value>Temps d'inici de la cua:</value>
+    <value>La cua començarà automàticament:</value>
   </data>
   <data name="QueueView_EncodeShutdown" xml:space="preserve">
     <value>S'està aturant la codificació...</value>
   </data>
   <data name="PictureSettingsView_AllowUpscaling" xml:space="preserve">
-    <value>Allow Upscaling</value>
+    <value>Permet l'escalatge</value>
   </data>
   <data name="PictureSettingsView_OptimalSize" xml:space="preserve">
-    <value>Optimal Size</value>
+    <value>Mida òptima</value>
   </data>
   <data name="OptionsView_Available" xml:space="preserve">
     <value>Està disponible en aquest sistema.</value>
@@ -2855,13 +2850,13 @@ Si voleu permetre múltiples codificacions simultànies, activeu "Aïllament de 
     <value>No està disponible en aquest sistema.</value>
   </data>
   <data name="MainView_ScanningStatus" xml:space="preserve">
-    <value>Please wait ...</value>
+    <value>Espereu...</value>
   </data>
   <data name="MainView_Cancel" xml:space="preserve">
     <value>Cancel·la</value>
   </data>
   <data name="MainView_OpenLog" xml:space="preserve">
-    <value>Open Log Window</value>
+    <value>Obre la finestra del registre</value>
   </data>
   <data name="OptionsView_EnableNvencEncoding" xml:space="preserve">
     <value/>
@@ -2912,6 +2907,134 @@ Si voleu permetre múltiples codificacions simultànies, activeu "Aïllament de 
     <value>Desactivat</value>
   </data>
   <data name="Options_MaxTitleScanDuration" xml:space="preserve">
-    <value>Maximum DVD and Blu-ray title duration in seconds. Longer titles will be skipped:</value>
+    <value>Durada màxima de DVD i Blu-ray en segons. Els títols més llargs s'ometran:</value>
+  </data>
+  <data name="DefaultRangeMode_Chapters" xml:space="preserve">
+    <value>Capítols</value>
+  </data>
+  <data name="DefaultRangeMode_Seconds" xml:space="preserve">
+    <value>Segons</value>
+  </data>
+  <data name="DefaultRangeMode_Frames" xml:space="preserve">
+    <value>Fotogrames</value>
+  </data>
+  <data name="Options_RangeModeSelection" xml:space="preserve">
+    <value>Mode de rang per defecte dels títols:</value>
+  </data>
+  <data name="WhenDone_CustomAction" xml:space="preserve">
+    <value>Acció personalitzada</value>
+  </data>
+  <data name="OptionsView_CustomActionConfig" xml:space="preserve">
+    <value>Configuració d'"Acció personalitzada":</value>
+  </data>
+  <data name="MainView_OpenAutonamePreferences" xml:space="preserve">
+    <value>Obre les preferències del nomenament automàtic</value>
+  </data>
+  <data name="Options_RunAction" xml:space="preserve">
+    <value>Executa l'Script / Executable:</value>
+  </data>
+  <data name="OptionsViewModel_PortableMode" xml:space="preserve">
+    <value>El HandBrake està configurat en mode portàtil. Per actualitzar una instal·lació portàtil cal que en baixeu la darrera actualització al lloc web.</value>
+  </data>
+  <data name="MetaData_Add" xml:space="preserve">
+    <value>Afegeix una fila</value>
+  </data>
+  <data name="MainView_DebugMenu" xml:space="preserve">
+    <value>Menú de depuració</value>
+  </data>
+  <data name="MainView_DebugExportData" xml:space="preserve">
+    <value>Exporta un fitxer de depuració (JSON)</value>
+  </data>
+  <data name="MainView_DebugImportData" xml:space="preserve">
+    <value>Importa un fitxer de depuració (JSON)</value>
+  </data>
+  <data name="MainView_DebugQualitySweep" xml:space="preserve">
+    <value>Afegeix a la cua - Optimització de qualitat</value>
+  </data>
+  <data name="LogView_ChooseLogFile" xml:space="preserve">
+    <value>Tria un fitxer de registre:</value>
+  </data>
+  <data name="LogView_AutoScrolling" xml:space="preserve">
+    <value>Desplaçament automàtic</value>
+  </data>
+  <data name="LogLevel_Minimised" xml:space="preserve">
+    <value>Minimitzat</value>
+  </data>
+  <data name="LogLevel_Standard" xml:space="preserve">
+    <value>Estàndard</value>
+  </data>
+  <data name="LogLevel_Extended" xml:space="preserve">
+    <value>Expandit</value>
+  </data>
+  <data name="QueueView_CancelDelayStart" xml:space="preserve">
+    <value>Cancel·la el retard</value>
+  </data>
+  <data name="QueueView_StartQueueNow" xml:space="preserve">
+    <value>Inicia la cua (immediatament)</value>
+  </data>
+  <data name="AudioTrackNaming_None" xml:space="preserve">
+    <value>Cap</value>
+  </data>
+  <data name="AudioTrackNaming_Unnamed" xml:space="preserve">
+    <value>Només els que no tinguin nom</value>
+  </data>
+  <data name="AudioTrackNaming_All" xml:space="preserve">
+    <value>Totes les pistes</value>
+  </data>
+  <data name="AudioDefaultsView_NamingBehaviour" xml:space="preserve">
+    <value>Comportament del nomenament de pistes</value>
+  </data>
+  <data name="AudioDefaultsView_AutoNaming" xml:space="preserve">
+    <value>Anomenament automàtic:</value>
+  </data>
+  <data name="AudioDefaultsView_PassthruTrackNames" xml:space="preserve">
+    <value>Noms de pista de pas directe</value>
+  </data>
+  <data name="SubtitlesDefaultsView_PassthruTrackName" xml:space="preserve">
+    <value>Noms de pista de pas directe</value>
+  </data>
+  <data name="VideoColourRange_SameAsSource" xml:space="preserve">
+    <value>Igual que l'origen</value>
+  </data>
+  <data name="VideoColourRange_Full" xml:space="preserve">
+    <value>Complet</value>
+  </data>
+  <data name="VideoColourRange_Limited" xml:space="preserve">
+    <value>Limitat</value>
+  </data>
+  <data name="DarkTheme_Modern" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="Options_BeforeUpdating" xml:space="preserve">
+    <value>Before Updating</value>
+  </data>
+  <data name="Options_UpdateNotComplete" xml:space="preserve">
+    <value>The update install was cancelled. </value>
+  </data>
+  <data name="AboutView_ReleaseNotes" xml:space="preserve">
+    <value>Release Notes</value>
+  </data>
+  <data name="Options_ReleaseNotesDesc" xml:space="preserve">
+    <value>You can find out about the latest changes to HandBrake at:</value>
+  </data>
+  <data name="PresetUiType_Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="PresetUiType_Overlay" xml:space="preserve">
+    <value>Overlay</value>
+  </data>
+  <data name="OptionsView_PresetUiType" xml:space="preserve">
+    <value>Display toolbar preset popup as:</value>
+  </data>
+  <data name="QueueViewModel_CancelErrorWillBeCleared" xml:space="preserve">
+    <value>The queue currently has jobs which are in a Cancelled or Errored State. These will be cleared when the queue starts.  
+
+Do you wish to proceed?</value>
+  </data>
+  <data name="QueueView_ExportSelected" xml:space="preserve">
+    <value>Export Queue (Selected)</value>
+  </data>
+  <data name="VideoView_SameAsSource" xml:space="preserve">
+    <value>Igual que l'origen</value>
   </data>
 </root>

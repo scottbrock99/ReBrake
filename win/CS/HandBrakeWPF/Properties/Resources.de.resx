@@ -198,10 +198,10 @@ Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</value>
     <value>Sind Sie sicher?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>ReBrake</value>
+    <value>HandBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>ReBrake encodiert bereits.</value>
+    <value>HandBrake encodiert bereits.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>In der Warteschlange gibt es Aufgaben mit demselben Zielpfad. Bitte wählen Sie einen anderen Pfad für diese Aufgabe.
@@ -369,12 +369,12 @@ Beim Fortfahren gehen nicht-eingebrannte Untertitel verloren.</value>
     <value>Keine gültige Quelle oder Titel gefunden</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>ReBrake ist nicht in der Lage, die ausgewählte Quelle zu kodieren, da es keine gültige Quelle mit zu kodierenden Titeln gefunden hat. Dies könnte an einem der folgenden Gründe liegen:
+    <value>HandBrake ist nicht in der Lage, die ausgewählte Quelle zu kodieren, da es keine gültige Quelle mit zu kodierenden Titeln gefunden hat. Dies könnte an einem der folgenden Gründe liegen:
 
 - Die Dauer der einzelnen Quellentitel liegt unter der Schwellenwertoption "Minimale Titeldauer" in "Einstellungen &gt; Erweitert". 
-- Die Quelldatei ist keine gültige Videodatei oder hat ein Format, das ReBrake nicht unterstützt.
+- Die Quelldatei ist keine gültige Videodatei oder hat ein Format, das HandBrake nicht unterstützt.
 - Sie haben möglicherweise keinen Lesezugriff auf die Datei oder eine andere Anwendung hat die Datei gesperrt. 
-- Die Quelle kann kopiergeschützt sein oder DRM enthalten. Bitte beachten Sie, dass ReBrake das Entfernen von Kopierschutzmechanismen nicht unterstützt.
+- Die Quelle kann kopiergeschützt sein oder DRM enthalten. Bitte beachten Sie, dass HandBrake das Entfernen von Kopierschutzmechanismen nicht unterstützt.
 
 Das Aktivitätsprotokoll kann weitere Informationen enthalten.</value>
   </data>
@@ -427,10 +427,10 @@ Das Aktivitätsprotokoll kann weitere Informationen enthalten.</value>
     <value>Zu den Spuren zurückkehren</value>
   </data>
   <data name="ChaptersViewModel_UnableToExportChaptersWarning" xml:space="preserve">
-    <value>Speichern der Kapitelmarkerdatei fehlgeschlagen!</value>
+    <value>Speichern der Kapitelmarkierungsdatei fehlgeschlagen!</value>
   </data>
   <data name="ChaptersViewModel_UnableToExportChaptersMsg" xml:space="preserve">
-    <value>Namen von Kapitelmarkern werden NICHT im Encodierten gesichert.</value>
+    <value>Namen der Kapitelmarkierungen werden NICHT im Encodierten gesichert.</value>
   </data>
   <data name="CountdownAlertViewModel_NoticeMessage" xml:space="preserve">
     <value>Die Aktion „{0}“ wird in {1} Sekunden ausgeführt.</value>
@@ -445,11 +445,7 @@ Das Aktivitätsprotokoll kann weitere Informationen enthalten.</value>
     <value>Ein unbekannter Fehler ist aufgetreten.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>Ein neues Update ist verfügbar! Bitte die Webseite auf Versionshinweise prüfen.</value>
-  </data>
-  <data name="OptionsViewModel_64bitAvailable" xml:space="preserve">
-    <value>Dieses System unterstützt die 64bit-Version von HandBrake! Diese bietet Verbesserungen bezüglich Leistung und Stabilität, bezogen auf die 32bit-Version.
-Bitte die Webseite auf Versionshinweise prüfen.</value>
+    <value>HandBrake {0} ist verfügbar! Bitte die Homepage auf Versionshinweise prüfen.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>Es sind momentan keine Updates verfügbar.</value>
@@ -591,7 +587,7 @@ Die alten Voreinstellungen wurden archiviert unter:</value>
     <value>Nicht unterstützter Dateityp der Kapiteldatei</value>
   </data>
   <data name="ChaptersViewModel_ValidationFailedWarning" xml:space="preserve">
-    <value>Ungültige Kapitelinformation oder Quellmedium</value>
+    <value>Ungültige Kapitelinformation des Quellmediums</value>
   </data>
   <data name="ChaptersViewModel_ValidateImportedChapters_ChapterCountMismatch" xml:space="preserve">
     <value>Die Anzahl der Kapitel des Quellmediums
@@ -620,7 +616,8 @@ Sollen die Kapitelnamen wirklich importiert werden?</value>
     <value>Die Dauer der Kapitel zwischen Quelle und Eingangsdatei stimmen nicht überein.</value>
   </data>
   <data name="ScanService_ScanStopFailed" xml:space="preserve">
-    <value>Beim Stoppen der Einlesung ist ein Fehler aufgetreten. Bitte HandBrake neu starten.</value>
+    <value>Beim Beenden des Einlesens ist ein Fehler aufgetreten - bitte HandBrake neu starten.
+ </value>
   </data>
   <data name="Presets_PresetForceReset" xml:space="preserve">
     <value>HandBrake kann die Voreinstellungsdatei nicht auf eine neue Version aktualisieren.
@@ -658,7 +655,7 @@ Die Voreinstellungsdatei wird archiviert und eine neue erstellt. Die eigenen Vor
     <value>Öffnen des Ausgabeverzeichnises fehlgeschlagen.</value>
   </data>
   <data name="MainViewModel_UnableToLaunchDestDirSolution" xml:space="preserve">
-    <value>Bitte überprüfen, dass das Ausgabeverzeichnis gültig ist.</value>
+    <value>Bitte prüfen, ob das Ausgabeverzeichnis gültig ist.</value>
   </data>
   <data name="MainViewModel_EncodeStatusChanged_SubScan_StatusLabel" xml:space="preserve">
     <value>Durchgang {0} von {1} wird verarbeitet, (Untertitelscan) {2:00.00} %, verbleibende Einleszeit: {3}, vergangen: {4}</value>
@@ -674,7 +671,7 @@ Die Voreinstellungsdatei wird archiviert und eine neue erstellt. Die eigenen Vor
 Encodiere 1 Aufgabe</value>
   </data>
   <data name="PauseOnLowDiskspace" xml:space="preserve">
-    <value>Warteschlange angehalten. Warnung, auf dem Volume auf dem encodiert wird ist nicht genügend Speicherplatz vorhanden. Bitte mehr Speicherplatz freigeben und „Start“ auswählen, um fortzufahren. Außerdem kann der minimale Speicherplatzwert in den Einstellungen angepasst werden.</value>
+    <value>Warteschlange angehalten. Warnung, auf dem Laufwerk auf dem encodiert wird ist nicht genügend Speicherplatz vorhanden. Bitte mehr Speicherplatz freigeben und „Start“ auswählen, um fortzufahren. Außerdem kann der minimale Speicherplatzwert in den Einstellungen angepasst werden.</value>
   </data>
   <data name="Main_QueuePaused" xml:space="preserve">
     <value>Warteschlange angehalten</value>
@@ -685,7 +682,7 @@ Encodiere 1 Aufgabe</value>
   <data name="Main_LowDiskspace" xml:space="preserve">
     <value>Das Ausgabeverzeichnis hat wenig freien Speicherplatz.
 
-In den Einstellungen kann definiert werden, ab welcher Batteriekapazität diese Warnung erscheint.
+In den Einstellungen kann definiert werden, ab welcher Speicherplatzkapazität diese Warnung erscheint.
 
 Soll fortgefahren werden?</value>
   </data>
@@ -699,7 +696,7 @@ Soll fortgefahren werden?</value>
     <value>Die Datei ist möglicherweise beschädigt oder von einer älteren und inkompatiblen Version von HandBrake</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>ReBrake encodiert bereits eine Datei.</value>
+    <value>HandBrake encodiert bereits eine Datei.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Bitte das momentane Encodieren stoppen. Falls das Problem anhält, bitte HandBrake neu starten.</value>
@@ -804,10 +801,10 @@ Hinweis: Das Verhalten beim Überschreiben von Dateien kann in den Einstellungen
     <value>Für zusätzliche Spuren:</value>
   </data>
   <data name="AudioView_WhenAutoPassthru" xml:space="preserve">
-    <value>Wenn  „Auto Passthru“ als der Audiocodec ausgewählt ist.</value>
+    <value>Wenn „Auto Passthru“ als der Audiocodec ausgewählt ist.</value>
   </data>
   <data name="ChaptersView_ChapterMarkers" xml:space="preserve">
-    <value>Kapitelmarker</value>
+    <value>Kapitelmarkierungen</value>
   </data>
   <data name="ChaptersView_ChapterName" xml:space="preserve">
     <value>Kapitelname</value>
@@ -816,7 +813,7 @@ Hinweis: Das Verhalten beim Überschreiben von Dateien kann in den Einstellungen
     <value>Kapitel</value>
   </data>
   <data name="ChaptersView_CreateChapterMarkers" xml:space="preserve">
-    <value>Kapitelmarker erstellen</value>
+    <value>Kapitelmarkierungen erstellen</value>
   </data>
   <data name="ChaptersView_Duration" xml:space="preserve">
     <value>Dauer</value>
@@ -963,7 +960,7 @@ Hinweis: Das Verhalten beim Überschreiben von Dateien kann in den Einstellungen
     <value>Erweitert</value>
   </data>
   <data name="MainView_AlignAVStart" xml:space="preserve">
-    <value>A/V synchron</value>
+    <value>A/V synchronisieren</value>
   </data>
   <data name="MainView_Angle" xml:space="preserve">
     <value>Winkel:</value>
@@ -1026,7 +1023,7 @@ Hinweis: Das Verhalten beim Überschreiben von Dateien kann in den Einstellungen
     <value>Bildgröße</value>
   </data>
   <data name="MainView_PresetManage" xml:space="preserve">
-    <value>Voreinstellungen editieren</value>
+    <value>Voreinstellungen bearbeiten</value>
   </data>
   <data name="MainView_PresetOptionsContextMenu" xml:space="preserve">
     <value>Voreinstellung-Kontextmenü</value>
@@ -1041,7 +1038,7 @@ Hinweis: Das Verhalten beim Überschreiben von Dateien kann in den Einstellungen
     <value>Vorschau</value>
   </data>
   <data name="MainView_ProgressStatusWithTask" xml:space="preserve">
-    <value>Encodierung: {0}, {1:00.00} %, verbleibende Zeit: {2}, {3}</value>
+    <value>{0}, {1:00.00}%, Verbleibende Zeit: {2}</value>
   </data>
   <data name="MainView_Range" xml:space="preserve">
     <value>Bereich:</value>
@@ -1146,7 +1143,7 @@ Hinweis: Das Verhalten beim Überschreiben von Dateien kann in den Einstellungen
     <value>Log-Dateien die älter als 7 Tage sind löschen </value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Über ReBrake</value>
+    <value>Über HandBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Erweitert</value>
@@ -1444,7 +1441,7 @@ Es werden VLC und MPC-HC unterstützt. Andere Media-Player können auch funktion
     <value>Bildparameter:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>ReBrake beenden</value>
+    <value>HandBrake beenden</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Alle Aufgaben wiederholen</value>
@@ -1597,7 +1594,7 @@ Es werden VLC und MPC-HC unterstützt. Andere Media-Player können auch funktion
     <value>Eingebrannt</value>
   </data>
   <data name="SummaryView_Chapters" xml:space="preserve">
-    <value>Kapitelmarker</value>
+    <value>Kapitelmarkierungen</value>
   </data>
   <data name="SummaryView_Deblock" xml:space="preserve">
     <value>Deblock</value>
@@ -1615,7 +1612,7 @@ Es werden VLC und MPC-HC unterstützt. Andere Media-Player können auch funktion
     <value>Keine Tonspuren</value>
   </data>
   <data name="SummaryView_NoChapters" xml:space="preserve">
-    <value>Keine Kapitelmarker</value>
+    <value>Keine Kapitelmarkierungen</value>
   </data>
   <data name="SummaryView_NoFilters" xml:space="preserve">
     <value>Keine Filter</value>
@@ -1636,7 +1633,7 @@ Es werden VLC und MPC-HC unterstützt. Andere Media-Player können auch funktion
     <value>Drehung</value>
   </data>
   <data name="SummaryView_storage" xml:space="preserve">
-    <value>Original</value>
+    <value>Speicher</value>
   </data>
   <data name="VideoView_MultiPass" xml:space="preserve">
     <value>Encodierung in mehreren Durchgängen</value>
@@ -1646,6 +1643,9 @@ Es werden VLC und MPC-HC unterstützt. Andere Media-Player können auch funktion
   </data>
   <data name="VideoView_Codec" xml:space="preserve">
     <value>Videoencoder:</value>
+  </data>
+  <data name="VideoView_ColourRange" xml:space="preserve">
+    <value>Farbpalette:</value>
   </data>
   <data name="VideoView_ConstantFramerate" xml:space="preserve">
     <value>Konstante Bildfrequenz</value>
@@ -1699,7 +1699,7 @@ Es werden VLC und MPC-HC unterstützt. Andere Media-Player können auch funktion
     <value>Systemsprache verwenden</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Über ReBrake</value>
+    <value>Über HandBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Oder hier eine Datei, Dateien oder einen Ordner ablegen …</value>
@@ -2056,7 +2056,7 @@ Falls unterstützt, wird jede benutzerdefinierte Voreinstellung übernommen. </v
     <value>Erste Spur</value>
   </data>
   <data name="SubtitleBurnInBehaviourModes_ForeignAudioPreferredElseFirst" xml:space="preserve">
-    <value>Fremdsprache bevorzugt, andere zuerst</value>
+    <value>Fremdsprache bevorzugt, sonst Erste</value>
   </data>
   <data name="SubtitleBurnInBehaviourModes_ForeignAudioTrack" xml:space="preserve">
     <value>Fremdsprachentonspur</value>
@@ -2137,7 +2137,7 @@ Falls unterstützt, wird jede benutzerdefinierte Voreinstellung übernommen. </v
     <value>Eine neue Version ist verfügbar!</value>
   </data>
   <data name="About_Copyright" xml:space="preserve">
-    <value>Copyright (C) 2003-2024 The HandBrake Team</value>
+    <value>Copyright (C) 2003-2026 The HandBrake Team</value>
   </data>
   <data name="Options_LowBatteryLevel" xml:space="preserve">
     <value>Geringe Batteriekapazität:</value>
@@ -2193,7 +2193,7 @@ Bitte eine andere Voreinstellung auswählen.</value>
     <value>Voreinstellung:</value>
   </data>
   <data name="SummaryView_SameAsSource" xml:space="preserve">
-    <value>Wie die Quelle</value>
+    <value>Wie Quelle</value>
   </data>
   <data name="OptionsViewModel_ResetHandBrake" xml:space="preserve">
     <value>Einstellungen zurücksetzen</value>
@@ -2205,16 +2205,16 @@ Bitte eine andere Voreinstellung auswählen.</value>
     <value>Eigene (unbegrenzt)</value>
   </data>
   <data name="PaddingMode_Fill" xml:space="preserve">
-    <value>Umgebung füllen</value>
+    <value>Breite &amp; Höhe</value>
   </data>
   <data name="PaddingMode_Height" xml:space="preserve">
-    <value>Breite füllen (Pillarbox)</value>
+    <value>Höhe (Letterbox)</value>
   </data>
   <data name="PaddingMode_None" xml:space="preserve">
     <value>Keine</value>
   </data>
   <data name="PaddingMode_Width" xml:space="preserve">
-    <value>Höhe füllen (Letterbox)</value>
+    <value>Breite (Pillarbox)</value>
   </data>
   <data name="PictureSettingsView_Padding" xml:space="preserve">
     <value>Füllen:</value>
@@ -2269,9 +2269,6 @@ Bitte eine andere Voreinstellung auswählen.</value>
   </data>
   <data name="PictureSettingsResLimitModes_none" xml:space="preserve">
     <value>Keine</value>
-  </data>
-  <data name="PresetManger_Title" xml:space="preserve">
-    <value>Voreinstellungen verwalten</value>
   </data>
   <data name="ManagePresetView_DeleteBuiltIn" xml:space="preserve">
     <value>Offizielle Voreinstellungen löschen</value>
@@ -2459,9 +2456,8 @@ Dies kann jederzeit in den Einstellungen unter General -&gt; Auf Updates prüfen
     <value>Auf Updates prüfen?</value>
   </data>
   <data name="OptionsViewModel_UpdateNotice" xml:space="preserve">
-    <value>Vor dem Aktualisieren:
-- Sicherstellen, dass keine ausstehenden Encodierungen mehr in der Warteschlange sind.
-- Eine Sicherungskopie von jeder benutzerdefinierten Voreinstellungen machen bzw. notieren, da diese nach dem Update nicht mehr komplett kompatibel sein könnten.</value>
+    <value>- Stellen Sie sicher, dass sich keine ausstehenden Kodierungen in der Warteschlange befinden.
+- Sichern Sie alle von Ihnen erstellten benutzerdefinierten Voreinstellungen oder notieren Sie sich diese, da sie möglicherweise nicht vollständig mit neueren Versionen kompatibel sind.</value>
   </data>
   <data name="Preset_Default" xml:space="preserve">
     <value>(Standard)</value>
@@ -2546,10 +2542,10 @@ Dies kann jederzeit in den Einstellungen unter General -&gt; Auf Updates prüfen
 Es werden nur Warteschlangen-Dateien der aktuellen Version unterstützt.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Die ReBrake-Encodierung ist fertig!</value>
+    <value>Die HandBrake-Encodierung ist fertig!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Die ReBrake-Warteschlange ist fertig!</value>
+    <value>Die HandBrake-Warteschlange ist fertig!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Dadurch werden auch die Optionen zum Anzeigen von Benachrichtigungen in der Windows-Taskleiste auf der Registerkarte 'Wenn fertig' deaktiviert. Aktivieren Sie diese wieder, wenn Sie diese Funktion wieder aktivieren möchten.</value>
@@ -2576,7 +2572,7 @@ Es werden nur Warteschlangen-Dateien der aktuellen Version unterstützt.</value>
     <value>{0} Aufgaben abgeschlossen. {1} Arbeite an {2} Aufgaben,{3} weitere anstehend.</value>
   </data>
   <data name="MainView_AutonameRegenerate" xml:space="preserve">
-    <value>Wiederherstellen (Autoname)</value>
+    <value>Wiederherstellen (Automatische Benennung)</value>
   </data>
   <data name="MainView_OpenDirectory" xml:space="preserve">
     <value>Dieses Verzeichnis öffnen</value>
@@ -2615,7 +2611,7 @@ Es werden nur Warteschlangen-Dateien der aktuellen Version unterstützt.</value>
     <value>Bevorzugt die Verwendung mehrerer Medien-Engines, um eine einzelne Kodierung zu beschleunigen, sofern unterstützt. Deaktivieren Sie diese Option, um einen Lastausgleich für mehrere parallele Kodierungen über verschiedene Medien-Engines hinweg zu ermöglichen.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>ReBrake öffnen</value>
+    <value>HandBrake öffnen</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Die Unterstützung der Hardware-Kodierung wurde deaktiviert, da sie eine häufige Ursache für Startprobleme ist.
@@ -2625,13 +2621,13 @@ Es werden nur Warteschlangen-Dateien der aktuellen Version unterstützt.</value>
 Die Unterstützung der Hardware-Kodierung kann in den Einstellungen wieder aktiviert werden. </value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>ReBrake war nicht in der Lage zu starten.</value>
+    <value>HandBrake war nicht in der Lage zu starten.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Abgesicherter Modus zurücksetzen</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Bitte ReBrake neu starten.</value>
+    <value>Bitte HandBrake neu starten.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Statistik der Warteschlange exportieren (csv)</value>
@@ -2844,7 +2840,7 @@ Um mehrere gleichzeitige Encodierungen zu ermöglichen, aktivieren Sie die "Proz
     <value>Später starten</value>
   </data>
   <data name="QueueView_QueueStartTime" xml:space="preserve">
-    <value>Warteschlangen-Startzeit:</value>
+    <value>Warteschlange startet automatisch um:</value>
   </data>
   <data name="QueueView_EncodeShutdown" xml:space="preserve">
     <value>Encodierung beenden …</value>
@@ -2920,5 +2916,133 @@ Um mehrere gleichzeitige Encodierungen zu ermöglichen, aktivieren Sie die "Proz
   </data>
   <data name="Options_MaxTitleScanDuration" xml:space="preserve">
     <value>Maximale DVD- und Blu-ray-Titeldauer in Sekunden. Längere Titel werden übersprungen:</value>
+  </data>
+  <data name="DefaultRangeMode_Chapters" xml:space="preserve">
+    <value>Kapitel</value>
+  </data>
+  <data name="DefaultRangeMode_Seconds" xml:space="preserve">
+    <value>Sekunden</value>
+  </data>
+  <data name="DefaultRangeMode_Frames" xml:space="preserve">
+    <value>Bilder</value>
+  </data>
+  <data name="Options_RangeModeSelection" xml:space="preserve">
+    <value>Standard-Bereichsmodus für Titel:</value>
+  </data>
+  <data name="WhenDone_CustomAction" xml:space="preserve">
+    <value>Benutzerdefinierte Aktion</value>
+  </data>
+  <data name="OptionsView_CustomActionConfig" xml:space="preserve">
+    <value>Konfiguration "Benutzerdefinierte Aktion"</value>
+  </data>
+  <data name="MainView_OpenAutonamePreferences" xml:space="preserve">
+    <value>Einstellung der automatischen Benennung öffnen</value>
+  </data>
+  <data name="Options_RunAction" xml:space="preserve">
+    <value>Skript / Programm ausführen:</value>
+  </data>
+  <data name="OptionsViewModel_PortableMode" xml:space="preserve">
+    <value>HandBrake ist derzeit für den portablen Modus konfiguriert. Um eine portable Installation zu aktualisieren, laden Sie bitte das neueste Update von der Website herunter.</value>
+  </data>
+  <data name="MetaData_Add" xml:space="preserve">
+    <value>Zeile hinzufügen</value>
+  </data>
+  <data name="MainView_DebugMenu" xml:space="preserve">
+    <value>Debug-Menü</value>
+  </data>
+  <data name="MainView_DebugExportData" xml:space="preserve">
+    <value>Debug-Datei exportieren (JSON)</value>
+  </data>
+  <data name="MainView_DebugImportData" xml:space="preserve">
+    <value>Debug-Datei importieren (JSON)</value>
+  </data>
+  <data name="MainView_DebugQualitySweep" xml:space="preserve">
+    <value>Zur Warteschlange hinzufügen - Quality Sweep</value>
+  </data>
+  <data name="LogView_ChooseLogFile" xml:space="preserve">
+    <value>Log-Datei auswählen:</value>
+  </data>
+  <data name="LogView_AutoScrolling" xml:space="preserve">
+    <value>Automatischer Bildlauf</value>
+  </data>
+  <data name="LogLevel_Minimised" xml:space="preserve">
+    <value>Minimiert</value>
+  </data>
+  <data name="LogLevel_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="LogLevel_Extended" xml:space="preserve">
+    <value>Erweitert</value>
+  </data>
+  <data name="QueueView_CancelDelayStart" xml:space="preserve">
+    <value>Verzögerung abbrechen</value>
+  </data>
+  <data name="QueueView_StartQueueNow" xml:space="preserve">
+    <value>Warteschlange (sofort) starten</value>
+  </data>
+  <data name="AudioTrackNaming_None" xml:space="preserve">
+    <value>Keine</value>
+  </data>
+  <data name="AudioTrackNaming_Unnamed" xml:space="preserve">
+    <value>Nur Unbenannte</value>
+  </data>
+  <data name="AudioTrackNaming_All" xml:space="preserve">
+    <value>Alle Spuren</value>
+  </data>
+  <data name="AudioDefaultsView_NamingBehaviour" xml:space="preserve">
+    <value>Verhalten der Spurbenennung:</value>
+  </data>
+  <data name="AudioDefaultsView_AutoNaming" xml:space="preserve">
+    <value>Automatische Benennung:</value>
+  </data>
+  <data name="AudioDefaultsView_PassthruTrackNames" xml:space="preserve">
+    <value>Passthru Spurnamen</value>
+  </data>
+  <data name="SubtitlesDefaultsView_PassthruTrackName" xml:space="preserve">
+    <value>Passthru Untertitelnamen</value>
+  </data>
+  <data name="VideoColourRange_SameAsSource" xml:space="preserve">
+    <value>Wie Quelle</value>
+  </data>
+  <data name="VideoColourRange_Full" xml:space="preserve">
+    <value>Vollständig</value>
+  </data>
+  <data name="VideoColourRange_Limited" xml:space="preserve">
+    <value>Begrenzt</value>
+  </data>
+  <data name="DarkTheme_Modern" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="Options_BeforeUpdating" xml:space="preserve">
+    <value>Vor dem Update</value>
+  </data>
+  <data name="Options_UpdateNotComplete" xml:space="preserve">
+    <value>Die Installation des Updates wurde abgebrochen.</value>
+  </data>
+  <data name="AboutView_ReleaseNotes" xml:space="preserve">
+    <value>Release Notes</value>
+  </data>
+  <data name="Options_ReleaseNotesDesc" xml:space="preserve">
+    <value>Die neuesten Änderungen des HandBrake-Updates finden Sie unter:</value>
+  </data>
+  <data name="PresetUiType_Menu" xml:space="preserve">
+    <value>Menü</value>
+  </data>
+  <data name="PresetUiType_Overlay" xml:space="preserve">
+    <value>Overlay</value>
+  </data>
+  <data name="OptionsView_PresetUiType" xml:space="preserve">
+    <value>Popup der Symbolleisten-Voreinstellung anzeigen als:</value>
+  </data>
+  <data name="QueueViewModel_CancelErrorWillBeCleared" xml:space="preserve">
+    <value>Die Warteschlange enthält derzeit Aufträge, die sich im Status „Abgebrochen“ oder „Fehlerhaft“ befinden. Diese werden gelöscht, wenn die Warteschlange gestartet wird. 
+
+Möchten Sie fortfahren?</value>
+  </data>
+  <data name="QueueView_ExportSelected" xml:space="preserve">
+    <value>Warteschlange exportieren (Ausgewählte)</value>
+  </data>
+  <data name="VideoView_SameAsSource" xml:space="preserve">
+    <value>Wie Quelle</value>
   </data>
 </root>

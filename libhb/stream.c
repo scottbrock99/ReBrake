@@ -1,6 +1,6 @@
 /* stream.c
 
-   Copyright (c) 2003-2024 HandBrake Team
+   Copyright (c) 2003-2026 HandBrake Team
    This file is part of the HandBrake source code
    Homepage: <http://handbrake.fr/>.
    It may be used under the terms of the GNU General Public License v2.
@@ -17,6 +17,7 @@
 #include "handbrake/lang.h"
 #include "handbrake/extradata.h"
 #include "libbluray/bluray.h"
+#include "libavutil/parseutils.h"
 
 #define min(a, b) a < b ? a : b
 #define HB_MAX_PROBE_SIZE (1*1024*1024)
@@ -4292,6 +4293,7 @@ static int do_probe(hb_stream_t *stream, hb_pes_stream_t *pes, hb_buffer_t *buf)
                 { "h263"     , AV_CODEC_ID_H263       },
                 { "mjpeg"    , AV_CODEC_ID_MJPEG      },
                 { "vc1"      , AV_CODEC_ID_VC1        },
+                { "pcm"      , AV_CODEC_ID_PCM_S16BE  },
                 { 0 },
             };
             for( i = 0; fmt_id_type[i].name; i++ )
@@ -5594,6 +5596,25 @@ static void add_ffmpeg_audio(hb_title_t *title, hb_stream_t *stream, int id)
             audio->config.in.codec = HB_ACODEC_MP3;
             break;
 
+        case AV_CODEC_ID_PCM_S16BE:
+        case AV_CODEC_ID_PCM_S16LE:
+        case AV_CODEC_ID_PCM_S24BE:
+        case AV_CODEC_ID_PCM_S24LE:
+        case AV_CODEC_ID_PCM_S32BE:
+        case AV_CODEC_ID_PCM_S32LE:
+        case AV_CODEC_ID_PCM_U16BE:
+        case AV_CODEC_ID_PCM_U16LE:
+        case AV_CODEC_ID_PCM_U24BE:
+        case AV_CODEC_ID_PCM_U24LE:
+        case AV_CODEC_ID_PCM_U32BE:
+        case AV_CODEC_ID_PCM_U32LE:
+        case AV_CODEC_ID_PCM_F32BE:
+        case AV_CODEC_ID_PCM_F32LE:
+        case AV_CODEC_ID_PCM_F64BE:
+        case AV_CODEC_ID_PCM_F64LE:
+            audio->config.in.codec = HB_ACODEC_PCM;
+            break;
+
         case AV_CODEC_ID_VORBIS:
         {
             hb_set_extradata(&audio->priv.extradata, codecpar->extradata, codecpar->extradata_size);
@@ -5801,7 +5822,7 @@ static void add_ffmpeg_subtitle( hb_title_t *title, hb_stream_t *stream, int id 
             subtitle->format = TEXTSUB;
             subtitle->source = TX3GSUB;
             subtitle->config.dest = PASSTHRUSUB;
-            subtitle->codec = WORK_DECTX3GSUB;
+            subtitle->codec       = WORK_DECTX3GSUB;
             break;
         case AV_CODEC_ID_ASS:
             subtitle->format      = TEXTSUB;
@@ -5845,7 +5866,7 @@ static void add_ffmpeg_subtitle( hb_title_t *title, hb_stream_t *stream, int id 
     // Copy the extradata for the subtitle track
     if (codecpar->extradata != NULL)
     {
-        hb_set_text_extradata(&subtitle->extradata, codecpar->extradata, codecpar->extradata_size);
+        hb_set_extradata(&subtitle->extradata, codecpar->extradata, codecpar->extradata_size);
     }
 
     if (st->disposition & AV_DISPOSITION_DEFAULT)
@@ -5925,6 +5946,54 @@ static void add_ffmpeg_attachment( hb_title_t *title, hb_stream_t *stream, int i
     hb_list_add(title->list_attachment, attachment);
 }
 
+static void add_ffmpeg_coverart(hb_title_t *title, hb_stream_t *stream, int id)
+{
+    int type = HB_ART_UNDEFINED;
+    AVStream *st = stream->ffmpeg_ic->streams[id];
+    AVCodecParameters *codecpar = st->codecpar;
+    char *name = get_ffmpeg_metadata_value(st->metadata, "filename");
+
+    switch (codecpar->codec_id)
+    {
+        case AV_CODEC_ID_PNG:
+            type = HB_ART_PNG;
+            name = name ? name : "cover.png";
+            break;
+        case AV_CODEC_ID_MJPEG:
+            type = HB_ART_JPEG;
+            name = name ? name : "cover.jpg";
+            break;
+        default:
+            break;
+    }
+
+    if (type != HB_ART_UNDEFINED)
+    {
+        hb_metadata_add_coverart(title->metadata,
+                                 st->attached_pic.data,
+                                 st->attached_pic.size,
+                                 type, name);
+    }
+}
+
+static void ffmpeg_decdate(const char *hb_key, const char *av_key,
+                          AVDictionary *m, hb_title_t *title)
+{
+    int64_t parsed_timestamp;
+    AVDictionaryEntry *tag = NULL;
+    if ((tag = av_dict_get(m, av_key, NULL, 0)) &&
+        av_parse_time(&parsed_timestamp, tag->value, 0) >= 0)
+    {
+        struct tm dt = {0};
+        if (av_small_strptime(tag->value, "%Y-%m-%dT%H:%M:%S", &dt))
+        {
+            char buf[64];
+            strftime(buf, sizeof(buf), "%Y-%m-%dT%H:%M:%S+0000", &dt);
+            hb_update_meta_dict(title->metadata->dict, hb_key, buf);
+        }
+    }
+}
+
 static int ffmpeg_decmetadata( AVDictionary *m, hb_title_t *title )
 {
     int result = 0;
@@ -5939,6 +6008,26 @@ static int ffmpeg_decmetadata( AVDictionary *m, hb_title_t *title )
             hb_update_meta_dict(title->metadata->dict, hb_key, tag->value);
         }
     }
+
+    // Android creation time to release date
+    if (hb_dict_get(title->metadata->dict, "ReleaseDate") == NULL)
+    {
+        if (av_dict_get(m, "com.android.version", NULL, 0) ||
+            av_dict_get(m, "firmware", NULL, 0))
+        {
+            ffmpeg_decdate("ReleaseDate", "creation_time", m, title);
+        }
+    }
+
+    // MXF modification date to creation time
+    if (hb_dict_get(title->metadata->dict, "CreationTime") == NULL)
+    {
+        if (av_dict_get(m, "modification_date", NULL, 0))
+        {
+            ffmpeg_decdate("CreationTime", "modification_date", m, title);
+        }
+    }
+
     return result;
 }
 
@@ -6089,6 +6178,12 @@ static hb_title_t *ffmpeg_title_scan( hb_stream_t *stream, hb_title_t *title )
         {
             add_ffmpeg_attachment( title, stream, i );
         }
+        else if (st->codecpar->codec_type == AVMEDIA_TYPE_VIDEO &&
+                 st->disposition & AV_DISPOSITION_ATTACHED_PIC &&
+                 (st->disposition & AV_DISPOSITION_TIMED_THUMBNAILS) == 0)
+        {
+            add_ffmpeg_coverart(title, stream, i);
+        }
     }
     find_ffmpeg_fallback_audio(title);
 
@@ -6107,15 +6202,40 @@ static hb_title_t *ffmpeg_title_scan( hb_stream_t *stream, hb_title_t *title )
     {
         AVChapter *m;
         uint64_t duration_sum = 0;
+        uint64_t nb_chapters = 1;
+
         for( i = 0; i < ic->nb_chapters; i++ )
+        {
             if( ( m = ic->chapters[i] ) != NULL )
             {
+                // hb_chapter_t stores only the duration,
+                // so if the first chapter does not start at the
+                // beginning, we need to an additional entry
+                if (i == 0 && ic->nb_chapters > 1 && m->start != 0)
+                {
+                    hb_chapter_t *chapter = calloc(sizeof(hb_chapter_t), 1);
+                    chapter->index = nb_chapters++;
+
+                    chapter->duration = ic->chapters[0]->start * 90000 *
+                                        m->time_base.num / m->time_base.den;
+                    duration_sum     += chapter->duration;
+
+                    int seconds      = (chapter->duration + 45000) / 90000;
+                    chapter->hours   = (seconds / 3600);
+                    chapter->minutes = (seconds % 3600) / 60;
+                    chapter->seconds = (seconds % 60);
+
+                    hb_chapter_set_title(chapter, "Chapter 1");
+
+                    hb_list_add(title->list_chapter, chapter);
+                }
+
                 AVDictionaryEntry * tag;
                 hb_chapter_t      * chapter;
                 int64_t             end;
 
                 chapter = calloc(sizeof(hb_chapter_t), 1);
-                chapter->index    = i + 1;
+                chapter->index = nb_chapters++;
 
                 /* AVChapter.end is not guaranteed to be set.
                  * Calculate chapter durations based on AVChapter.start.
@@ -6184,6 +6304,7 @@ static hb_title_t *ffmpeg_title_scan( hb_stream_t *stream, hb_title_t *title )
 
                 hb_list_add( title->list_chapter, chapter );
             }
+        }
     }
 
     iconv_close(iconv_context);

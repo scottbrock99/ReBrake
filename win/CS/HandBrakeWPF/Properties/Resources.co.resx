@@ -191,10 +191,10 @@ Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</value>
     <value>Vulete veramente ?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>ReBrake</value>
+    <value>HandBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>ReBrake hè in corsu di cudificazione.</value>
+    <value>HandBrake hè in corsu di cudificazione.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Ci sò travagli in a fila d’attesa cù u listessu chjassu di destinazione. Ci vole à sceglie un chjassu sfarente per stu travagliu.
@@ -363,11 +363,11 @@ S’è vo cuntinuate, i vostri sottutituli micca intarsiati seranu persi.</value
     <value>Alcuna fonte o titulu ùn hè statu trovu.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>ReBrake ùn puderà micca cudificà a fonte selezziunata perchè ùn hà micca trovu di fonte accettevule cù tituli à cudificà. E cagioni pussibule sò :
+    <value>HandBrake ùn puderà micca cudificà a fonte selezziunata perchè ùn hà micca trovu di fonte accettevule cù tituli à cudificà. E cagioni pussibule sò :
 - A durata d’ogni titulu di a fonte hè più corta chì l’ozzione di sogliu « Durata minima » in « Ozzioni &gt; Espertu ». 
-- U schedariu di fonte ùn hè micca un schedariu video accettevule o si trova in un furmatu scunnisciutu da ReBrake.
+- U schedariu di fonte ùn hè micca un schedariu video accettevule o si trova in un furmatu scunnisciutu da HandBrake.
 - Forse, ùn avete micca u dirittu d’accede à u schedariu o un’altra appiecazione l’hà ammarchjunatu.
-- U schedariu di fonte pò esse prutettu contr’à a copia o cuntene un dirittu DRM. Sappiate chì ReBrake ùn permette micca di caccià e prutezzioni contr’à a copia.
+- U schedariu di fonte pò esse prutettu contr’à a copia o cuntene un dirittu DRM. Sappiate chì HandBrake ùn permette micca di caccià e prutezzioni contr’à a copia.
 
 U ghjurnale d’attività puderia cuntene infurmazioni addiziunale.</value>
   </data>
@@ -438,11 +438,7 @@ U ghjurnale d’attività puderia cuntene infurmazioni addiziunale.</value>
     <value>Un sbagliu scunnisciutu hè accadutu.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>Un rinnovu recente hè dispunibule ! Ci vole à cunsultà u situ web per fighjà e note di versione.</value>
-  </data>
-  <data name="OptionsViewModel_64bitAvailable" xml:space="preserve">
-    <value>U vostru sistema accetta a versione 64bit d’HandBrake ! Sta versione permette perfurmenze è stabilità più belle chì a versione 32bit.
-    Ci vole à cunsultà u situ web per fighjà e note di versione.</value>
+    <value>HandBrake {0} hè dispunibule avà. Ci vole à cunsultà u situ web per fighjà e note di versione.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>À st’ora, ùn ci hè alcunu rinnovu recente.</value>
@@ -1034,7 +1030,7 @@ Indiziu : Ciò ch’ella ci vole à fà in casu di rimpiazzamentu di schedariu p
     <value>Fighjulata</value>
   </data>
   <data name="MainView_ProgressStatusWithTask" xml:space="preserve">
-    <value>Cudificazione : {0}, {1:00.00}%, Tempu rimanente : {2}, {3}</value>
+    <value>{0}, {1:00.00}%, Tempu rimanente : {2}</value>
   </data>
   <data name="MainView_Range" xml:space="preserve">
     <value>Intervallu :</value>
@@ -1139,7 +1135,7 @@ Indiziu : Ciò ch’ella ci vole à fà in casu di rimpiazzamentu di schedariu p
     <value>Viutà i schedarii di ghjurnale di più di 7 ghjorni</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Apprupositu d’ReBrake</value>
+    <value>Apprupositu d’HandBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Espertu</value>
@@ -1640,6 +1636,9 @@ VLC è MPC-HC sò accettati. D’altri lettori ponu dinù funziunà ma ùn sò m
   <data name="VideoView_Codec" xml:space="preserve">
     <value>Cudificatore video :</value>
   </data>
+  <data name="VideoView_ColourRange" xml:space="preserve">
+    <value>Gamma di culore :</value>
+  </data>
   <data name="VideoView_ConstantFramerate" xml:space="preserve">
     <value>Frequenza di fiure custente</value>
   </data>
@@ -1692,7 +1691,7 @@ VLC è MPC-HC sò accettati. D’altri lettori ponu dinù funziunà ma ùn sò m
     <value>Impiegà a lingua di u sistema</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Apprupositu d’ReBrake</value>
+    <value>Apprupositu d’HandBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Osinnò depone quì, un schedariu, un inseme di schedarii o un cartulare…</value>
@@ -2130,7 +2129,7 @@ Induve hè accettatu, tutte e prerigature persunalizate seranu state impurtate.<
     <value>Una nova versione hè dispunibule !</value>
   </data>
   <data name="About_Copyright" xml:space="preserve">
-    <value>Diritti di copia (C) 2003-2024 The HandBrake Team</value>
+    <value>Diritti d’autore (C) 2003-2026 The HandBrake Team</value>
   </data>
   <data name="Options_LowBatteryLevel" xml:space="preserve">
     <value>Livellu di batteria debule :</value>
@@ -2198,16 +2197,16 @@ Ci vole à sceglie una prerigatura sfarente.</value>
     <value>Persunalizatu (Micca ristrintu)</value>
   </data>
   <data name="PaddingMode_Fill" xml:space="preserve">
-    <value>Riempie (Surround)</value>
+    <value>Larghezza è altezza</value>
   </data>
   <data name="PaddingMode_Height" xml:space="preserve">
-    <value>Altezza (Pillarbox)</value>
+    <value>Altezza (Letterbox)</value>
   </data>
   <data name="PaddingMode_None" xml:space="preserve">
     <value>Nisunu</value>
   </data>
   <data name="PaddingMode_Width" xml:space="preserve">
-    <value>Larghezza (Letterbox)</value>
+    <value>Larghezza (Pillarbox)</value>
   </data>
   <data name="PictureSettingsView_Padding" xml:space="preserve">
     <value>Riempiimentu :</value>
@@ -2262,9 +2261,6 @@ Ci vole à sceglie una prerigatura sfarente.</value>
   </data>
   <data name="PictureSettingsResLimitModes_none" xml:space="preserve">
     <value>Nisunu</value>
-  </data>
-  <data name="PresetManger_Title" xml:space="preserve">
-    <value>Ghjestione di e prerigature</value>
   </data>
   <data name="ManagePresetView_DeleteBuiltIn" xml:space="preserve">
     <value>Squassà e prerigature integrate</value>
@@ -2452,9 +2448,8 @@ Pudete cambià a vostra scelta à ogni mumentu cambiendu l’ozzioni in Preferen
     <value>Circà e nove versioni ?</value>
   </data>
   <data name="OptionsViewModel_UpdateNotice" xml:space="preserve">
-    <value>Nanzu di rinnovà :
-- Assicuratevi ch’ella ùn ci hè micca di cudificazione in a fila d’attesa
-- Arregistrate o pigliate nota di tutta prerigatura persunalizata chì voi averiate creata perchè si puderia qu’ella ùn fussi micca accettata da e nove versioni</value>
+    <value>- Assicuratevi ch’ella ùn ci sia micca cudificazione in attesa in a fila d’attesa.
+- Arregistrate o pigliate nota di tutta prerigatura persunalizata chì voi averiate creata perchè si puderia qu’ella ùn fussi micca accettata da e nove versioni.</value>
   </data>
   <data name="Preset_Default" xml:space="preserve">
     <value>(Predefinitu)</value>
@@ -2539,10 +2534,10 @@ Pudete cambià a vostra scelta à ogni mumentu cambiendu l’ozzioni in Preferen
 Solu i schedarii di fila d’attesa da a versione attuale sò accettati.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>A vostra cudificazione ReBrake hè compia !</value>
+    <value>A vostra cudificazione HandBrake hè compia !</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>A vostra fila d’attesa d’ReBrake hè compia !</value>
+    <value>A vostra fila d’attesa d’HandBrake hè compia !</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Què hà da disattivà dinù l’ozzioni d’affissera di e nutificazioni in a barra di e tacche Windows nant’à l’unghjetta « Quandu hè compiu ». Attivitatele torna s’è vo vulete permette torna sta funzione.</value>
@@ -2608,7 +2603,7 @@ Solu i schedarii di fila d’attesa da a versione attuale sò accettati.</value>
     <value>Preferisce l’impiegu di parechji mutori medià per accelerà una cudificazione unica quand’ella hè pussibule. Disattivà a pussibilità d’equilibrà e cariche di parechje cudificazioni in parallelu trà i mutori medià.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Apre ReBrake</value>
+    <value>Apre HandBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>L’usu di a cudificazione materiale hè statu disattivatu perchè ghjè una causa classica di i prublemi d’avviu.
@@ -2618,13 +2613,13 @@ Solu i schedarii di fila d’attesa da a versione attuale sò accettati.</value>
 L’usu di a cudificazione materiale pò esse attivatu torna in e preferenze.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>ReBrake ùn pò micca rilanciassi.</value>
+    <value>HandBrake ùn pò micca rilanciassi.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Reinizià u modu assicuratu</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Ci vole à rilancià ReBrake.</value>
+    <value>Ci vole à rilancià HandBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Espurtà i dati statistichi di fila d’attesa (csv)</value>
@@ -2836,7 +2831,7 @@ Per permette parechje cudificazioni simultanee, attivate st’ozzione in u listi
     <value>Principià dopu</value>
   </data>
   <data name="QueueView_QueueStartTime" xml:space="preserve">
-    <value>Ora di principiu :</value>
+    <value>A fila d’attesa principierà autumaticamente à :</value>
   </data>
   <data name="QueueView_EncodeShutdown" xml:space="preserve">
     <value>Interruzzione di a cudificazione…</value>
@@ -2912,5 +2907,133 @@ Per permette parechje cudificazioni simultanee, attivate st’ozzione in u listi
   </data>
   <data name="Options_MaxTitleScanDuration" xml:space="preserve">
     <value>Durata massima in seconde di i tituli DVD è Blu-ray. I tituli più longhi seranu tralasciati :</value>
+  </data>
+  <data name="DefaultRangeMode_Chapters" xml:space="preserve">
+    <value>Capituli</value>
+  </data>
+  <data name="DefaultRangeMode_Seconds" xml:space="preserve">
+    <value>Seconde</value>
+  </data>
+  <data name="DefaultRangeMode_Frames" xml:space="preserve">
+    <value>Fiure</value>
+  </data>
+  <data name="Options_RangeModeSelection" xml:space="preserve">
+    <value>Modu predefinitu di seria per i tituli :</value>
+  </data>
+  <data name="WhenDone_CustomAction" xml:space="preserve">
+    <value>Azzione persunalizata</value>
+  </data>
+  <data name="OptionsView_CustomActionConfig" xml:space="preserve">
+    <value>Cunfigurazione di l’« Azzione persunalizata » :</value>
+  </data>
+  <data name="MainView_OpenAutonamePreferences" xml:space="preserve">
+    <value>Apre e preferenze di nome autumaticu</value>
+  </data>
+  <data name="Options_RunAction" xml:space="preserve">
+    <value>Lancià un scenariu o un prugramma :</value>
+  </data>
+  <data name="OptionsViewModel_PortableMode" xml:space="preserve">
+    <value>HandBrake hè cunfiguratu attualmente in modu purtavule. Per mudificà un’installazione purtavule, ci vole à scaricà l’ultima versione da u situ web.</value>
+  </data>
+  <data name="MetaData_Add" xml:space="preserve">
+    <value>Aghjunghje una linea</value>
+  </data>
+  <data name="MainView_DebugMenu" xml:space="preserve">
+    <value>Listinu di spannatura</value>
+  </data>
+  <data name="MainView_DebugExportData" xml:space="preserve">
+    <value>Espurtà un schedariu di spannatura (JSON)</value>
+  </data>
+  <data name="MainView_DebugImportData" xml:space="preserve">
+    <value>Impurtà un schedariu di spannatura (JSON)</value>
+  </data>
+  <data name="MainView_DebugQualitySweep" xml:space="preserve">
+    <value>Aghjunghje à a fila d’attesa - Spazzera di qualità</value>
+  </data>
+  <data name="LogView_ChooseLogFile" xml:space="preserve">
+    <value>Sceglie u schedariu di ghjurnale :</value>
+  </data>
+  <data name="LogView_AutoScrolling" xml:space="preserve">
+    <value>Sfilarata automatica</value>
+  </data>
+  <data name="LogLevel_Minimised" xml:space="preserve">
+    <value>Minimale</value>
+  </data>
+  <data name="LogLevel_Standard" xml:space="preserve">
+    <value>Classicu</value>
+  </data>
+  <data name="LogLevel_Extended" xml:space="preserve">
+    <value>Estesu</value>
+  </data>
+  <data name="QueueView_CancelDelayStart" xml:space="preserve">
+    <value>Abbandunà u cumportu</value>
+  </data>
+  <data name="QueueView_StartQueueNow" xml:space="preserve">
+    <value>Lancià a fila d’attesa (subitu)</value>
+  </data>
+  <data name="AudioTrackNaming_None" xml:space="preserve">
+    <value>Nisuna</value>
+  </data>
+  <data name="AudioTrackNaming_Unnamed" xml:space="preserve">
+    <value>Solu e senza nome</value>
+  </data>
+  <data name="AudioTrackNaming_All" xml:space="preserve">
+    <value>Tutte e traccie</value>
+  </data>
+  <data name="AudioDefaultsView_NamingBehaviour" xml:space="preserve">
+    <value>Cumpurtamentu di a dinuminazione di traccia :</value>
+  </data>
+  <data name="AudioDefaultsView_AutoNaming" xml:space="preserve">
+    <value>Dinuminazione autumatica :</value>
+  </data>
+  <data name="AudioDefaultsView_PassthruTrackNames" xml:space="preserve">
+    <value>Nome di a traccia di passeghju</value>
+  </data>
+  <data name="SubtitlesDefaultsView_PassthruTrackName" xml:space="preserve">
+    <value>Nome di a traccia di passeghju</value>
+  </data>
+  <data name="VideoColourRange_SameAsSource" xml:space="preserve">
+    <value>Listessa chì a fonte</value>
+  </data>
+  <data name="VideoColourRange_Full" xml:space="preserve">
+    <value>Cumpletu</value>
+  </data>
+  <data name="VideoColourRange_Limited" xml:space="preserve">
+    <value>Limitatu</value>
+  </data>
+  <data name="DarkTheme_Modern" xml:space="preserve">
+    <value>Mudernu</value>
+  </data>
+  <data name="Options_BeforeUpdating" xml:space="preserve">
+    <value>Nanzu di mette à livellu</value>
+  </data>
+  <data name="Options_UpdateNotComplete" xml:space="preserve">
+    <value>L’installazione di a messa à livellu hè stata abbandunata.</value>
+  </data>
+  <data name="AboutView_ReleaseNotes" xml:space="preserve">
+    <value>Annutazioni di versione</value>
+  </data>
+  <data name="Options_ReleaseNotesDesc" xml:space="preserve">
+    <value>Si pò infurmassi apprupositu di l’ultimi cambiamenti d’HandBrake nant’à :</value>
+  </data>
+  <data name="PresetUiType_Menu" xml:space="preserve">
+    <value>Listinu</value>
+  </data>
+  <data name="PresetUiType_Overlay" xml:space="preserve">
+    <value>Accavalcatura</value>
+  </data>
+  <data name="OptionsView_PresetUiType" xml:space="preserve">
+    <value>Affissà u finestrinu di barra d’attrezzi di prerigatura cum’è :</value>
+  </data>
+  <data name="QueueViewModel_CancelErrorWillBeCleared" xml:space="preserve">
+    <value>Attualmente a fila d’attesa cuntene travagli chì sò in i stati Abbandunatu o Sbagliatu. Seranu squassati quandu a fila d’attesa principeghja.
+
+Vulete cuntinuà ?</value>
+  </data>
+  <data name="QueueView_ExportSelected" xml:space="preserve">
+    <value>Espurtà a fila d’attesa (selezziunata)</value>
+  </data>
+  <data name="VideoView_SameAsSource" xml:space="preserve">
+    <value>Listessa chì a fonte</value>
   </data>
 </root>

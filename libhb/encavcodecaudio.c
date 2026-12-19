@@ -1,6 +1,6 @@
 /* encavcodecaudio.c
 
-   Copyright (c) 2003-2024 HandBrake Team
+   Copyright (c) 2003-2026 HandBrake Team
    This file is part of the HandBrake source code
    Homepage: <http://handbrake.fr/>.
    It may be used under the terms of the GNU General Public License v2.
@@ -141,7 +141,7 @@ static int encavcodecaInit(hb_work_object_t *w, hb_job_t *job)
                 out_channel_layout  = AV_CH_LAYOUT_5POINT1_BACK;
             if (in_channel_layout == AV_CH_LAYOUT_6POINT1)
                 out_channel_layout  = AV_CH_LAYOUT_6POINT1_BACK;
-            if (in_channel_layout == AV_CH_LAYOUT_7POINT1)
+            if (in_channel_layout == AV_CH_LAYOUT_7POINT1_WIDE)
                 out_channel_layout  = AV_CH_LAYOUT_7POINT1_WIDE_BACK;
             break;
 
@@ -155,6 +155,23 @@ static int encavcodecaInit(hb_work_object_t *w, hb_job_t *job)
                     bits_per_raw_sample = 24;
                     break;
                 default:
+                    sample_fmt          = AV_SAMPLE_FMT_S16;
+                    bits_per_raw_sample = 16;
+                    break;
+            }
+            break;
+
+        case HB_ACODEC_FFPCM16:
+        case HB_ACODEC_FFPCM24:
+            switch (audio->config.out.codec)
+            {
+                case HB_ACODEC_FFPCM24:
+                    codec_name          = "pcm_s24le";
+                    sample_fmt          = AV_SAMPLE_FMT_S32;
+                    bits_per_raw_sample = 24;
+                    break;
+                default:
+                    codec_name          = "pcm_s16le";
                     sample_fmt          = AV_SAMPLE_FMT_S16;
                     bits_per_raw_sample = 16;
                     break;
@@ -175,7 +192,10 @@ static int encavcodecaInit(hb_work_object_t *w, hb_job_t *job)
             // audio, and will error out unless we translate the layout
             if (in_channel_layout == AV_CH_LAYOUT_5POINT1)
                 out_channel_layout  = AV_CH_LAYOUT_5POINT1_BACK;
-            if (hb_layout_get_discrete_channel_count(in_channel_layout) > 2)
+
+            AVChannelLayout ch_layout = {0};
+            av_channel_layout_from_mask(&ch_layout, out_channel_layout);
+            if (hb_layout_get_discrete_channel_count(&ch_layout) > 2)
                 av_dict_set(&av_opts, "mapping_family", "1", 0);
             break;
 
@@ -268,11 +288,18 @@ static int encavcodecaInit(hb_work_object_t *w, hb_job_t *job)
     pv->context           = context;
     audio->config.out.samples_per_frame =
     pv->samples_per_frame = context->frame_size;
-    pv->input_samples     = context->frame_size * context->ch_layout.nb_channels;
+    // PCM encoders report frame_size = 0, meaning they accept any size
+    // Use a default frame size for these encoders
+    if (pv->samples_per_frame == 0)
+    {
+        audio->config.out.samples_per_frame =
+        pv->samples_per_frame = 1024;
+    }
+    pv->input_samples     = pv->samples_per_frame * context->ch_layout.nb_channels;
     pv->input_buf         = malloc(pv->input_samples * sizeof(float));
     // Some encoders in libav (e.g. fdk-aac) fail if the output buffer
     // size is not some minimum value.  8K seems to be enough :(
-    pv->max_output_bytes  = MAX(AV_INPUT_BUFFER_MIN_SIZE,
+    pv->max_output_bytes  = MAX(16384,
                                 (pv->input_samples *
                                  av_get_bytes_per_sample(context->sample_fmt)));
 
@@ -302,7 +329,8 @@ static int encavcodecaInit(hb_work_object_t *w, hb_job_t *job)
                        context->sample_rate, 0);
         av_opt_set_int(pv->swresample, "out_sample_rate",
                        context->sample_rate, 0);
-        if (hb_audio_dither_is_supported(audio->config.out.codec,
+        if (needs_resample && // not required for remap-only
+            hb_audio_dither_is_supported(audio->config.out.codec,
                                          audio->config.in.sample_bit_depth))
         {
             // dithering needs the sample rate

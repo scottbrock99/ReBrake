@@ -2,7 +2,7 @@
 
 # ReBrake
 
-**ReBrake** is an unofficial Windows build of [HandBrake](https://handbrake.fr) 1.9.2 that adds a lossless **Remux** mode. It can re-encode, like HandBrake, or remux.
+**ReBrake** is an unofficial Windows build of [HandBrake](https://handbrake.fr) that adds a lossless **Remux** mode. It can re-encode, like HandBrake, or remux.
 
 > ReBrake is not made, endorsed or supported by the HandBrake Team. Please don't ask them for help with it. Everything that comes from HandBrake belongs to its authors, and you can get the original at [handbrake.fr](https://handbrake.fr).
 
@@ -16,7 +16,7 @@ ReBrake installs separately from HandBrake and keeps its own settings in `%AppDa
 
 ## What's added
 
-Everything in HandBrake 1.9.2 works as before. On top of that, ReBrake adds:
+Everything in HandBrake works as before. The HandBrake version each ReBrake release is based on is in its release title and in `win/CS/ReBrake/versions.json`. On top of that, ReBrake adds:
 
 - **Remux window** (toolbar button, Tools menu, or **Ctrl+R**). It copies streams into a new container without re-encoding, so there's no quality loss and it runs about as fast as a file copy.
   - **Containers:** MKV, MP4, M4V, MOV and TS.
@@ -45,24 +45,30 @@ ReBrake uses its own [semantic version](https://semver.org) (`v1.0.0`, `v1.1.0`,
 - **Minor** (v1.**1**.0): new ReBrake features, or a new HandBrake feature release.
 - **Major** (v**2**.0.0): changes that break existing use, or HandBrake 2.0.
 
+## Automatic updates
+
+A GitHub Actions workflow ([`.github/workflows/rebrake.yml`](.github/workflows/rebrake.yml)) runs every Monday:
+
+1. It checks for a new [HandBrake release](https://github.com/HandBrake/HandBrake/releases) and a new [FFmpeg build](https://github.com/GyanD/codexffmpeg/releases).
+2. If either is newer than what's in `win/CS/ReBrake/versions.json`, it re-applies ReBrake's changes to the new HandBrake version and bumps the ReBrake version.
+3. It builds the installer on Windows and publishes it as a new release.
+
+If ReBrake's changes don't apply cleanly to a new HandBrake, it opens an issue instead of releasing. You can also run it by hand from the **Actions** tab, and tick *Release the current version* to rebuild the current version.
+
 ## Building
 
-ReBrake changes only the Windows GUI (`win/CS`). The installer bundles:
-
-- the official HandBrake 1.9.2 engine (`hb.dll`) from the HandBrake release, and
-- a 64-bit GPL FFmpeg build from [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds).
-
-To build the GUI with the .NET 8 SDK:
+ReBrake changes only the Windows GUI (`win/CS`). Its renames (exe name, icon, window titles) are applied at build time by `win/CS/ReBrake/apply_branding.py`, so HandBrake's own project and translation files stay untouched and new HandBrake versions merge cleanly.
 
 ```
+python win/CS/ReBrake/apply_branding.py
 dotnet publish win/CS/HandBrakeWPF/HandBrakeWPF.csproj -c Release -r win-x64 --self-contained true
 dotnet publish win/CS/HandBrake.Worker/HandBrake.Worker.csproj -c Release -r win-x64 --self-contained true
 ```
 
-Put `hb.dll` next to `ReBrake.exe`, and `ffmpeg.exe` and `ffprobe.exe` in an `ffmpeg` subfolder.
+Then put the official HandBrake engine (`hb.dll`, from the matching HandBrake Windows release) next to `ReBrake.exe`, and `ffmpeg.exe` and `ffprobe.exe` in an `ffmpeg` subfolder. The installer script is `win/CS/ReBrake/installer/ReBrake.nsi` (NSIS 3).
 
 ## License
 
-ReBrake is licensed under the [GNU General Public License, version 2](LICENSE), like HandBrake. This repository is the complete source for ReBrake's changes. The FFmpeg build it bundles is also GPL; its source is available from [FFmpeg](https://ffmpeg.org/download.html) and [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds).
+ReBrake is licensed under the [GNU General Public License, version 2](LICENSE), like HandBrake. This repository is the complete source for ReBrake's changes. The FFmpeg build it bundles is also GPL; its source is available from [FFmpeg](https://ffmpeg.org/download.html) and [gyan.dev](https://www.gyan.dev/ffmpeg/builds/).
 
 HandBrake is © the HandBrake Team. See [AUTHORS.markdown](AUTHORS.markdown).

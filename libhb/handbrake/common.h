@@ -1,6 +1,6 @@
 /* common.h
 
-   Copyright (c) 2003-2024 HandBrake Team
+   Copyright (c) 2003-2026 HandBrake Team
    This file is part of the HandBrake source code
    Homepage: <http://handbrake.fr/>.
    It may be used under the terms of the GNU General Public License v2.
@@ -71,6 +71,10 @@
 #define HB_DEBUG_ASSERT(x, y) { if ((x)) { hb_error("ASSERT: %s", y); exit(1); } }
 #endif
 
+#ifndef __LIBHB__
+typedef void hb_channel_layout_t;
+#endif
+
 #define EVEN( a )               ((a) + ((a) & 1))
 #define MULTIPLE_MOD(a, b)      (((b) * (int)(((a) + ((b) / 2)) / (b))))
 #define MULTIPLE_MOD_UP(a, b)   (((b) * (int)(((a) + ((b) - 1)) / (b))))
@@ -104,7 +108,7 @@ typedef enum
 #include "libavutil/channel_layout.h"
 
 #if HB_PROJECT_FEATURE_QSV
-#include "qsv_libav.h"
+#include "qsv_common.h"
 #endif
 
 #ifdef __LIBHB__
@@ -146,6 +150,8 @@ void hb_limit_rational( int *x, int *y, int64_t num, int64_t den, int limit );
 void hb_reduce64( int64_t *x, int64_t *y, int64_t num, int64_t den );
 void hb_limit_rational64( int64_t *x, int64_t *y, int64_t num, int64_t den, int64_t limit );
 
+void hb_update_str( char **dst, const char *src );
+
 void hb_job_set_encoder_preset (hb_job_t *job, const char *preset);
 void hb_job_set_encoder_tune   (hb_job_t *job, const char *tune);
 void hb_job_set_encoder_options(hb_job_t *job, const char *options);
@@ -157,9 +163,11 @@ hb_audio_t *hb_audio_copy(const hb_audio_t *src);
 hb_list_t *hb_audio_list_copy(const hb_list_t *src);
 void hb_audio_close(hb_audio_t **audio);
 void hb_audio_config_init(hb_audio_config_t * audiocfg);
+void hb_audio_config_close(hb_audio_config_t * audiocfg);
 int hb_audio_add(const hb_job_t * job, const hb_audio_config_t * audiocfg);
 hb_audio_config_t * hb_list_audio_config_item(hb_list_t * list, int i);
 
+void hb_subtitle_config_copy(hb_subtitle_config_t *dst, const hb_subtitle_config_t *src);
 hb_subtitle_t *hb_subtitle_copy(const hb_subtitle_t *src);
 hb_list_t *hb_subtitle_list_copy(const hb_list_t *src);
 void hb_subtitle_close( hb_subtitle_t **sub );
@@ -170,8 +178,11 @@ int hb_import_subtitle_add( const hb_job_t * job,
 int hb_srt_add(const hb_job_t * job, const hb_subtitle_config_t * subtitlecfg,
                const char *lang);
 int hb_subtitle_can_force( int source );
+int hb_subtitle_can_export( int source );
 int hb_subtitle_can_burn( int source );
 int hb_subtitle_can_pass( int source, int mux );
+int hb_subtitle_must_burn(hb_subtitle_t * subtitle, int mux);
+int hb_subtitle_extradata_init(hb_subtitle_t * subtitle);
 
 int hb_audio_can_apply_drc(uint32_t codec, uint32_t codec_param, int encoder);
 int hb_audio_can_apply_drc2(hb_handle_t *h, int title_idx,
@@ -187,7 +198,9 @@ hb_metadata_t * hb_metadata_copy(const hb_metadata_t *src);
 void hb_metadata_close(hb_metadata_t **metadata);
 void hb_update_meta_dict(hb_dict_t * dict, const char * key, const char * value);
 const char * hb_lookup_meta_key(const char * mux_key);
-void hb_metadata_add_coverart( hb_metadata_t *metadata, const uint8_t *data, int size, int type );
+void hb_metadata_add_coverart( hb_metadata_t *metadata,
+                               const uint8_t *data, int size,
+                               int type, const char *name );
 void hb_metadata_rem_coverart( hb_metadata_t *metadata, int ii );
 
 hb_chapter_t *hb_chapter_copy(const hb_chapter_t *src);
@@ -226,6 +239,36 @@ struct hb_encoder_s
     int         codec;      // HB_*CODEC_* define
     int         muxers;     // supported muxers
 };
+
+#ifdef __LIBHB__
+
+#define HB_HWACCEL_CAP_SCAN                 0x01
+#define HB_HWACCEL_CAP_ROTATE               0x02
+#define HB_HWACCEL_CAP_FORMAT_REQUIRED      0x04
+#define HB_HWACCEL_CAP_COLOR_RANGE          0x08
+
+
+struct hb_hwaccel_s
+{
+    int id;
+    const char *name;
+    const int *encoders;
+
+    int type;
+    int hw_pix_fmt;
+
+    int           (*can_filter)   (hb_list_t *filter_list);
+    void *        (*find_decoder) (int codec_param);
+    hb_buffer_t * (*upload)       (void *hw_frames_ctx, hb_buffer_t **buf_in);
+
+    int caps;
+};
+
+extern hb_hwaccel_t hb_hwaccel_videotoolbox;
+extern hb_hwaccel_t hb_hwaccel_qsv;
+extern hb_hwaccel_t hb_hwaccel_nvdec;
+extern hb_hwaccel_t hb_hwaccel_mf;
+#endif
 
 // Update win/CS/HandBrake.Interop/HandBrakeInterop/HbLib/hb_container_s.cs when changing this struct
 struct hb_container_s
@@ -329,6 +372,17 @@ struct hb_subtitle_config_s
     int          force;
     int          default_track;
     const char * name;
+    char       * external_filename;
+    enum subtitle_output_codec {
+        HB_SCODEC_PASS = 0,
+        HB_SCODEC_SSA,
+        HB_SCODEC_SRT,
+        HB_SCODEC_TX3G,
+        HB_SCODEC_PGS,
+        HB_SCODEC_DVD,
+        HB_SCODEC_VTT
+    } codec;
+    uint32_t     codec_param;    /* Per-codec config info */
 
     /* SRT subtitle tracks only */
     const char * src_filename;
@@ -370,6 +424,14 @@ struct hb_dovi_conf_s
     unsigned bl_present_flag;
     unsigned dv_bl_signal_compatibility_id;
 };
+
+typedef enum
+{
+    HB_HDR_DYNAMIC_METADATA_NONE      = 0,
+    HB_HDR_DYNAMIC_METADATA_HDR10PLUS = 1 << 1,
+    HB_HDR_DYNAMIC_METADATA_DOVI      = 1 << 2,
+    HB_HDR_DYNAMIC_METADATA_ALL       = HB_HDR_DYNAMIC_METADATA_HDR10PLUS | HB_HDR_DYNAMIC_METADATA_DOVI
+} hb_hdr_dynamic_metadata_mode_t;
 
 int hb_str_ends_with(const char *base, const char *str);
 
@@ -430,12 +492,37 @@ int              hb_audio_bitrate_get_default(uint32_t codec, int samplerate, in
 void             hb_audio_bitrate_get_limits(uint32_t codec, int samplerate, int mixdown, int *low, int *high);
 const hb_rate_t* hb_audio_bitrate_get_next(const hb_rate_t *last);
 
+
+const char * hb_audio_name_get_default(hb_channel_layout_t *ch_layout, int mixdown);
+
+typedef enum
+{
+    HB_AUDIO_AUTONAMING_NONE,
+    HB_AUDIO_AUTONAMING_UNNAMED,
+    HB_AUDIO_AUTONAMING_ALL
+} hb_audio_autonaming_behavior_t;
+
+int          hb_audio_autonaming_behavior_get_from_name(const char *name);
+
+const char * hb_audio_name_generate(const char *name,
+                                    hb_channel_layout_t *ch_layout, int mixdown, int keep_name,
+                                    hb_audio_autonaming_behavior_t behaviour);
+
+const char * hb_audio_name_generate_s(const char *name,
+                                      const char *layout, int mixdown, int keep_name,
+                                      hb_audio_autonaming_behavior_t behaviour);
+
 void        hb_video_quality_get_limits(uint32_t codec, float *low, float *high, float *granularity, int *direction);
 const char* hb_video_quality_get_name(uint32_t codec);
 
 int         hb_video_quality_is_supported(uint32_t codec);
 int         hb_video_bitrate_is_supported(uint32_t codec);
 int         hb_video_multipass_is_supported(uint32_t codec, int constant_quality);
+
+int                hb_video_hdr_dynamic_metadata_is_supported(uint32_t codec, int hdr_dynamic_metadata, int profile);
+
+int                hb_hdr_dynamic_metadata_get_from_name(const char *name);
+const char*        hb_hdr_dynamic_metadata_get_name(int hdr_dynamic_metadata);
 
 int                hb_video_encoder_is_supported(int encoder);
 int                hb_video_encoder_get_count_of_analysis_passes(int encoder);
@@ -457,18 +544,21 @@ float hb_audio_compression_get_default(uint32_t codec);
 
 int                hb_audio_dither_get_default(void);
 int                hb_audio_dither_get_default_method(void); // default method, if enabled && supported
-int                hb_audio_dither_is_supported(uint32_t codec, int depth);
+int                hb_audio_dither_is_supported(uint32_t codec, int source_depth);
 int                hb_audio_dither_get_from_name(const char *name);
 const char*        hb_audio_dither_get_description(int method);
 const hb_dither_t* hb_audio_dither_get_next(const hb_dither_t *last);
 
-int                 hb_mixdown_is_supported(int mixdown, uint32_t codec, uint64_t layout);
+int                 hb_mixdown_is_supported(int mixdown, uint32_t codec, hb_channel_layout_t *ch_layout);
+int                 hb_mixdown_is_supported_s(int mixdown, uint32_t codec, const char *layout);
 int                 hb_mixdown_has_codec_support(int mixdown, uint32_t codec);
-int                 hb_mixdown_has_remix_support(int mixdown, uint64_t layout);
+int                 hb_mixdown_has_remix_support(int mixdown, hb_channel_layout_t *ch_layout);
 int                 hb_mixdown_get_discrete_channel_count(int mixdown);
 int                 hb_mixdown_get_low_freq_channel_count(int mixdown);
-int                 hb_mixdown_get_best(uint32_t codec, uint64_t layout, int mixdown);
-int                 hb_mixdown_get_default(uint32_t codec, uint64_t layout);
+int                 hb_mixdown_get_best(uint32_t codec, hb_channel_layout_t *ch_layout, int mixdown);
+int                 hb_mixdown_get_best_s(uint32_t codec, const char *layout, int mixdown);
+int                 hb_mixdown_get_default(uint32_t codec, hb_channel_layout_t *ch_layout);
+int                 hb_mixdown_get_default_s(uint32_t codec, const char *layout);
 hb_mixdown_t*       hb_mixdown_get_from_mixdown(int mixdown);
 int                 hb_mixdown_get_from_name(const char *name);
 const char*         hb_mixdown_get_name(int mixdown);
@@ -476,9 +566,9 @@ const char*         hb_mixdown_get_short_name(int mixdown);
 const char*         hb_mixdown_sanitize_name(const char *name);
 const hb_mixdown_t* hb_mixdown_get_next(const hb_mixdown_t *last);
 
-void                hb_layout_get_name(char * name, int size, int64_t layout);
-int                 hb_layout_get_discrete_channel_count(int64_t layout);
-int                 hb_layout_get_low_freq_channel_count(int64_t layout);
+int                 hb_layout_get_name(const hb_channel_layout_t *ch_layout, char *name, int size);
+int                 hb_layout_get_discrete_channel_count(const hb_channel_layout_t *ch_layout);
+int                 hb_layout_get_low_freq_channel_count(const hb_channel_layout_t *ch_layout);
 
 int                 hb_video_encoder_get_default(int muxer);
 hb_encoder_t*       hb_video_encoder_get_from_codec(int codec);
@@ -621,6 +711,7 @@ struct hb_job_s
 #define HB_VCODEC_FFMPEG_VCE_H265           (0x0000000E | HB_VCODEC_FFMPEG_MASK | HB_VCODEC_H265_MASK)
 #define HB_VCODEC_FFMPEG_VCE_H265_10BIT     (0x0000000F | HB_VCODEC_FFMPEG_MASK | HB_VCODEC_H265_MASK)
 #define HB_VCODEC_FFMPEG_VCE_AV1            (0x00000010 | HB_VCODEC_FFMPEG_MASK | HB_VCODEC_AV1_MASK)
+#define HB_VCODEC_FFMPEG_VCE_AV1_10BIT     (0x00000011 | HB_VCODEC_FFMPEG_MASK | HB_VCODEC_AV1_MASK)
 
 #define HB_VCODEC_FFMPEG_MF_H264    (0x00000020 | HB_VCODEC_FFMPEG_MASK | HB_VCODEC_H264_MASK)
 #define HB_VCODEC_FFMPEG_MF_H265    (0x00000021 | HB_VCODEC_FFMPEG_MASK | HB_VCODEC_H265_MASK)
@@ -642,14 +733,20 @@ struct hb_job_s
 #define HB_VCODEC_VT_H265           (0x00000051 | HB_VCODEC_VT_MASK | HB_VCODEC_H265_MASK)
 #define HB_VCODEC_VT_H265_10BIT     (0x00000052 | HB_VCODEC_VT_MASK | HB_VCODEC_H265_MASK)
 
-#define HB_VCODEC_QSV_H264          (0x00000060 | HB_VCODEC_QSV_MASK | HB_VCODEC_H264_MASK)
-#define HB_VCODEC_QSV_H265_8BIT     (0x00000061 | HB_VCODEC_QSV_MASK | HB_VCODEC_H265_MASK)
-#define HB_VCODEC_QSV_H265_10BIT    (0x00000062 | HB_VCODEC_QSV_MASK | HB_VCODEC_H265_MASK)
-#define HB_VCODEC_QSV_H265          HB_VCODEC_QSV_H265_8BIT
+#define HB_VCODEC_VT_PRORES         (0x00000053 | HB_VCODEC_VT_MASK)
 
-#define HB_VCODEC_QSV_AV1_8BIT      (0x00000070 | HB_VCODEC_QSV_MASK | HB_VCODEC_AV1_MASK)
-#define HB_VCODEC_QSV_AV1_10BIT     (0x00000071 | HB_VCODEC_QSV_MASK | HB_VCODEC_AV1_MASK)
-#define HB_VCODEC_QSV_AV1           HB_VCODEC_QSV_AV1_8BIT
+#define HB_VCODEC_FFMPEG_QSV_H264          (0x00000060 | HB_VCODEC_FFMPEG_MASK | HB_VCODEC_QSV_MASK | HB_VCODEC_H264_MASK)
+#define HB_VCODEC_FFMPEG_QSV_H265_8BIT     (0x00000061 | HB_VCODEC_FFMPEG_MASK | HB_VCODEC_QSV_MASK | HB_VCODEC_H265_MASK)
+#define HB_VCODEC_FFMPEG_QSV_H265_10BIT    (0x00000062 | HB_VCODEC_FFMPEG_MASK | HB_VCODEC_QSV_MASK | HB_VCODEC_H265_MASK)
+#define HB_VCODEC_FFMPEG_QSV_H265          HB_VCODEC_FFMPEG_QSV_H265_8BIT
+
+#define HB_VCODEC_FFMPEG_QSV_AV1_8BIT      (0x00000070 | HB_VCODEC_FFMPEG_MASK | HB_VCODEC_QSV_MASK | HB_VCODEC_AV1_MASK)
+#define HB_VCODEC_FFMPEG_QSV_AV1_10BIT     (0x00000071 | HB_VCODEC_FFMPEG_MASK | HB_VCODEC_QSV_MASK | HB_VCODEC_AV1_MASK)
+#define HB_VCODEC_FFMPEG_QSV_AV1           HB_VCODEC_FFMPEG_QSV_AV1_8BIT
+
+#define HB_VCODEC_FFMPEG_PRORES     (0x00000100 | HB_VCODEC_FFMPEG_MASK)
+#define HB_VCODEC_FFMPEG_DNXHR      (0x00000101 | HB_VCODEC_FFMPEG_MASK)
+#define HB_VCODEC_FFMPEG_DNXHR_10BIT (0x00000102 | HB_VCODEC_FFMPEG_MASK)
 
 /* define an invalid CQ value compatible with all CQ-capable codecs */
 #define HB_INVALID_VIDEO_QUALITY (-1000.)
@@ -750,7 +847,7 @@ struct hb_job_s
     hb_ambient_viewing_environment_metadata_t ambient;
     hb_dovi_conf_t dovi;
 
-    enum {NONE = 0x0, ALL = 0x3, DOVI = 0x1, HDR_10_PLUS = 0x2} passthru_dynamic_hdr_metadata;
+    hb_hdr_dynamic_metadata_mode_t passthru_dynamic_hdr_metadata;
 
 
     hb_list_t     * list_chapter;
@@ -772,20 +869,25 @@ struct hb_job_s
      *     mux:  output file format
      *     file: file path
      */
-#define HB_MUX_MASK      0xFF0001
+#define HB_MUX_MASK      0xFF1001
 #define HB_MUX_INVALID   0x000000
 #define HB_MUX_MP4V2     0x010000
 #define HB_MUX_AV_MP4    0x020000
 #define HB_MUX_MASK_MP4  0x030000
+#define HB_MUX_AV_MOV    0x001000
+#define HB_MUX_MASK_MOV  0x001000
 #define HB_MUX_LIBMKV    0x100000
 #define HB_MUX_AV_MKV    0x200000
 #define HB_MUX_AV_WEBM   0x400000
 #define HB_MUX_MASK_MKV  0x300000
-#define HB_MUX_MASK_AV   0x620000
 #define HB_MUX_MASK_WEBM 0x400000
+#define HB_MUX_MASK_AV   0x621000
+
+#define HB_MUX_MASK_ISOBFF_FAMILY (HB_MUX_MASK_MP4 | HB_MUX_MASK_MOV)
 
 /* default muxer for each container */
 #define HB_MUX_MP4       HB_MUX_AV_MP4
+#define HB_MUX_MOV       HB_MUX_AV_MOV
 #define HB_MUX_MKV       HB_MUX_AV_MKV
 #define HB_MUX_WEBM      HB_MUX_AV_WEBM
 
@@ -825,20 +927,19 @@ struct hb_job_s
                                         //  initially (for frame accurate positioning
                                         //  to non-I frames).
 
-    // QSV-specific settings
-    struct
-    {
-        int decode;
-        int async_depth;
-#if HB_PROJECT_FEATURE_QSV
-        hb_qsv_context *ctx;
-#endif
-    } qsv;
-
     int hw_decode;
+    int hw_device_index;
+    int hw_device_async_depth;
+
     int keep_duplicate_titles;
 
 #ifdef __LIBHB__
+
+#if HB_PROJECT_FEATURE_QSV
+    // QSV-specific settings
+    hb_qsv_context_t *qsv_ctx;
+#endif
+
     /* Internal data */
     hb_handle_t   * h;
     volatile hb_error_code * done_error;
@@ -850,11 +951,11 @@ struct hb_job_s
     int             init_delay;
     hb_data_t     * extradata;
 
-    hb_fifo_t     * fifo_mpeg2;   /* MPEG-2 video ES */
+    hb_fifo_t     * fifo_in;      /* Input to video decoder */
     hb_fifo_t     * fifo_raw;     /* Raw pictures */
     hb_fifo_t     * fifo_sync;    /* Raw pictures, framerate corrected */
     hb_fifo_t     * fifo_render;  /* Raw pictures, scaled */
-    hb_fifo_t     * fifo_mpeg4;   /* MPEG-4 video ES */
+    hb_fifo_t     * fifo_out;     /* Encoder video output, input to mux */
 
     hb_list_t     * list_work;
 
@@ -865,6 +966,7 @@ struct hb_job_s
                                        // this.  E.g. sync and decsrtsub
 
     void           *hw_device_ctx;
+    hb_hwaccel_t   *hw_accel;
     int             hw_pix_fmt;
 #endif
 };
@@ -873,7 +975,7 @@ struct hb_job_s
 /* Audio Codecs: Update win/CS/HandBrake.Interop/Interop/HbLib/NativeConstants.cs when changing these consts */
 #define HB_ACODEC_INVALID   0x00000000
 #define HB_ACODEC_NONE      0x00000001
-#define HB_ACODEC_MASK      0x0FFFFF81
+#define HB_ACODEC_MASK      0x1FFFFF87
 #define HB_ACODEC_FFALAC    0x00000080
 #define HB_ACODEC_FFALAC24  0x00000100
 #define HB_ACODEC_LAME      0x00000200
@@ -895,9 +997,12 @@ struct hb_job_s
 #define HB_ACODEC_FFEAC3    0x01000000
 #define HB_ACODEC_FFTRUEHD  0x02000000
 #define HB_ACODEC_OPUS      0x04000000
-#define HB_ACODEC_FF_MASK   0x0FFF2D80
+#define HB_ACODEC_PCM       0x10000000
+#define HB_ACODEC_FFPCM16   0x00000002
+#define HB_ACODEC_FFPCM24   0x00000004
+#define HB_ACODEC_FF_MASK   0x1FFF2D86
 #define HB_ACODEC_PASS_FLAG 0x40000000
-#define HB_ACODEC_PASS_MASK   (HB_ACODEC_AC3 | HB_ACODEC_DCA | HB_ACODEC_DCA_HD | HB_ACODEC_FFAAC | HB_ACODEC_FFEAC3 | HB_ACODEC_FFALAC | HB_ACODEC_FFFLAC | HB_ACODEC_MP2 | HB_ACODEC_MP3 | HB_ACODEC_FFTRUEHD | HB_ACODEC_VORBIS | HB_ACODEC_OPUS)
+#define HB_ACODEC_PASS_MASK   (HB_ACODEC_AC3 | HB_ACODEC_DCA | HB_ACODEC_DCA_HD | HB_ACODEC_FFAAC | HB_ACODEC_FFEAC3 | HB_ACODEC_FFALAC | HB_ACODEC_FFFLAC | HB_ACODEC_MP2 | HB_ACODEC_MP3 | HB_ACODEC_FFTRUEHD | HB_ACODEC_VORBIS | HB_ACODEC_OPUS | HB_ACODEC_PCM)
 #define HB_ACODEC_AUTO_PASS   (HB_ACODEC_PASS_FLAG | HB_ACODEC_PASS_MASK)
 #define HB_ACODEC_ANY         (HB_ACODEC_PASS_FLAG | HB_ACODEC_MASK)
 #define HB_ACODEC_AAC_PASS    (HB_ACODEC_PASS_FLAG | HB_ACODEC_FFAAC)
@@ -912,6 +1017,7 @@ struct hb_job_s
 #define HB_ACODEC_TRUEHD_PASS (HB_ACODEC_PASS_FLAG | HB_ACODEC_FFTRUEHD)
 #define HB_ACODEC_VORBIS_PASS (HB_ACODEC_PASS_FLAG | HB_ACODEC_VORBIS)
 #define HB_ACODEC_OPUS_PASS   (HB_ACODEC_PASS_FLAG | HB_ACODEC_OPUS)
+#define HB_ACODEC_PCM_PASS    (HB_ACODEC_PASS_FLAG | HB_ACODEC_PCM)
 
 #define HB_SUBSTREAM_BD_TRUEHD  0x72
 #define HB_SUBSTREAM_BD_AC3     0x76
@@ -996,8 +1102,7 @@ struct hb_audio_config_s
         PRIVATE int samples_per_frame; /* Number of samples per frame */
         PRIVATE int bitrate; /* Input bitrate (bps) */
         PRIVATE int matrix_encoding; /* Source matrix encoding mode, set by the audio decoder */
-        PRIVATE uint64_t channel_layout; /* Source channel layout, set by the audio decoder */
-        PRIVATE hb_chan_map_t * channel_map; /* Source channel map, set by the audio decoder */
+        PRIVATE hb_channel_layout_t *ch_layout; /* Source channel layout, set by the audio decoder */
         PRIVATE int encoder_delay; /* Encoder delay in samples.
                                     * These samples should be dropped
                                     * when decoding */
@@ -1152,9 +1257,10 @@ struct hb_subtitle_s
     // Codec private data for subtitles originating from FFMPEG sources
     hb_data_t   * extradata;
 
-    hb_fifo_t     * fifo_in;        /* SPU ES */
-    hb_fifo_t     * fifo_raw;       /* Decoded SPU */
-    hb_fifo_t     * fifo_out;       /* Correct Timestamps, ready to be muxed */
+    hb_fifo_t     * fifo_in;   /* Input to decoder */
+    hb_fifo_t     * fifo_raw;  /* Decoder output, input to sync */
+    hb_fifo_t     * fifo_sync; /* Sync output, input to encoder */
+    hb_fifo_t     * fifo_out;  /* Encoder output, input to mux */
     hb_mux_data_t * mux_data;
 #endif
 };
@@ -1174,6 +1280,7 @@ struct hb_attachment_s
 
 struct hb_coverart_s
 {
+    char    *name;
     uint8_t *data;
     uint32_t size;
     enum arttype {
@@ -1254,14 +1361,14 @@ struct hb_title_s
 
     // additional supported video decoders (e.g. HW-accelerated implementations)
     int           video_decode_support;
-#define HB_DECODE_SUPPORT_SW             0x01 // software (libavcodec)
-#define HB_DECODE_SUPPORT_QSV            0x02 // Intel Quick Sync Video
-#define HB_DECODE_SUPPORT_NVDEC          0x04
-#define HB_DECODE_SUPPORT_VIDEOTOOLBOX   0x08
-#define HB_DECODE_SUPPORT_MF             0x10 // Windows Media Foundation
+#define HB_DECODE_SW             0x01 // software (libavcodec)
+#define HB_DECODE_QSV            0x02 // Intel Quick Sync Video
+#define HB_DECODE_NVDEC          0x04
+#define HB_DECODE_VIDEOTOOLBOX   0x08
+#define HB_DECODE_MF             0x10 // Windows Media Foundation
 
-#define HB_DECODE_SUPPORT_HWACCEL        (HB_DECODE_SUPPORT_NVDEC | HB_DECODE_SUPPORT_VIDEOTOOLBOX | HB_DECODE_SUPPORT_MF)
-#define HB_DECODE_SUPPORT_FORCE_HW       0x80000000
+#define HB_DECODE_HWACCEL        (HB_DECODE_NVDEC | HB_DECODE_VIDEOTOOLBOX | HB_DECODE_QSV | HB_DECODE_MF)
+#define HB_DECODE_FORCE_HW       0x80000000
 
     hb_metadata_t * metadata;
 
@@ -1357,8 +1464,7 @@ typedef struct hb_work_info_s
         };
         struct
         {    // info only valid for audio decoders
-            uint64_t channel_layout;
-            hb_chan_map_t * channel_map;
+            hb_channel_layout_t *ch_layout;
             int samples_per_frame;
             int sample_bit_depth;
             int matrix_encoding;
@@ -1411,6 +1517,7 @@ struct hb_work_object_s
     int                 frame_count;
     int                 codec_param;
     void              * hw_device_ctx;
+    hb_hwaccel_t      * hw_accel;
     hb_title_t        * title;
 
     hb_work_object_t  * next;
@@ -1419,6 +1526,7 @@ struct hb_work_object_s
 #endif
 };
 
+extern hb_work_object_t hb_workpass;
 extern hb_work_object_t hb_sync_video;
 extern hb_work_object_t hb_sync_audio;
 extern hb_work_object_t hb_sync_subtitle;
@@ -1426,8 +1534,10 @@ extern hb_work_object_t hb_decvobsub;
 extern hb_work_object_t hb_decsrtsub;
 extern hb_work_object_t hb_decutf8sub;
 extern hb_work_object_t hb_dectx3gsub;
+extern hb_work_object_t hb_enctx3gsub;
 extern hb_work_object_t hb_decssasub;
 extern hb_work_object_t hb_decavsub;
+extern hb_work_object_t hb_encavsub;
 extern hb_work_object_t hb_encavcodec;
 extern hb_work_object_t hb_encqsv;
 extern hb_work_object_t hb_encvt;
@@ -1524,7 +1634,7 @@ enum
     HB_FILTER_INVALID = 0,
     HB_FILTER_FIRST = 1,
 
-    HB_FILTER_PRE_VT,
+    HB_FILTER_ADAPTER_VT,
     // First, filters that may change the framerate (drop or dup frames)
     HB_FILTER_DETELECINE,
     HB_FILTER_COMB_DETECT,
@@ -1603,9 +1713,12 @@ struct hb_blend_object_s
     char                * name;
 
 #ifdef __LIBHB__
-    int                (* init)       ( hb_blend_object_t *, int in_pix_fmt, int in_chroma_location, int sub_pix_fmt );
+    int                (* init)       ( hb_blend_object_t *, int in_width, int in_height,
+                                        int in_pix_fmt, int in_chroma_location,
+                                        int in_color_range, int overlay_pix_fmt );
     hb_buffer_t *      (* work)       ( hb_blend_object_t *,
-                                        hb_buffer_t *, hb_buffer_list_t * );
+                                        hb_buffer_t *, hb_buffer_list_t *,
+                                        int changed );
     void               (* close)      ( hb_blend_object_t * );
 
     hb_blend_private_t * private_data;
@@ -1668,7 +1781,6 @@ int hb_get_color_matrix(int colorspace, hb_geometry_t geometry);
 int hb_get_color_range(int color_range);
 int hb_get_chroma_sub_sample(int format, int *h_shift, int *v_shift);
 int hb_get_best_pix_fmt(hb_job_t * job);
-int hb_get_best_hw_pix_fmt(hb_job_t * job);
 
 #define HB_NEG_FLOAT_REG "(([-])?(([0-9]+([.,][0-9]+)?)|([.,][0-9]+))"
 #define HB_FLOAT_REG     "(([0-9]+([.,][0-9]+)?)|([.,][0-9]+))"

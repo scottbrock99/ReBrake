@@ -52,11 +52,11 @@
 
     if (self.hwDecodeUsage == HBJobHardwareDecoderUsageFullPathOnly)
     {
-        job->hw_decode = HB_DECODE_SUPPORT_VIDEOTOOLBOX;
+        job->hw_decode = HB_DECODE_VIDEOTOOLBOX;
     }
     else if (self.hwDecodeUsage == HBJobHardwareDecoderUsageAlways)
     {
-        job->hw_decode = HB_DECODE_SUPPORT_VIDEOTOOLBOX | HB_DECODE_SUPPORT_FORCE_HW;
+        job->hw_decode = HB_DECODE_VIDEOTOOLBOX | HB_DECODE_FORCE_HW;
     }
 
     // Title Angle for dvdnav
@@ -82,13 +82,13 @@
     else if (self.range.type == HBRangeTypeFrames)
     {
         // we are frame based start / stop
-        //Point A to Point B. Frame to frame
+        // Point A to Point B. Frame to frame
         // get the start frame from the start frame field
         int start_frame = self.range.frameStart;
         job->frame_to_start = start_frame;
         // get the frame to stop on from the end frame field
         int stop_frame = self.range.frameStop;
-        job->frame_to_stop = stop_frame - start_frame;
+        job->frame_to_stop = stop_frame - start_frame + 1;
     }
     else if (self.range.type == HBRangePreviewIndex)
     {
@@ -100,6 +100,11 @@
     // Format (Muxer) and Video Encoder
     job->mux = self.container;
     job->vcodec = self.video.encoder;
+
+    if (self.video.colorRange != HBVideoColorRangeAuto)
+    {
+        job->color_range = (int)self.video.colorRange;
+    }
 
     job->optimize = self.optimize;
 
@@ -136,9 +141,20 @@
         job->chapter_markers = 0;
     }
 
-    if (self.metadataPassthru == NO && job->metadata && job->metadata->dict)
+    if (self.metadataPassthru == NO && job->metadata)
     {
-        hb_dict_clear(job->metadata->dict);
+        if (job->metadata->dict)
+        {
+            hb_dict_clear(job->metadata->dict);
+        }
+        if (job->metadata->list_coverart)
+        {
+            int count = hb_list_count(job->metadata->list_coverart);
+            for (int i = 0; i < count; i++)
+            {
+                hb_metadata_rem_coverart(job->metadata, 0);
+            }
+        }
     }
 
     if (job->vcodec & HB_VCODEC_H264_MASK)
@@ -153,6 +169,23 @@
         job->fastanalysispass = self.video.turboMultiPass;
     }
     job->multipass = self.video.multiPass;
+
+    switch (self.video.passthruHDRDynamicMetadata)
+    {
+        case HBVideoHDRDynamicMetadataPassthruOff:
+            job->passthru_dynamic_hdr_metadata = HB_HDR_DYNAMIC_METADATA_NONE;
+            break;
+        case HBVideoHDRDynamicMetadataPassthruHDR10Plus:
+            job->passthru_dynamic_hdr_metadata = HB_HDR_DYNAMIC_METADATA_HDR10PLUS;
+            break;
+        case HBVideoHDRDynamicMetadataPassthruDolbyVision:
+            job->passthru_dynamic_hdr_metadata = HB_HDR_DYNAMIC_METADATA_DOVI;
+            break;
+        case HBVideoHDRDynamicMetadataPassthruAll:
+        default:
+            job->passthru_dynamic_hdr_metadata = HB_HDR_DYNAMIC_METADATA_ALL;
+            break;
+    }
 
     if (hb_video_encoder_get_presets(self.video.encoder) != NULL)
     {
@@ -282,7 +315,7 @@
                 {
                     if (subTrack.fileURL)
                     {
-                        hb_subtitle_config_t sub_config;
+                        hb_subtitle_config_t sub_config = {0};
                         sub_config.name = subTrack.title.UTF8String;
                         sub_config.offset = subTrack.offset;
 
@@ -312,7 +345,7 @@
                 else
                 {
                     // We are setting a source subtitle so access the source subtitle info
-                    hb_subtitle_t * subt = (hb_subtitle_t *) hb_list_item(title->list_subtitle, sourceIdx);
+                    hb_subtitle_t *subt = (hb_subtitle_t *)hb_list_item(title->list_subtitle, sourceIdx);
 
                     if (subt != NULL)
                     {
@@ -390,6 +423,10 @@
     {
         job->acodec_copy_mask |= HB_ACODEC_FLAC_PASS;
     }
+    if (audioDefaults.allowPCMPassthru)
+    {
+        job->acodec_copy_mask |= HB_ACODEC_PCM_PASS;
+    }
 
     job->acodec_fallback = audioDefaults.encoderFallback;
 
@@ -399,8 +436,8 @@
     {
         if (audioTrack.isEnabled)
         {
-            hb_audio_config_t *audio = (hb_audio_config_t *)calloc(1, sizeof(*audio));
-            hb_audio_config_init(audio);
+            hb_audio_config_t audio = {0};
+            hb_audio_config_init(&audio);
 
             HBTitleAudioTrack *inputTrack = self.audio.sourceTracks[audioTrack.sourceTrackIdx];
 
@@ -408,44 +445,44 @@
                                    inputTrack.sampleRate :
                                    audioTrack.sampleRate);
 
-            audio->index = (int)audioTrack.sourceTrackIdx - 1;
+            audio.index = (int)audioTrack.sourceTrackIdx - 1;
 
             // We go ahead and assign values to our audio->out.<properties>
-            audio->out.track                     = audio->in.track;
-            audio->out.codec                     = audioTrack.encoder;
-            audio->out.compression_level         = hb_audio_compression_get_default(audio->out.codec);
-            audio->out.mixdown                   = audioTrack.mixdown;
-            audio->out.normalize_mix_level       = 0;
-            audio->out.bitrate                   = audioTrack.bitRate;
-            audio->out.samplerate                = sampleRateToUse;
-            audio->out.dither_method             = hb_audio_dither_get_default();
-            audio->out.name                      = audioTrack.title.UTF8String;
+            audio.out.track                     = audio.in.track;
+            audio.out.codec                     = audioTrack.encoder;
+            audio.out.compression_level         = hb_audio_compression_get_default(audio.out.codec);
+            audio.out.mixdown                   = audioTrack.mixdown;
+            audio.out.normalize_mix_level       = 0;
+            audio.out.bitrate                   = audioTrack.bitRate;
+            audio.out.samplerate                = sampleRateToUse;
+            audio.out.dither_method             = hb_audio_dither_get_default();
+            audio.out.name                      = audioTrack.title.UTF8String;
 
             // output is not passthru so apply gain
             if (!(audioTrack.encoder & HB_ACODEC_PASS_FLAG))
             {
-                audio->out.gain = audioTrack.gain;
+                audio.out.gain = audioTrack.gain;
             }
             else
             {
                 // output is passthru - the Gain dial is disabled so don't apply its value
-                audio->out.gain = 0;
+                audio.out.gain = 0;
             }
 
             if (hb_audio_can_apply_drc(inputTrack.codec,
                                        inputTrack.codecParam,
                                        audioTrack.encoder))
             {
-                audio->out.dynamic_range_compression = audioTrack.drc;
+                audio.out.dynamic_range_compression = audioTrack.drc;
             }
             else
             {
                 // source isn't AC3 or output is passthru - the DRC dial is disabled so don't apply its value
-                audio->out.dynamic_range_compression = 0;
+                audio.out.dynamic_range_compression = 0;
             }
 
-            hb_audio_add(job, audio);
-            free(audio);
+            hb_audio_add(job, &audio);
+            hb_audio_config_close(&audio);
         }
     }
 

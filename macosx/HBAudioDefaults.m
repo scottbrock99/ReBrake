@@ -23,12 +23,15 @@
 - (instancetype)init
 {
     self = [super init];
-    if (self) {
+    if (self)
+    {
         _encoderFallback = HB_ACODEC_AC3;
         _trackSelectionLanguages = [[NSMutableArray alloc] init];
         _tracksArray = [[NSMutableArray alloc] init];
         _trackSelectionBehavior = HBAudioTrackSelectionBehaviorFirst;
         _container = HB_MUX_MKV;
+        _passthruName = NO;
+        _automaticNamingBehavior = HBAudioTrackAutomaticNamingBehaviorNone;
     }
     return self;
 }
@@ -169,6 +172,15 @@
     _allowFLACPassthru = allowFLACPassthru;
 }
 
+- (void)setAllowPCMPassthru:(BOOL)allowPCMPassthru
+{
+    if (allowPCMPassthru != _allowPCMPassthru)
+    {
+        [[self.undo prepareWithInvocationTarget:self] setAllowPCMPassthru:_allowPCMPassthru];
+    }
+    _allowPCMPassthru = allowPCMPassthru;
+}
+
 - (void)setEncoderFallback:(int)encoderFallback
 {
     if (encoderFallback != _encoderFallback)
@@ -208,6 +220,24 @@
     return fallbacks;
 }
 
+- (void)setPassthruName:(BOOL)passthruName
+{
+    if (passthruName != _passthruName)
+    {
+        [[self.undo prepareWithInvocationTarget:self] setPassthruName:_passthruName];
+    }
+    _passthruName = passthruName;
+}
+
+- (void)setautomaticNamingBehavior:(HBAudioTrackAutomaticNamingBehavior)automaticNamingBehavior
+{
+    if (automaticNamingBehavior != _automaticNamingBehavior)
+    {
+        [[self.undo prepareWithInvocationTarget:self] setautomaticNamingBehavior:_automaticNamingBehavior];
+    }
+    _automaticNamingBehavior = automaticNamingBehavior;
+}
+
 #pragma mark - HBPresetCoding
 
 - (BOOL)applyPreset:(HBPreset *)preset error:(NSError * __autoreleasing *)outError
@@ -239,11 +269,14 @@
     self.allowDTSPassthru    = NO;
     self.allowDTSHDPassthru  = NO;
     self.allowEAC3Passthru   = NO;
+    self.allowALACPassthru   = NO;
     self.allowFLACPassthru   = NO;
     self.allowMP2Passthru    = NO;
     self.allowMP3Passthru    = NO;
+    self.allowVorbisPassthru = NO;
     self.allowOpusPassthru   = NO;
     self.allowTrueHDPassthru = NO;
+    self.allowPCMPassthru    = NO;
 
     // then, enable allowed passthru encoders
     for (NSString *copyMask in preset[@"AudioCopyMask"])
@@ -289,6 +322,9 @@
                 case HB_ACODEC_TRUEHD_PASS:
                     self.allowTrueHDPassthru = YES;
                     break;
+                case HB_ACODEC_PCM_PASS:
+                    self.allowPCMPassthru = YES;
+                    break;
                 default:
                     break;
             }
@@ -301,6 +337,25 @@
     {
         // map legacy encoder names via libhb
         self.encoderFallback = hb_audio_encoder_get_from_name([preset[@"AudioEncoderFallback"] UTF8String]);
+    }
+
+    self.passthruName = [preset[@"AudioTrackNamePassthru"] boolValue];
+
+    NSString *automaticNamingBehavior = preset[@"AudioAutomaticNamingBehavior"];
+    if ([automaticNamingBehavior isKindOfClass:[NSString class]])
+    {
+        if ([automaticNamingBehavior isEqualToString:@"none"])
+        {
+            self.automaticNamingBehavior = HBAudioTrackAutomaticNamingBehaviorNone;
+        }
+        else if ([automaticNamingBehavior isEqualToString:@"unnamed"])
+        {
+            self.automaticNamingBehavior = HBAudioTrackAutomaticNamingBehaviorUnnamed;
+        }
+        else if ([automaticNamingBehavior isEqualToString:@"all"])
+        {
+            self.automaticNamingBehavior = HBAudioTrackAutomaticNamingBehaviorAll;
+        }
     }
 
     while ([self countOfTracksArray])
@@ -413,11 +468,31 @@
     {
         [copyMask addObject:@(hb_audio_encoder_get_short_name(HB_ACODEC_FLAC_PASS))];
     }
+    if (self.allowPCMPassthru)
+    {
+        [copyMask addObject:@(hb_audio_encoder_get_short_name(HB_ACODEC_PCM_PASS))];
+    }
     preset[@"AudioCopyMask"] = [copyMask copy];
 
     preset[@"AudioEncoderFallback"] = @(hb_audio_encoder_get_short_name(self.encoderFallback));
 
     preset[@"AudioSecondaryEncoderMode"] = @(self.secondaryEncoderMode);
+
+    preset[@"AudioTrackNamePassthru"] = @(self.passthruName);
+
+    switch (self.automaticNamingBehavior)
+    {
+        case HBAudioTrackAutomaticNamingBehaviorNone:
+            preset[@"AudioAutomaticNamingBehavior"] = @"none";
+            break;
+        case HBAudioTrackAutomaticNamingBehaviorUnnamed:
+            preset[@"AudioAutomaticNamingBehavior"] = @"unnamed";
+            break;
+        case HBAudioTrackAutomaticNamingBehaviorAll:
+        default:
+            preset[@"AudioAutomaticNamingBehavior"] = @"all";
+            break;
+    }
 
     NSMutableArray<NSDictionary *> *audioList = [[NSMutableArray alloc] init];
 
@@ -500,10 +575,14 @@
         copy->_allowOpusPassthru = _allowOpusPassthru;
         copy->_allowTrueHDPassthru = _allowTrueHDPassthru;
         copy->_allowFLACPassthru = _allowFLACPassthru;
+        copy->_allowPCMPassthru = _allowPCMPassthru;
 
         copy->_encoderFallback = _encoderFallback;
         copy->_container = _container;
         copy->_secondaryEncoderMode = _secondaryEncoderMode;
+
+        copy->_passthruName = _passthruName;
+        copy->_automaticNamingBehavior = _automaticNamingBehavior;
     }
 
     return copy;
@@ -535,10 +614,14 @@
     encodeBool(_allowOpusPassthru);
     encodeBool(_allowTrueHDPassthru);
     encodeBool(_allowFLACPassthru);
+    encodeBool(_allowPCMPassthru);
 
     encodeInt(_encoderFallback);
     encodeInt(_container);
     encodeBool(_secondaryEncoderMode);
+
+    encodeBool(_passthruName);
+    encodeInteger(_automaticNamingBehavior);
 }
 
 - (instancetype)initWithCoder:(NSCoder *)decoder
@@ -564,10 +647,19 @@
     decodeBool(_allowOpusPassthru);
     decodeBool(_allowTrueHDPassthru);
     decodeBool(_allowFLACPassthru);
+    decodeBool(_allowPCMPassthru);
 
     decodeInt(_encoderFallback); if (_encoderFallback < 0) { goto fail; }
-    decodeInt(_container); if (_container != HB_MUX_MP4 && _container != HB_MUX_MKV && _container != HB_MUX_WEBM) { goto fail; }
+    decodeContainerOrFail(_container);
     decodeBool(_secondaryEncoderMode);
+
+    decodeBool(_passthruName);
+    decodeInt(_automaticNamingBehavior);
+    if (_automaticNamingBehavior < HBAudioTrackAutomaticNamingBehaviorNone || _automaticNamingBehavior > HBAudioTrackAutomaticNamingBehaviorAll)
+    {
+        goto fail;
+    }
+
 
     return self;
 

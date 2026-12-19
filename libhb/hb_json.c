@@ -1,6 +1,6 @@
 /* json.c
 
-   Copyright (c) 2003-2024 HandBrake Team
+   Copyright (c) 2003-2026 HandBrake Team
    This file is part of the HandBrake source code
    Homepage: <http://handbrake.fr/>.
    It may be used under the terms of the GNU General Public License v2.
@@ -11,7 +11,6 @@
 #include "handbrake/handbrake.h"
 #include "handbrake/hb_json.h"
 #include "libavutil/base64.h"
-#include "handbrake/qsv_common.h"
 
 /**
  * Convert an hb_state_t to a jansson dict
@@ -417,24 +416,23 @@ static hb_dict_t* hb_title_to_dict_internal( hb_title_t *title )
     for (ii = 0; ii < hb_list_count(title->list_audio); ii++)
     {
         const char * codec_name;
-        char         channel_layout_name[64];
+        char         channel_layout_name[256];
         int          channel_count, lfe_count;
         hb_dict_t  * audio_dict, * attributes;
         hb_audio_t * audio = hb_list_item(title->list_audio, ii);
 
         codec_name = hb_audio_decoder_get_name(audio->config.in.codec,
                                                audio->config.in.codec_param);
-        hb_layout_get_name(channel_layout_name, sizeof(channel_layout_name),
-                           audio->config.in.channel_layout);
+        hb_layout_get_name(audio->config.in.ch_layout,
+                           channel_layout_name, sizeof(channel_layout_name));
         channel_count = hb_layout_get_discrete_channel_count(
-                                     audio->config.in.channel_layout);
+                                     audio->config.in.ch_layout);
         lfe_count     = hb_layout_get_low_freq_channel_count(
-                                     audio->config.in.channel_layout);
-
+                                     audio->config.in.ch_layout);
 
         attributes = hb_audio_attributes_to_dict(audio->config.lang.attributes);
         audio_dict = json_pack_ex(&error, 0,
-        "{s:o, s:o, s:o, s:o, s:o, s:o, s:o, s:o, s:o, s:o, s:o, s:o, s:o, s:o}",
+        "{s:o, s:o, s:o, s:o, s:o, s:o, s:o, s:o, s:o, s:o, s:o, s:o, s:o}",
             "TrackNumber",       hb_value_int(ii + 1),
             "Description",       hb_value_string(audio->config.lang.description),
             "Language",          hb_value_string(audio->config.lang.simple),
@@ -445,8 +443,7 @@ static hb_dict_t* hb_title_to_dict_internal( hb_title_t *title )
             "CodecName",         hb_value_string(codec_name),
             "SampleRate",        hb_value_int(audio->config.in.samplerate),
             "BitRate",           hb_value_int(audio->config.in.bitrate),
-            "ChannelLayout",     hb_value_int(audio->config.in.channel_layout),
-            "ChannelLayoutName", hb_value_string(channel_layout_name),
+            "ChannelLayout",     hb_value_string(channel_layout_name),
             "ChannelCount",      hb_value_int(channel_count),
             "LFECount",          hb_value_int(lfe_count));
         if (audio_dict == NULL)
@@ -493,6 +490,26 @@ static hb_dict_t* hb_title_to_dict_internal( hb_title_t *title )
         hb_value_array_append(subtitle_list, subtitle_dict);
     }
     hb_dict_set(dict, "SubtitleList", subtitle_list);
+
+    // process cover arts
+    if (title->metadata && title->metadata->list_coverart)
+    {
+        hb_value_array_t *art_array = hb_value_array_init();
+        for (ii = 0; ii < hb_list_count(title->metadata->list_coverart); ii++)
+        {
+            hb_coverart_t *art = hb_list_item(title->metadata->list_coverart, ii);
+            hb_dict_t *coverart_dict = json_pack_ex(&error, 0,
+                                                    "{s:o, s:o, s:o}",
+                                                    "ID", hb_value_int(ii),
+                                                    "Name",  hb_value_string(art->name),
+                                                    "Type",  hb_value_int(art->type));
+            if (coverart_dict)
+            {
+                hb_value_array_append(art_array, coverart_dict);
+            }
+        }
+        hb_dict_set(dict, "CoverArts", art_array);
+    }
 
     return dict;
 }
@@ -573,13 +590,6 @@ hb_dict_t* hb_job_to_dict( const hb_job_t * job )
     json_error_t error;
     int subtitle_search_burn;
     int ii;
-    int adapter_index = 0;
-
-#if HB_PROJECT_FEATURE_QSV
-    if (job->qsv.ctx){
-        adapter_index = job->qsv.ctx->dx_index;
-    }
-#endif
 
     if (job == NULL || job->title == NULL)
         return NULL;
@@ -599,8 +609,8 @@ hb_dict_t* hb_job_to_dict( const hb_job_t * job )
     "s:{s:o, s:o, s:o, s:o, s:o},"
     // PAR {Num, Den}
     "s:{s:o, s:o},"
-    // Video {Encoder, HardwareDecode, QSV {Decode, AsyncDepth, AdapterIndex}}
-    "s:{s:o, s:o, s:{s:o, s:o, s:o}},"
+    // Video {Encoder, HardwareDecode, AdapterIndex, AsyncDepth}
+    "s:{s:o, s:o, s:o, s:o},"
     // Audio {CopyMask, FallbackEncoder, AudioList []}
     "s:{s:[], s:o, s:[]},"
     // Subtitles {Search {Enable, Forced, Default, Burn}, SubtitleList []}
@@ -629,10 +639,8 @@ hb_dict_t* hb_job_to_dict( const hb_job_t * job )
         "Video",
             "Encoder",          hb_value_int(job->vcodec),
             "HardwareDecode",   hb_value_int(job->hw_decode),
-            "QSV",
-                "Decode",       hb_value_bool(job->qsv.decode),
-                "AsyncDepth",   hb_value_int(job->qsv.async_depth),
-                "AdapterIndex", hb_value_int(adapter_index),
+            "AdapterIndex",     hb_value_int(job->hw_device_index),
+            "AsyncDepth",       hb_value_int(job->hw_device_async_depth),
         "Audio",
             "CopyMask",
             "FallbackEncoder",  hb_value_int(job->acodec_fallback),
@@ -697,12 +705,12 @@ hb_dict_t* hb_job_to_dict( const hb_job_t * job )
         if (job->frame_to_start > 0)
         {
             hb_dict_set(range_dict, "Start",
-                        hb_value_int(job->frame_to_start + 1));
+                        hb_value_int(job->frame_to_start));
         }
         if (job->frame_to_stop > 0)
         {
             hb_dict_set(range_dict, "End",
-                        hb_value_int(job->frame_to_start + job->frame_to_stop));
+                        hb_value_int(job->frame_to_start + job->frame_to_stop - 1));
         }
     }
     else
@@ -821,6 +829,9 @@ hb_dict_t* hb_job_to_dict( const hb_job_t * job )
         hb_dict_set(video_dict, "Turbo",
                             hb_value_bool(job->fastanalysispass));
     }
+    hb_dict_set(video_dict, "PasshtruHDRDynamicMetadata",
+                        hb_value_int(job->passthru_dynamic_hdr_metadata));
+
     if (job->encoder_preset != NULL)
     {
         hb_dict_set(video_dict, "Preset",
@@ -933,6 +944,12 @@ hb_dict_t* hb_job_to_dict( const hb_job_t * job )
 
     // process subtitle list
     hb_dict_t *subtitles_dict = hb_dict_get(dict, "Subtitle");
+    if (job->select_subtitle_config.external_filename != NULL)
+    {
+        hb_dict_t *search = hb_dict_get(subtitles_dict, "Search");
+        hb_dict_set_string(search, "ExternalFilename",
+                           job->select_subtitle_config.external_filename);
+    }
     hb_dict_t *subtitle_list = hb_dict_get(subtitles_dict, "SubtitleList");
     for (ii = 0; ii < hb_list_count(job->list_subtitle); ii++)
     {
@@ -973,7 +990,32 @@ hb_dict_t* hb_job_to_dict( const hb_job_t * job )
         {
             hb_dict_set_string(subtitle_dict, "Name", subtitle->config.name);
         }
+        if (subtitle->config.external_filename != NULL)
+        {
+            hb_dict_set_string(subtitle_dict, "ExternalFilename",
+                               subtitle->config.external_filename);
+        }
         hb_value_array_append(subtitle_list, subtitle_dict);
+    }
+
+    // process cover arts
+    if (job->metadata && job->metadata->list_coverart)
+    {
+        hb_value_array_t *art_array = hb_value_array_init();
+        for (ii = 0; ii < hb_list_count(job->metadata->list_coverart); ii++)
+        {
+            hb_coverart_t *art = hb_list_item(job->metadata->list_coverart, ii);
+            hb_dict_t *art_dict = json_pack_ex(&error, 0,
+                                               "{s:o, s:o, s:o}",
+                                               "ID", hb_value_int(ii),
+                                               "Name",  hb_value_string(art->name),
+                                               "Type",  hb_value_int(art->type));
+            if (art_dict)
+            {
+                hb_value_array_append(art_array, art_dict);
+            }
+        }
+        hb_dict_set(dict, "CoverArts", art_array);
     }
 
     return dict;
@@ -1115,12 +1157,14 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
     const char       * video_preset = NULL, * video_tune = NULL;
     const char       * video_profile = NULL, * video_level = NULL;
     const char       * video_options = NULL;
+    int                passthru_dynamic_hdr_metadata = -1;
     int                subtitle_search_burn = 0;
+    const char       * subtitle_search_external_filename = NULL;
     json_int_t         range_start = -1, range_end = -1, range_seek_points = -1;
     int                vbitrate = -1;
     double             vquality = HB_INVALID_VIDEO_QUALITY;
-    int                adapter_index = -1;
     hb_dict_t        * meta_dict = NULL;
+    hb_value_array_t * art_array = NULL;
 
     result = json_unpack_ex(dict, &error, 0,
     "{"
@@ -1135,30 +1179,30 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
     // PAR {Num, Den}
     "s?{s:i, s:i},"
     // Video {Codec, Quality, Bitrate, Preset, Tune, Profile, Level, Options
-    //       MultiPass, Turbo,
+    //       MultiPass, Turbo, PasshtruHDRDynamicMetadata
     //       ColorInputFormat, ColorOutputFormat, ColorRange,
     //       ColorPrimaries, ColorTransfer, ColorMatrix, ChromaLocation,
     //       MasteringDisplayColorVolume,
     //       ContentLightLevel,
     //       DolbyVisionConfigurationRecord
     //       ColorPrimariesOverride, ColorTransferOverride, ColorMatrixOverride,
-    //       HardwareDecode
-    //       QSV {Decode, AsyncDepth, AdapterIndex}}
+    //       HardwareDecode, AdapterIndex, AsyncDepth
     "s:{s:o, s?F, s?i, s?s, s?s, s?s, s?s, s?s,"
-    "   s?b, s?b,"
+    "   s?b, s?b, s?i,"
     "   s?i, s?i, s?i,"
     "   s?i, s?i, s?i, s?i,"
     "   s?o,"
     "   s?o,"
     "   s?o,"
     "   s?i, s?i, s?i,"
-    "   s?i,"
-    "   s?{s?b, s?i, s?i}},"
+    "   s?i, s?i, s?i},"
     // Audio {CopyMask, FallbackEncoder, AudioList}
     "s?{s?o, s?o, s?o},"
-    // Subtitle {Search {Enable, Forced, Default, Burn}, SubtitleList}
-    "s?{s?{s:b, s?b, s?b, s?b}, s?o},"
+    // Subtitle {Search {Enable, Forced, Default, Burn, ExternalFilename}, SubtitleList}
+    "s?{s?{s:b, s?b, s?b, s?b, s?s}, s?o},"
     // Metadata
+    "s?o,"
+    // Cover arts
     "s?o,"
     // Filters {FilterList}
     "s?{s?o}"
@@ -1196,6 +1240,7 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
             "Options",              unpack_s(&video_options),
             "MultiPass",            unpack_b(&job->multipass),
             "Turbo",                unpack_b(&job->fastanalysispass),
+            "PasshtruHDRDynamicMetadata", unpack_i(&passthru_dynamic_hdr_metadata),
             "ColorInputFormat",     unpack_i(&job->input_pix_fmt),
             "ColorOutputFormat",    unpack_i(&job->output_pix_fmt),
             "ColorRange",           unpack_i(&job->color_range),
@@ -1210,10 +1255,8 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
             "ColorTransferOverride",  unpack_i(&job->color_transfer_override),
             "ColorMatrixOverride",    unpack_i(&job->color_matrix_override),
             "HardwareDecode",         unpack_i(&job->hw_decode),
-            "QSV",
-                "Decode",           unpack_b(&job->qsv.decode),
-                "AsyncDepth",       unpack_i(&job->qsv.async_depth),
-                "AdapterIndex",     unpack_i(&adapter_index),
+            "AdapterIndex",           unpack_i(&job->hw_device_index),
+            "AsyncDepth",             unpack_i(&job->hw_device_async_depth),
         "Audio",
             "CopyMask",             unpack_o(&acodec_copy_mask),
             "FallbackEncoder",      unpack_o(&acodec_fallback),
@@ -1224,8 +1267,10 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
                 "Forced",           unpack_b(&job->select_subtitle_config.force),
                 "Default",          unpack_b(&job->select_subtitle_config.default_track),
                 "Burn",             unpack_b(&subtitle_search_burn),
+                "ExternalFilename", unpack_s(&subtitle_search_external_filename),
             "SubtitleList",         unpack_o(&subtitle_list),
         "Metadata",                 unpack_o(&meta_dict),
+        "CoverArts",                unpack_o(&art_array),
         "Filters",
             "FilterList",           unpack_o(&filter_list)
     );
@@ -1238,6 +1283,35 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
     {
         hb_value_free(&job->metadata->dict);
         job->metadata->dict = hb_value_dup(meta_dict);
+    }
+    if (art_array != NULL)
+    {
+        if (hb_value_type(art_array) == HB_VALUE_TYPE_ARRAY)
+        {
+            int count = hb_value_array_len(art_array);
+            for (int ii = hb_list_count(job->metadata->list_coverart) - 1; ii >= 0; ii--)
+            {
+                int found = 0;
+                for (int jj = count; jj >= 0; jj--)
+                {
+                    hb_dict_t *art_dict = hb_value_array_get(art_array, jj);
+                    if (art_dict)
+                    {
+                        int index = hb_dict_get_int(art_dict, "ID");
+                        if (index == ii)
+                        {
+                            found = 1;
+                            break;
+                        }
+                    }
+                }
+
+                if (found == 0)
+                {
+                    hb_metadata_rem_coverart(job->metadata, ii);
+                }
+            }
+        }
     }
     // Lookup mux id
     if (hb_value_type(mux) == HB_VALUE_TYPE_STRING)
@@ -1291,10 +1365,15 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
         else if (!strcasecmp(range_type, "frame"))
         {
             if (range_start > 0)
-                job->frame_to_start = range_start - 1;
+                job->frame_to_start = range_start;
             if (range_end > 0)
-                job->frame_to_stop = range_end - job->frame_to_start;
+                job->frame_to_stop = range_end - job->frame_to_start + 1;
         }
+    }
+
+    if (passthru_dynamic_hdr_metadata > -1)
+    {
+        job->passthru_dynamic_hdr_metadata = passthru_dynamic_hdr_metadata;
     }
 
     if (destfile != NULL && destfile[0] != 0)
@@ -1308,11 +1387,6 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
     hb_job_set_encoder_level(job, video_level);
     hb_job_set_encoder_options(job, video_options);
 
-#if HB_PROJECT_FEATURE_QSV
-    if (job->qsv.ctx) {
-        job->qsv.ctx->dx_index = adapter_index;
-    }
-#endif
     // If both vbitrate and vquality were specified, vbitrate is used;
     // we need to ensure the unused rate control mode is always set to an
     // invalid value, as if both values are valid, behavior is undefined
@@ -1329,9 +1403,6 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
         job->vquality = vquality;
     }
     // If neither were specified, defaults are used (set in job_setup())
-
-    job->select_subtitle_config.dest = subtitle_search_burn ?
-                                            RENDERSUB : PASSTHRUSUB;
 
     if (mastering_dict != NULL)
     {
@@ -1619,6 +1690,7 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
                 audio.out.track = ii;
                 hb_audio_add(job, &audio);
             }
+            hb_audio_config_close(&audio);
         }
     }
 
@@ -1639,6 +1711,11 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
         ii++;
     }
 
+    job->select_subtitle_config.dest = subtitle_search_burn ?
+                                            RENDERSUB : PASSTHRUSUB;
+    hb_update_str(&job->select_subtitle_config.external_filename,
+                  subtitle_search_external_filename);
+
     // process subtitle list
     if (subtitle_list != NULL &&
         hb_value_type(subtitle_list) == HB_VALUE_TYPE_ARRAY)
@@ -1655,11 +1732,13 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
             const char *importfile = NULL;
             json_int_t offset = 0;
             const char *name = NULL;
+            const char *external_filename = NULL;
 
             result = json_unpack_ex(subtitle_dict, &error, 0,
-                                    "{s?i, s?s, s?{s:s}, s?{s:s}}",
+                                    "{s?i, s?s, s?s, s?{s:s}, s?{s:s}}",
                                     "Track", unpack_i(&track),
                                     "Name",  unpack_s(&name),
+                                    "ExternalFilename", unpack_s(&external_filename),
                                     // Support legacy "SRT" import
                                     "SRT",
                                         "Filename", unpack_s(&importfile),
@@ -1680,10 +1759,6 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
                 if (subtitle != NULL)
                 {
                     sub_config = subtitle->config;
-                    if (name != NULL)
-                    {
-                        sub_config.name = name;
-                    }
                     result = json_unpack_ex(subtitle_dict, &error, 0,
                         "{s?b, s?b, s?b, s?I}",
                         "Default",  unpack_b(&sub_config.default_track),
@@ -1696,8 +1771,10 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
                         hb_job_close(&job);
                         return NULL;
                     }
+                    sub_config.name = name;
                     sub_config.offset = offset;
                     sub_config.dest = burn ? RENDERSUB : PASSTHRUSUB;
+                    sub_config.external_filename = (char*)external_filename;
                     hb_subtitle_add(job, &sub_config, track);
                 }
             }
@@ -1731,10 +1808,7 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
                     hb_job_close(&job);
                     return NULL;
                 }
-                if (name != NULL)
-                {
-                    sub_config.name = name;
-                }
+                sub_config.name = name;
                 sub_config.offset = offset;
                 sub_config.dest = burn ? RENDERSUB : PASSTHRUSUB;
                 strncpy(sub_config.src_codeset, srtcodeset, 39);
@@ -1743,6 +1817,7 @@ hb_job_t* hb_dict_to_job( hb_handle_t * h, hb_dict_t *dict )
                 {
                     source = IMPORTSSA;
                 }
+                sub_config.external_filename = (char*)external_filename;
                 hb_import_subtitle_add(job, &sub_config, lang, source);
             }
         }

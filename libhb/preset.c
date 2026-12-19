@@ -1,6 +1,6 @@
 /* preset.c
 
-   Copyright (c) 2003-2024 HandBrake Team
+   Copyright (c) 2003-2026 HandBrake Team
    This file is part of the HandBrake source code
    Homepage: <http://handbrake.fr/>.
    It may be used under the terms of the GNU General Public License v2.
@@ -437,10 +437,8 @@ static hb_audio_config_t * better_audio(hb_audio_config_t * audio_a,
     if (audio_b == NULL)
         return audio_a;
 
-    channels_a = hb_layout_get_discrete_channel_count(
-                        audio_a->in.channel_layout);
-    channels_b = hb_layout_get_discrete_channel_count(
-                        audio_b->in.channel_layout);
+    channels_a = audio_a->in.ch_layout->nb_channels;
+    channels_b = audio_b->in.ch_layout->nb_channels;
     if (channels_a > channels_b)
     {
         return audio_a;
@@ -527,10 +525,8 @@ static hb_audio_config_t * best_linked_audio(hb_list_t * list_audio,
         int channels_pass = 0;
         int channels_enc;
 
-        channels_enc  = hb_layout_get_discrete_channel_count(
-                                best_audio->in.channel_layout);
-        channels_pass = hb_layout_get_discrete_channel_count(
-                            best_pass_audio->in.channel_layout);
+        channels_enc  = best_audio->in.ch_layout->nb_channels;
+        channels_pass = best_pass_audio->in.ch_layout->nb_channels;
         if (channels_pass >= channels_enc ||
             (channels_pass >= 6 && channels_pass >= mix_channels))
         {
@@ -718,16 +714,17 @@ void hb_sanitize_audio_settings(const hb_title_t * title,
     }
     else
     {
-        int layout = AV_CH_LAYOUT_5POINT1;
+        AVChannelLayout ch_layout = AV_CHANNEL_LAYOUT_5POINT1;
         if (audio_config != NULL)
         {
-            layout = audio_config->in.channel_layout;
+            av_channel_layout_copy(&ch_layout, audio_config->in.ch_layout);
         }
         if (mix == HB_AMIXDOWN_NONE)
         {
             mix = HB_INVALID_AMIXDOWN;
         }
-        mix = hb_mixdown_get_best(codec, layout, mix);
+        mix = hb_mixdown_get_best(codec, &ch_layout, mix);
+        av_channel_layout_uninit(&ch_layout);
         if (quality_enable)
         {
             float low, high, gran;
@@ -853,15 +850,6 @@ static void add_audio_for_lang(hb_value_array_t *list, const hb_dict_t *preset,
             hb_dict_set(audio_dict, "Track", hb_value_int(aconfig->index));
             hb_dict_set(audio_dict, "Encoder", hb_value_string(
                         hb_audio_encoder_get_short_name(out_codec)));
-            const char * name = hb_dict_get_string(encoder_dict, "AudioTrackName");
-            if (name != NULL && name[0] != 0)
-            {
-                hb_dict_set_string(audio_dict, "Name", name);
-            }
-            else if (aconfig->in.name != NULL && aconfig->in.name[0] != 0)
-            {
-                hb_dict_set_string(audio_dict, "Name", aconfig->in.name);
-            }
             if (!(out_codec & HB_ACODEC_PASS_FLAG))
             {
                 if (hb_dict_get(encoder_dict, "AudioTrackGainSlider") != NULL)
@@ -924,7 +912,34 @@ static void add_audio_for_lang(hb_value_array_t *list, const hb_dict_t *preset,
             }
 
             // Sanitize the settings before adding to the audio list
-            hb_sanitize_audio_settings(title,  audio_dict);
+            hb_sanitize_audio_settings(title, audio_dict);
+
+            const char *name = hb_dict_get_string(encoder_dict, "AudioTrackName");
+            if (name != NULL && name[0] != 0)
+            {
+                hb_dict_set_string(audio_dict, "Name", name);
+            }
+            else
+            {
+                int mixdown = HB_INVALID_AMIXDOWN;
+                int keep_name = hb_value_get_bool(hb_dict_get(preset, "AudioTrackNamePassthru"));
+                hb_audio_autonaming_behavior_t behavior = HB_AUDIO_AUTONAMING_NONE;
+
+                const char *mixdown_name = hb_dict_get_string(audio_dict, "Mixdown");
+                mixdown = hb_mixdown_get_from_name(mixdown_name);
+
+                const char *behavior_name = hb_dict_get_string(preset, "AudioAutomaticNamingBehavior");
+                behavior = hb_audio_autonaming_behavior_get_from_name(behavior_name);
+
+                name = hb_audio_name_generate(aconfig->in.name,
+                                              aconfig->in.ch_layout,
+                                              mixdown, keep_name, behavior);
+
+                if (name != NULL && name[0] != 0)
+                {
+                    hb_dict_set_string(audio_dict, "Name", name);
+                }
+            }
 
             hb_value_array_append(list, audio_dict);
             hb_dict_set(used, key, hb_value_bool(1));
@@ -1032,11 +1047,18 @@ int hb_preset_job_add_audio(hb_handle_t *h, int title_index,
         add_audio_for_lang(list, preset, title, mux, copy_mask, fallback,
                            lang, behavior, mode, track_dict);
     }
-    // If AudioLanguageList is empty, try "any" language option
+    // If AudioLanguageList is empty, or AudioTrackSelectionBehavior
+    // is "first" and no track was found, try "any" language option
     if (count <= 0)
     {
         add_audio_for_lang(list, preset, title, mux, copy_mask, fallback,
                            "any", behavior, mode, track_dict);
+    }
+    else if (behavior != 0 && hb_value_array_len(list) == 0)
+    {
+        // Only add the first track
+        add_audio_for_lang(list, preset, title, mux, copy_mask, fallback,
+                           "any", 1, mode, track_dict);
     }
     hb_dict_free(&track_dict);
     return 0;
@@ -1109,7 +1131,7 @@ static int has_default_subtitle(hb_value_array_t *list)
 }
 
 static void add_subtitle_for_lang(hb_value_array_t *list, hb_title_t *title,
-                                  int mux, const char *lang,
+                                  int mux, const char *lang, int passthru_name,
                                   subtitle_behavior_t *behavior)
 {
     int t;
@@ -1140,7 +1162,8 @@ static void add_subtitle_for_lang(hb_value_array_t *list, hb_title_t *title,
 
         if (!behavior->one_burned || hb_subtitle_can_pass(subtitle->source, mux))
         {
-            add_subtitle(list, t, make_default, 0 /*!force*/, burn, subtitle->name);
+            add_subtitle(list, t, make_default, 0 /*!force*/, burn,
+                         passthru_name ? subtitle->name : NULL);
         }
 
         behavior->burn_first &= !burn;
@@ -1273,6 +1296,8 @@ int hb_preset_job_add_subtitles(hb_handle_t *h, int title_index,
     const iso639_lang_t * lang_any  = lang_get_any();
     const char          * pref_lang = lang_any->iso639_2;
 
+    int passthru_name = hb_value_get_bool(hb_dict_get(preset, "SubtitleTrackNamePassthru"));
+
     count = hb_value_array_len(lang_list);
     if (count > 0)
     {
@@ -1303,7 +1328,7 @@ int hb_preset_job_add_subtitles(hb_handle_t *h, int title_index,
         behavior.one = 1;
         behavior.burn_foreign = burn_foreign;
         behavior.make_default = 1;
-        add_subtitle_for_lang(list, title, mux, pref_lang, &behavior);
+        add_subtitle_for_lang(list, title, mux, pref_lang, passthru_name, &behavior);
     }
 
     hb_dict_t *search_dict = hb_dict_get(subtitle_dict, "Search");
@@ -1339,12 +1364,12 @@ int hb_preset_job_add_subtitles(hb_handle_t *h, int title_index,
         {
             const char *lang;
             lang = hb_value_get_string(hb_value_array_get(lang_list, ii));
-            add_subtitle_for_lang(list, title, mux, lang, &behavior);
+            add_subtitle_for_lang(list, title, mux, lang, passthru_name, &behavior);
         }
         if (count <= 0)
         {
             // No languages in language list, assume "any"
-            add_subtitle_for_lang(list, title, mux, "any", &behavior);
+            add_subtitle_for_lang(list, title, mux, "any", passthru_name, &behavior);
         }
     }
 
@@ -1908,9 +1933,10 @@ int hb_preset_apply_filters(const hb_dict_t *preset, hb_dict_t *job_dict)
 
 int hb_preset_apply_video(const hb_dict_t *preset, hb_dict_t *job_dict)
 {
-    hb_dict_t    *dest_dict, *video_dict, *qsv;
+    hb_dict_t    *dest_dict, *video_dict;
     hb_value_t   *value, *vcodec_value;
     int           mux, vcodec, vqtype, color_matrix_code;
+    const char   *color_range;
     hb_encoder_t *encoder;
 
     dest_dict    = hb_dict_get(job_dict, "Destination");
@@ -1986,6 +2012,27 @@ int hb_preset_apply_video(const hb_dict_t *preset, hb_dict_t *job_dict)
         hb_dict_set(video_dict, "ColorMatrixOverride",
                     hb_value_int(color_matrix));
     }
+    color_range = hb_dict_get_string(preset, "VideoColorRange");
+    if (color_range != NULL)
+    {
+        if (!strcmp(color_range, "auto"))
+        {
+            hb_dict_set(video_dict, "ColorRange", hb_value_int(AVCOL_RANGE_UNSPECIFIED));
+        }
+        else if (!strcmp(color_range, "full"))
+        {
+            hb_dict_set(video_dict, "ColorRange", hb_value_int(AVCOL_RANGE_JPEG));
+        }
+        else
+        {
+            hb_dict_set(video_dict, "ColorRange", hb_value_int(AVCOL_RANGE_MPEG));
+        }
+    }
+    else
+    {
+        hb_dict_set(video_dict, "ColorRange", hb_value_int(AVCOL_RANGE_MPEG));
+    }
+
     hb_dict_set(video_dict, "Encoder", hb_value_dup(vcodec_value));
 
     if ((vcodec & HB_VCODEC_X264_MASK) &&
@@ -2050,32 +2097,37 @@ int hb_preset_apply_video(const hb_dict_t *preset, hb_dict_t *job_dict)
                     hb_value_xform(hb_dict_get(preset, "VideoTurboMultiPass"),
                                     HB_VALUE_TYPE_BOOL));
     }
-    
+
+    if ((value = hb_dict_get(preset, "VideoPasshtruHDRDynamicMetadata")) != NULL)
+    {
+        int hdr_dynamic_metadata = HB_HDR_DYNAMIC_METADATA_ALL;
+        if (!strcasecmp(hb_value_get_string(value), "off"))
+        {
+            hdr_dynamic_metadata = HB_HDR_DYNAMIC_METADATA_NONE;
+        }
+        else if (!strcasecmp(hb_value_get_string(value), "hdr10plus"))
+        {
+            hdr_dynamic_metadata = HB_HDR_DYNAMIC_METADATA_HDR10PLUS;
+        }
+        else if (!strcasecmp(hb_value_get_string(value), "dolbyvision"))
+        {
+            hdr_dynamic_metadata = HB_HDR_DYNAMIC_METADATA_DOVI;
+        }
+        hb_dict_set(video_dict, "PasshtruHDRDynamicMetadata", hb_value_int(hdr_dynamic_metadata));
+    }
+
     if ((value = hb_dict_get(preset, "VideoHWDecode")) != NULL)
     {
         hb_dict_set(video_dict, "HardwareDecode", hb_value_xform(value, HB_VALUE_TYPE_INT));
     }
-    
-    qsv = hb_dict_get(video_dict, "QSV");
-    if (qsv == NULL)
+    if ((value = hb_dict_get(preset, "VideoAsyncDepth")) != NULL)
     {
-        qsv = hb_dict_init();
-        hb_dict_set(video_dict, "QSV", qsv);
-        qsv = hb_dict_get(video_dict, "QSV");
-    }
-    if ((value = hb_dict_get(preset, "VideoQSVDecode")) != NULL)
-    {
-        hb_dict_set(qsv, "Decode",
-                    hb_value_xform(value, HB_VALUE_TYPE_BOOL));
-    }
-    if ((value = hb_dict_get(preset, "VideoQSVAsyncDepth")) != NULL)
-    {
-        hb_dict_set(qsv, "AsyncDepth",
+        hb_dict_set(video_dict, "AsyncDepth",
                     hb_value_xform(value, HB_VALUE_TYPE_INT));
     }
-    if ((value = hb_dict_get(preset, "VideoQSVAdapterIndex")) != NULL)
+    if ((value = hb_dict_get(preset, "VideoAdapterIndex")) != NULL)
     {
-        hb_dict_set(qsv, "AdapterIndex",
+        hb_dict_set(video_dict, "AdapterIndex",
                     hb_value_xform(value, HB_VALUE_TYPE_INT));
     }
     return 0;
@@ -2956,6 +3008,59 @@ static void und_to_any(hb_value_array_t * list)
     }
 }
 
+static void import_pic_par_settings_69_0_0(hb_value_t *preset)
+{
+    const char *pic_par = hb_dict_get_string(preset, "PicturePAR");
+    if (pic_par == NULL || !strcasecmp(pic_par, "none"))
+    {
+        hb_dict_set(preset, "PicturePAR", hb_value_string("off"));
+    }
+}
+
+static void import_track_names_preset_settings_64_0_0(hb_value_t *preset)
+{
+    hb_dict_set_string(preset, "AudioAutomaticNamingBehavior", "unnamed");
+    hb_dict_set_bool(preset, "AudioTrackNamePassthru", 1);
+    hb_dict_set_bool(preset, "SubtitleTrackNamePassthru", 1);
+}
+
+static void import_av1_preset_settings_63_0_0(hb_value_t *preset)
+{
+    const char *enc = hb_dict_get_string(preset, "VideoEncoder");
+    int codec = hb_video_encoder_get_from_name(enc);
+
+    if (codec == HB_VCODEC_SVT_AV1 || codec == HB_VCODEC_SVT_AV1_10BIT)
+    {
+        const char *value = hb_dict_get_string(preset, "VideoPreset");
+        int video_preset = value ? atoi(value) : 0;
+
+        if (video_preset > 10)
+        {
+            hb_dict_set_string(preset, "VideoPreset", "10");
+        }
+    }
+}
+
+static void import_svt_av1_tune_61_0_0(hb_value_t *preset)
+{
+    const char *enc = hb_dict_get_string(preset, "VideoEncoder");
+    int codec = hb_video_encoder_get_from_name(enc);
+
+    if (codec == HB_VCODEC_SVT_AV1 || codec == HB_VCODEC_SVT_AV1_10BIT)
+    {
+        const char *tune = hb_dict_get_string(preset, "VideoTune");
+        if (tune == NULL || strlen(tune) == 0)
+        {
+            hb_dict_set_string(preset, "VideoTune", "vq");
+        }
+    }
+}
+
+static void import_dynamic_metadata_preset_settings_60_0_0(hb_value_t *preset)
+{
+    hb_dict_set_string(preset, "VideoPasshtruHDRDynamicMetadata", "all");
+}
+
 static void import_passthru_preset_settings_57_0_0(hb_value_t *preset)
 {
     int passthru = hb_dict_get_bool(preset, "MetadataPassthrough");
@@ -3642,6 +3747,8 @@ static void import_audio_0_0_0(hb_value_t *preset)
         hb_value_array_append(copy, hb_value_string("copy:flac"));
     if (hb_value_get_bool(hb_dict_get(preset, "AudioAllowTRUEHDPass")))
         hb_value_array_append(copy, hb_value_string("copy:truehd"));
+    if (hb_value_get_bool(hb_dict_get(preset, "AudioAllowPCMPass")))
+        hb_value_array_append(copy, hb_value_string("copy:pcm"));
 }
 
 static void import_video_0_0_0(hb_value_t *preset)
@@ -3711,9 +3818,44 @@ static void import_video_0_0_0(hb_value_t *preset)
     }
 }
 
+static void import_69_0_0(hb_value_t *preset)
+{
+    import_pic_par_settings_69_0_0(preset);
+}
+
+static void import_64_0_0(hb_value_t *preset)
+{
+    import_track_names_preset_settings_64_0_0(preset);
+
+    import_69_0_0(preset);
+}
+
+static void import_63_0_0(hb_value_t *preset)
+{
+    import_av1_preset_settings_63_0_0(preset);
+
+    import_64_0_0(preset);
+}
+
+static void import_61_0_0(hb_value_t *preset)
+{
+    import_svt_av1_tune_61_0_0(preset);
+
+    import_63_0_0(preset);
+}
+
+static void import_60_0_0(hb_value_t *preset)
+{
+    import_dynamic_metadata_preset_settings_60_0_0(preset);
+
+    import_61_0_0(preset);
+}
+
 static void import_57_0_0(hb_value_t *preset)
 {
     import_passthru_preset_settings_57_0_0(preset);
+
+    import_60_0_0(preset);
 }
 
 static void import_55_0_0(hb_value_t *preset)
@@ -3927,6 +4069,31 @@ static int preset_import(hb_value_t *preset, int major, int minor, int micro)
         else if (cmpVersion(major, minor, micro, 57, 0, 0) <= 0)
         {
             import_57_0_0(preset);
+            result = 1;
+        }
+        else if (cmpVersion(major, minor, micro, 60, 0, 0) <= 0)
+        {
+            import_60_0_0(preset);
+            result = 1;
+        }
+        else if (cmpVersion(major, minor, micro, 61, 0, 0) <= 0)
+        {
+            import_61_0_0(preset);
+            result = 1;
+        }
+        else if (cmpVersion(major, minor, micro, 63, 0, 0) <= 0)
+        {
+            import_63_0_0(preset);
+            result = 1;
+        }
+        else if (cmpVersion(major, minor, micro, 64, 0, 0) <= 0)
+        {
+            import_64_0_0(preset);
+            result = 1;
+        }
+        else if (cmpVersion(major, minor, micro, 69, 0, 0) <= 0)
+        {
+            import_69_0_0(preset);
             result = 1;
         }
 

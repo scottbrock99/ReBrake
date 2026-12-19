@@ -165,13 +165,11 @@ I dischi di fonte Blu-ray è DVD anu aspessu parechji tituli ; da bona regula, u
   <data name="PictureSettingsView_Anamorphic" xml:space="preserve">
     <value>« Anamorficu » permette dimensioni arbitrarie d’allucamentu tuttu preservendu l’aspettu d’origine durante a ripruduzzione.
 
-- « None » disattiveghja « Anamorficu ». E dimensioni d’allucamentu di a video è quelle di l’affissera seranu uguale. Solu ghjuvevule per a cumpatibilità cù certi apparechji anziani.
+« None » disattiveghja « Anamorficu ». E dimensioni d’allucamentu di a video è quelle di l’affissera seranu uguale. Solu ghjuvevule per a cumpatibilità cù certi apparechji anziani.
 
-- « Automatic » megliureghja a risuluzione d’allucamentu tuttu preservendu e prupurzioni d’affissera d’origine. Ricumandatu.
+« Automatic » megliureghja a risuluzione d’allucamentu tuttu preservendu e prupurzioni d’affissera d’origine. Ricumandatu.
 
-- « Loose » hè simile à « Automatic » ma prova di preservà e prupurzioni d’allucamentu. Què pò cagiunà una chjuca perdita di risuluzione d’allucamentu in pettu à « Automatic ».
-
-- « Custom » permette di definisce dapervoi tutti i parametri. Ghjuvevule per currege un aspettu incurrettu d’affissera di a fonte è per i prufessiunali chì anu bisognu d’un cuntrollu espertu in post-pruduzzione.</value>
+« Custom » permette di definisce dapervoi tutti i parametri. Ghjuvevule per currege un aspettu incurrettu d’affissera di a fonte è per i prufessiunali chì anu bisognu d’un cuntrollu espertu in post-pruduzzione.</value>
   </data>
   <data name="PictureSettingsView_AutoCrop" xml:space="preserve">
     <value>Runzicà autumaticamente i bordi neri intornu à a video.</value>
@@ -265,11 +263,11 @@ Supraneghja tutti l’altri parametri.</value>
   <data name="Video_Presets" xml:space="preserve">
     <value>Adatteghja i parametri di u cudificatore per bilancià trà a faccindaghjine di a cumpressione è a vitezza di cudificazione.
 
-Què definisce i vostri parametri predefiniti di cudificatore.
+Què definisce i vostri parametri predefiniti di cudificatore. 
 Rigature, prufili, livelli è ozzioni d’espertu seranu appiecati à st’operazione.
-Di regula, duveriate definisce st’ozzione à u valore u più lentu chì
-vo siate capace d’accettà, perchè parametri più lenti vi danu una
-più bella qualità o schedarii più chjuchi.</value>
+Di regula, duveriate definisce st’ozzione à u valore u più lentu chì vo siate capace d’accettà, perchè parametri più lenti vi danu una più bella qualità o schedarii più chjuchi.
+
+Trascinate u cursore versu à diritta per aumentà a faccindaghjine di a cumpressione à dannu di a vitezza di a cudificazione, o versu à manca per aumentà a vitezza di a cudificazione à dannu di a faccindaghjine di a cumpressione.</value>
   </data>
   <data name="Video_Profile" xml:space="preserve">
     <value>Definisce è assicureghja a cunfurmità cù u prufilu specificatu.
@@ -545,7 +543,7 @@ Sappiate chì a dispusizione di l’interaccia pò esse imperfetta quand’ella 
   </data>
   <data name="AudioView_Quality" xml:space="preserve">
     <value>Sibulà un livellu specificu di qualità per l’audio.
-1 riprisenteghja una qualità bassa è 5 una qualità alta.
+I valori più alti currispondenu à una qualità più alta.
 
 U flussu binariu cambierà d’una fonte à l’altra.</value>
   </data>
@@ -561,5 +559,17 @@ U flussu binariu cambierà d’una fonte à l’altra.</value>
   </data>
   <data name="Options_RemovePunctuation" xml:space="preserve">
     <value>Lineetta (-), puntu (.) è virgula (,)</value>
+  </data>
+  <data name="PictureSettingsView_OptimalSize" xml:space="preserve">
+    <value>Impiegà a risuluzione a più alta permessa da i parametri insù</value>
+  </data>
+  <data name="PictureSettingsView_AllowUpscaling" xml:space="preserve">
+    <value>S’è l’ozzione hè disattivata, e dimensioni à a scala seranu cunfinate à quelle di a fonte.</value>
+  </data>
+  <data name="PictureSettingsView_AutomaticKeepAR" xml:space="preserve">
+    <value>U cambiamentu di dimensione di l’affissera stinzerà a video</value>
+  </data>
+  <data name="Video_ColourRange" xml:space="preserve">
+    <value>Gamma di culore. Determineghja i valori di u neru è di u biancu di referenza. Definitu cum’è limitatu per aumentà a cumpatibilità.</value>
   </data>
 </root>

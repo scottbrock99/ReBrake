@@ -1,6 +1,6 @@
 /* hb.c
 
-   Copyright (c) 2003-2024 HandBrake Team
+   Copyright (c) 2003-2026 HandBrake Team
    This file is part of the HandBrake source code
    Homepage: <http://handbrake.fr/>.
    It may be used under the terms of the GNU General Public License v2.
@@ -84,8 +84,13 @@ int hb_avcodec_open(AVCodecContext *avctx, const AVCodec *codec,
     if ((thread_count == HB_FFMPEG_THREADS_AUTO || thread_count > 0) &&
         (codec->type == AVMEDIA_TYPE_VIDEO))
     {
+#if defined (__aarch64__) && defined(_WIN32)
+        avctx->thread_count = (thread_count == HB_FFMPEG_THREADS_AUTO) ?
+                               hb_get_cpu_count() + 1 : thread_count;
+#else
         avctx->thread_count = (thread_count == HB_FFMPEG_THREADS_AUTO) ?
                                hb_get_cpu_count() / 2 + 1 : thread_count;
+#endif
         avctx->thread_type = FF_THREAD_FRAME|FF_THREAD_SLICE;
     }
     else
@@ -430,6 +435,15 @@ void hb_scan( hb_handle_t * h, hb_list_t * paths, int title_index,
     free((char*)h->title_set.path);
     h->title_set.path = NULL;
 
+    /* Print operating system info here so that it's in all scan and encode logs */
+    const char *os_name    = hb_get_system_name();
+    const char *os_version = hb_get_system_version();
+    const char *os_build   = hb_get_system_build();
+    if (os_name != NULL && os_version != NULL && os_build != NULL)
+    {
+        hb_log("OS: %s %s (%s)", os_name, os_version, os_build);
+    }
+
     /* Print CPU info here so that it's in all scan and encode logs */
     const char *cpu_name = hb_get_cpu_name();
     const char *cpu_type = hb_get_cpu_platform_name();
@@ -441,7 +455,7 @@ void hb_scan( hb_handle_t * h, hb_list_t * paths, int title_index,
     hb_log(" - logical processor count: %d", hb_get_cpu_count());
 
 #if HB_PROJECT_FEATURE_QSV
-    if (!is_hardware_disabled())
+    if (!hb_is_hardware_disabled())
     {
         /* Print QSV info here so that it's in all scan and encode logs */
         hb_qsv_info_print();
@@ -483,22 +497,36 @@ hb_title_set_t * hb_get_title_set( hb_handle_t * h )
     return &h->title_set;
 }
 
+hb_list_t * hb_get_title_coverarts( hb_handle_t * h, int title )
+{
+    hb_title_t * sourceTitle = hb_list_item(h->title_set.list_title, title);
+    if (sourceTitle) 
+    {
+        hb_list_t * coverart = sourceTitle->metadata->list_coverart;
+        return coverart;
+    }
+    
+    hb_list_t * emptyList = hb_list_init();
+    return emptyList;
+}
+
+#define HB_PLANES_MAX   3
+#define HB_FORMAT_CHARS 4
+
 int hb_save_preview( hb_handle_t * h, int title, int preview, hb_buffer_t *buf, int format )
 {
     FILE    * file;
     char    * filename;
     char      reason[80];
-    const int planes_max   = 3;
-    const int format_chars = 4;
-    char      format_string[format_chars];
+    char      format_string[HB_FORMAT_CHARS];
 
     switch (format)
     {
         case HB_PREVIEW_FORMAT_YUV:
-            strncpy(format_string, "yuv", format_chars);
+            strncpy(format_string, "yuv", HB_FORMAT_CHARS);
             break;
         case HB_PREVIEW_FORMAT_JPG:
-            strncpy(format_string, "jpg", format_chars);
+            strncpy(format_string, "jpg", HB_FORMAT_CHARS);
             break;
         default:
             hb_error("hb_save_preview: Unsupported preview format %d", format);
@@ -524,7 +552,7 @@ int hb_save_preview( hb_handle_t * h, int title, int preview, hb_buffer_t *buf, 
     if (format == HB_PREVIEW_FORMAT_YUV)
     {
         int pp, hh;
-        for(pp = 0; pp < planes_max; pp++)
+        for(pp = 0; pp < HB_PLANES_MAX; pp++)
         {
             const uint8_t * data = buf->plane[pp].data;
             const int     stride = buf->plane[pp].stride;
@@ -557,10 +585,10 @@ int hb_save_preview( hb_handle_t * h, int title, int preview, hb_buffer_t *buf, 
         const int       jpeg_quality = 90;
         unsigned long   jpeg_size    = 0;
         unsigned char * jpeg_data    = NULL;
-        int             planes_stride[planes_max];
-        uint8_t       * planes_data[planes_max];
+        int             planes_stride[HB_PLANES_MAX];
+        uint8_t       * planes_data[HB_PLANES_MAX];
         int             pp, compressor_result;
-        for (pp = 0; pp < planes_max; pp++)
+        for (pp = 0; pp < HB_PLANES_MAX; pp++)
         {
             planes_stride[pp] = buf->plane[pp].stride;
             planes_data[pp]   = buf->plane[pp].data;
@@ -611,9 +639,7 @@ hb_buffer_t * hb_read_preview(hb_handle_t * h, hb_title_t *title, int preview, i
     FILE    * file = NULL;
     char    * filename = NULL;
     char      reason[80];
-    const int planes_max   = 3;
-    const int format_chars = 4;
-    char      format_string[format_chars];
+    char      format_string[HB_FORMAT_CHARS];
 
     hb_buffer_t * buf;
     buf = hb_frame_buffer_init(AV_PIX_FMT_YUV420P,
@@ -633,10 +659,10 @@ hb_buffer_t * hb_read_preview(hb_handle_t * h, hb_title_t *title, int preview, i
     switch (format)
     {
         case HB_PREVIEW_FORMAT_YUV:
-            strncpy(format_string, "yuv", format_chars);
+            strncpy(format_string, "yuv", HB_FORMAT_CHARS);
             break;
         case HB_PREVIEW_FORMAT_JPG:
-            strncpy(format_string, "jpg", format_chars);
+            strncpy(format_string, "jpg", HB_FORMAT_CHARS);
             break;
         default:
             hb_error("hb_read_preview: Unsupported preview format %d", format);
@@ -662,7 +688,7 @@ hb_buffer_t * hb_read_preview(hb_handle_t * h, hb_title_t *title, int preview, i
     if (format == HB_PREVIEW_FORMAT_YUV)
     {
         int pp, hh;
-        for (pp = 0; pp < planes_max; pp++)
+        for (pp = 0; pp < HB_PLANES_MAX; pp++)
         {
             uint8_t       * data = buf->plane[pp].data;
             const int     stride = buf->plane[pp].stride;
@@ -713,10 +739,10 @@ hb_buffer_t * hb_read_preview(hb_handle_t * h, hb_title_t *title, int preview, i
         }
 
         tjhandle   jpeg_decompressor = tjInitDecompress();
-        int        planes_stride[planes_max];
-        uint8_t  * planes_data[planes_max];
+        int        planes_stride[HB_PLANES_MAX];
+        uint8_t  * planes_data[HB_PLANES_MAX];
         int        pp, decompressor_result;
-        for (pp = 0; pp < planes_max; pp++)
+        for (pp = 0; pp < HB_PLANES_MAX; pp++)
         {
             planes_stride[pp] = buf->plane[pp].stride;
             planes_data[pp]   = buf->plane[pp].data;
@@ -771,8 +797,8 @@ static void process_filter(hb_filter_object_t * filter)
 }
 
 // Get preview and apply applicable filters
-hb_image_t * hb_get_preview3(hb_handle_t * h, int picture,
-                             hb_dict_t * job_dict)
+hb_image_t * hb_get_preview(hb_handle_t * h, hb_dict_t * job_dict,
+                             int picture, int rescale, int pix_fmt)
 {
     hb_job_t    * job;
     hb_title_t  * title = NULL;
@@ -880,50 +906,55 @@ hb_image_t * hb_get_preview3(hb_handle_t * h, int picture,
     job->cfr = init.cfr;
     job->grayscale = init.grayscale;
 
-    // Add "cropscale"
-    // Adjusts for pixel aspect, performs any requested
-    // post-scaling and sets required pix_fmt AV_PIX_FMT_RGB32
-    //
-    // This will scale the result at the end of the pipeline.
-    // I.e. padding will be scaled
-    hb_rational_t par = job->par;
-
-    int scaled_width  = init.geometry.width;
-    int scaled_height = init.geometry.height;
-
-    filter = hb_filter_init(HB_FILTER_CROP_SCALE);
-    filter->settings = hb_dict_init();
-    if (par.num >= par.den)
+    if (rescale)
     {
-        scaled_width = scaled_width * par.num / par.den;
+        // Add "cropscale"
+        // Adjusts for pixel aspect, performs any requested post-scaling
+        //
+        // This will scale the result at the end of the pipeline.
+        // I.e. padding will be scaled
+        hb_rational_t par = job->par;
+
+        int scaled_width  = init.geometry.width;
+        int scaled_height = init.geometry.height;
+
+        filter = hb_filter_init(HB_FILTER_CROP_SCALE);
+        filter->settings = hb_dict_init();
+        if (par.num >= par.den)
+        {
+            scaled_width = scaled_width * par.num / par.den;
+        }
+        else
+        {
+            scaled_height = scaled_height * par.den / par.num;
+        }
+        hb_dict_set_int(filter->settings, "width", scaled_width);
+        hb_dict_set_int(filter->settings, "height", scaled_height);
+        hb_list_add(job->list_filter, filter);
+
+        if (filter->init != NULL && filter->init(filter, &init))
+        {
+            hb_error("hb_get_preview3: Failure to initialize filter '%s'",
+                     filter->name);
+            hb_list_rem(list_filter, filter);
+            hb_filter_close(&filter);
+        }
     }
-    else
-    {
-        scaled_height = scaled_height * par.den / par.num;
-    }
-    hb_dict_set_int(filter->settings, "width", scaled_width);
-    hb_dict_set_int(filter->settings, "height", scaled_height);
-    hb_list_add(job->list_filter, filter);
 
-    if (filter->init != NULL && filter->init(filter, &init))
+    if (pix_fmt != AV_PIX_FMT_NONE)
     {
-        hb_error("hb_get_preview3: Failure to initialize filter '%s'",
-                 filter->name);
-        hb_list_rem(list_filter, filter);
-        hb_filter_close(&filter);
-    }
+        filter = hb_filter_init(HB_FILTER_FORMAT);
+        filter->settings = hb_dict_init();
+        hb_dict_set_string(filter->settings, "format", av_get_pix_fmt_name(pix_fmt));
+        hb_list_add(job->list_filter, filter);
 
-    filter = hb_filter_init(HB_FILTER_FORMAT);
-    filter->settings = hb_dict_init();
-    hb_dict_set_string(filter->settings, "format", av_get_pix_fmt_name(AV_PIX_FMT_RGB32));
-    hb_list_add(job->list_filter, filter);
-
-    if (filter->init != NULL && filter->init(filter, &init))
-    {
-        hb_error("hb_get_preview3: Failure to initialize filter '%s'",
-                 filter->name);
-        hb_list_rem(list_filter, filter);
-        hb_filter_close(&filter);
+        if (filter->init != NULL && filter->init(filter, &init))
+        {
+            hb_error("hb_get_preview3: Failure to initialize filter '%s'",
+                     filter->name);
+            hb_list_rem(list_filter, filter);
+            hb_filter_close(&filter);
+        }
     }
 
     hb_avfilter_combine(list_filter);
@@ -1023,11 +1054,17 @@ fail:
             height = geo->height;
         }
 
-        image = hb_image_init(AV_PIX_FMT_RGB32, width, height);
+        image = hb_image_init(pix_fmt, width, height);
     }
     hb_job_close(&job);
 
     return image;
+}
+
+hb_image_t * hb_get_preview3(hb_handle_t * h, int picture,
+                             hb_dict_t * job_dict)
+{
+    return hb_get_preview(h, job_dict, picture, 1, AV_PIX_FMT_RGB32);
 }
 
  /**
@@ -1764,6 +1801,10 @@ static void hb_add_internal( hb_handle_t * h, hb_job_t * job, hb_list_t *list_pa
     job_copy->list_attachment = NULL;
     job_copy->metadata        = NULL;
 
+#if HB_PROJECT_FEATURE_QSV
+    job_copy->qsv_ctx = hb_qsv_context_dup(job->qsv_ctx);
+#endif
+
     /* If we're doing Foreign Audio Search, copy all subtitles matching the
      * first audio track language we find in the audio list.
      *
@@ -2123,6 +2164,7 @@ int hb_global_init()
     }
 
     /* HB work objects */
+    hb_register(&hb_workpass);
     hb_register(&hb_muxer);
     hb_register(&hb_reader);
     hb_register(&hb_sync_video);
@@ -2132,9 +2174,11 @@ int hb_global_init()
     hb_register(&hb_decavcodeca);
     hb_register(&hb_declpcm);
     hb_register(&hb_decavsub);
+    hb_register(&hb_encavsub);
     hb_register(&hb_decsrtsub);
     hb_register(&hb_decssasub);
     hb_register(&hb_dectx3gsub);
+    hb_register(&hb_enctx3gsub);
     hb_register(&hb_encavcodec);
     hb_register(&hb_encavcodeca);
 #ifdef __APPLE__
@@ -2149,12 +2193,6 @@ int hb_global_init()
     hb_register(&hb_encx265);
 #endif
     hb_register(&hb_encsvtav1);
-#if HB_PROJECT_FEATURE_QSV
-    if (!disable_hardware)
-    {
-        hb_register(&hb_encqsv);
-    }
-#endif
 
     hb_x264_global_init();
     hb_common_global_init(disable_hardware);
@@ -2307,12 +2345,16 @@ static void redirect_thread_func(void * _data)
 #endif
     setvbuf(stderr, NULL, _IONBF, 0);
 
-    FILE * log_f = fdopen(pfd[0], "rb");
+    FILE *log_f = fdopen(pfd[0], "rb");
 
-    char line_buffer[500];
-    while(fgets(line_buffer, 500, log_f) != NULL)
+    if (log_f != NULL)
     {
-        hb_log_callback(line_buffer);
+        char line_buffer[500];
+        while(fgets(line_buffer, 500, log_f) != NULL)
+        {
+            hb_log_callback(line_buffer);
+        }
+        fclose(log_f);
     }
 }
 
@@ -2377,7 +2419,7 @@ hb_interjob_t * hb_interjob_get( hb_handle_t * h )
     return h->interjob;
 }
 
-int is_hardware_disabled(void)
+int hb_is_hardware_disabled(void)
 {
     return disable_hardware;
 }

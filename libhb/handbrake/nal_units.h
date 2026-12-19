@@ -1,6 +1,6 @@
 /* nal_units.h
  *
- * Copyright (c) 2003-2024 HandBrake Team
+ * Copyright (c) 2003-2026 HandBrake Team
  * This file is part of the HandBrake source code.
  * Homepage: <http://handbrake.fr/>.
  * It may be used under the terms of the GNU General Public License v2.
@@ -133,6 +133,10 @@ typedef struct hb_sei_s
     hb_sei_type_t  type;
     size_t         payload_size;
     const uint8_t *payload;
+
+    // Internal fields
+    size_t  nalu_size;
+    uint8_t written;
 } hb_sei_t;
 
 /*
@@ -141,7 +145,7 @@ typedef struct hb_sei_s
  */
 hb_buffer_t * hb_isomp4_hevc_nal_bitstream_insert_payloads(const uint8_t *data,
                                                            const size_t size,
-                                                           const hb_sei_t *sei,
+                                                                 hb_sei_t *sei,
                                                            const size_t sei_count,
                                                            const hb_nal_t *nals,
                                                            const size_t nal_count,

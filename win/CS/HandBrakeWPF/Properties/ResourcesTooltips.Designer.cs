@@ -71,7 +71,7 @@ namespace HandBrakeWPF.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to Target a specific quality level for audio.
-        ///1 is lowest quality and 5 is highest quality.
+        ///Higher values mean higher quality.
         ///
         ///Bitrate will vary source to source..
         /// </summary>
@@ -428,7 +428,7 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Optimize for progressive download. After encoding, data is reorganized and rewritten to allow immediate playback over a network, without needing to download the entire file..
+        ///   Looks up a localized string similar to Optimize MP4 for progressive download. After encoding, data is reorganized and rewritten to allow immediate playback over a network, without needing to download the entire file..
         /// </summary>
         public static string MainView_Optimise {
             get {
@@ -527,6 +527,15 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dash (-), Period (.) and Comma (,).
+        /// </summary>
+        public static string Options_RemovePunctuation {
+            get {
+                return ResourceManager.GetString("Options_RemovePunctuation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to When enabled the auto name system will always use the default path. 
         ///When disabled, it will use the path in the destination box on the main window if populated, otherwise it will use the default path..
         /// </summary>
@@ -603,13 +612,22 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to If not enabled, scaled dimensions will be limited to source dimensions..
+        /// </summary>
+        public static string PictureSettingsView_AllowUpscaling {
+            get {
+                return ResourceManager.GetString("PictureSettingsView_AllowUpscaling", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Anamorphic allows arbitrary storage dimensions while preserving the original aspect during playback.
         ///
         ///None disables anamorphic. Video storage dimensions and display dimensions will be identical. Only useful for compatibility with certain legacy devices.
         ///
         ///Automatic maximizes storage resolution while preserving the original display aspect ratio. Recommended.
         ///
-        ///Loose is similar to Auto, but attempts to preserve the storage aspect ratio. This can result in a slight storage resolution loss compared to Auto. [rest of string was truncated]&quot;;.
+        ///Custom allows manually setting all parameters. Useful for correcting an incorrect source display aspect and for professionals needing advanced con [rest of string was truncated]&quot;;.
         /// </summary>
         public static string PictureSettingsView_Anamorphic {
             get {
@@ -623,6 +641,15 @@ namespace HandBrakeWPF.Properties {
         public static string PictureSettingsView_AutoCrop {
             get {
                 return ResourceManager.GetString("PictureSettingsView_AutoCrop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changing the displays size will stretch the video.
+        /// </summary>
+        public static string PictureSettingsView_AutomaticKeepAR {
+            get {
+                return ResourceManager.GetString("PictureSettingsView_AutomaticKeepAR", resourceCulture);
             }
         }
         
@@ -699,6 +726,15 @@ namespace HandBrakeWPF.Properties {
         public static string PictureSettingsView_Modulus {
             get {
                 return ResourceManager.GetString("PictureSettingsView_Modulus", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use highest resolution permitted by above settings.
+        /// </summary>
+        public static string PictureSettingsView_OptimalSize {
+            get {
+                return ResourceManager.GetString("PictureSettingsView_OptimalSize", resourceCulture);
             }
         }
         
@@ -806,6 +842,15 @@ namespace HandBrakeWPF.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Color Range. Determines the values of the reference black and white. Set to limited to maximize compatibility..
+        /// </summary>
+        public static string Video_ColourRange {
+            get {
+                return ResourceManager.GetString("Video_ColourRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enables constant framerate output..
         /// </summary>
         public static string Video_ConstantFramerate {
@@ -908,7 +953,10 @@ namespace HandBrakeWPF.Properties {
         ///This establishes your default encoder settings.
         ///Tunes, profiles, levels and advanced option string will be applied to this.
         ///You should generally set this option to the slowest you can bear since slower
-        ///settings will result in better quality or smaller files..
+        ///settings will result in better quality or smaller files.
+        ///
+        ///Adjust the slider to the right to increase compression efficiency at the expense of encoding speed,
+        ///or to the left to increase encoding speed at the expense o [rest of string was truncated]&quot;;.
         /// </summary>
         public static string Video_Presets {
             get {
@@ -954,15 +1002,6 @@ namespace HandBrakeWPF.Properties {
             }
         }
         
-		/// <summary>
-        ///   Looks up a localized string similar to Remove common punctuation
-        /// </summary>
-        public static string Options_RemovePunctuation {
-            get {
-                return ResourceManager.GetString("Options_RemovePunctuation", resourceCulture);
-            }
-        }
-		
         /// <summary>
         ///   Looks up a localized string similar to Enables variable framerate output.
         ///

@@ -29,6 +29,8 @@ namespace HandBrakeWPF.Instance
         internal bool serverStarted;
         internal Process workerProcess;
 
+        private bool hasRetried = false;
+
         public RemoteBase(ILog logService, IUserSettingService userSettingService, IPortService portService)
         {
             this.logService = logService;
@@ -59,12 +61,13 @@ namespace HandBrakeWPF.Instance
             get
             {
                 throw new NotImplementedException("This method is not implemented yet");
-                return 0;
             }
         }
 
         public void Initialize(int verbosityLvl, bool noHardwareMode)
         {
+            // Input Params are handled on the Start API calls, not when the process is started.
+
             try
             {
                 if (this.workerProcess == null || this.workerProcess.HasExited)
@@ -79,14 +82,17 @@ namespace HandBrakeWPF.Instance
                         StartInfo =
                                         {
                                             FileName = "HandBrake.Worker.exe",
-                                            Arguments =
-                                                string.Format(" --port={0} --token={1} --pid={2}", port, this.base64Token, Process.GetCurrentProcess().Id),
                                             UseShellExecute = false,
                                             RedirectStandardOutput = true,
                                             RedirectStandardError = true,
-                                            CreateNoWindow = true
+                                            CreateNoWindow = true,
                                         }
                     };
+
+                    workerProcess.StartInfo.EnvironmentVariables["HB_PORT"] = port.ToString();
+                    workerProcess.StartInfo.EnvironmentVariables["HB_TOKEN"] = this.base64Token;
+                    workerProcess.StartInfo.EnvironmentVariables["HB_PID"] = Process.GetCurrentProcess().Id.ToString();
+
                     workerProcess.Exited += this.WorkerProcess_Exited;
                     workerProcess.OutputDataReceived += this.WorkerProcess_OutputDataReceived;
                     workerProcess.ErrorDataReceived += this.WorkerProcess_OutputDataReceived;
@@ -221,6 +227,14 @@ namespace HandBrakeWPF.Instance
 
         private void WorkerProcess_Exited(object sender, EventArgs e)
         {
+            if (this.workerProcess != null && this.workerProcess.ExitCode == 2 && !hasRetried)
+            {
+                // Try one more time on a different port.
+                hasRetried = true;
+                this.ServiceLogMessage("Exit Code 2 Detected. Will retry one more time ...");
+                this.Initialize(0, false);
+            }
+
             this.ServiceLogMessage("Worker process exited!");
         }
 

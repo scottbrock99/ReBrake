@@ -193,10 +193,10 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 0211
     <value>Ziur zaude?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>ReBrake</value>
+    <value>HandBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>ReBrake kodetzen ari da dagoeneko.</value>
+    <value>HandBrake kodetzen ari da dagoeneko.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Ilaran helmuga bide bera duten lanak daude. Mesedez, aukeratu beste bide bat lan honetarako.
@@ -365,12 +365,12 @@ Jarraitzen baduzu, erre gabeko azpitituluak galdu egingo dira.</value>
     <value>Ez da balio duen fitxategirik aurkitu.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>ReBrake-ek ezingo du hautatutako fitxategia kodetu, ez baitu kodetzeko tituluak dituen iturri baliozkorik aurkitu. Hau arrazoi hauetako baten ondorioz izan daiteke:
+    <value>HandBrake-ek ezingo du hautatutako fitxategia kodetu, ez baitu kodetzeko tituluak dituen iturri baliozkorik aurkitu. Hau arrazoi hauetako baten ondorioz izan daiteke:
 
 - Fitxategiaren titulu bakoitzaren iraupena "Ezarpenak &gt; Aurreratua" atalean "Tituluen gutxieneko iraupena" aukeraren azpitik dago.
-- Fitxategia ez da baliozko bideo fitxategi bat edo ReBrake-ek onartzen ez duen formatu batean dago.
+- Fitxategia ez da baliozko bideo fitxategi bat edo HandBrake-ek onartzen ez duen formatu batean dago.
 - Baliteke fitxategia irakurtzeko sarbiderik ez izatea edo beste aplikazio batek fitxategia blokeatuta izatea.
-- Iturria kopietatik babestuta egon daiteke edo DRM darama. Kontuan izan ReBrake-ek ezin dituela kopien babesak kendu.
+- Iturria kopietatik babestuta egon daiteke edo DRM darama. Kontuan izan HandBrake-ek ezin dituela kopien babesak kendu.
 
 Aktibitateen erregistroak informazio gehiago izan dezake.</value>
   </data>
@@ -441,11 +441,7 @@ Aktibitateen erregistroak informazio gehiago izan dezake.</value>
     <value>Akats ezezagun bat gertatu da.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>Eguneratze berri bat eskuragarri! Mesedez, begiratu webgunea bertsioari buruzko informazioa ikusteko.</value>
-  </data>
-  <data name="OptionsViewModel_64bitAvailable" xml:space="preserve">
-    <value>Zure sistemak HandBrake-ren 64 biteko bertsioa onartzen du! Honek errendimendu hobekuntzak eskaintzen ditu 32 biteko bertsioaren aldean.
-Mesedez, jo ezazu gure webgunera bertsioei buruz informatzeko.</value>
+    <value>HandBrake {0} is now Available! Please check the website for release notes.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>Une honetan ez dago eguneratze berririk.</value>
@@ -694,7 +690,7 @@ Jarraitu nahi duzu?</value>
     <value>Baliteke fitxategia hondatuta egotea edo HandBrake-ren bertsio zaharrago bateraezin batekoa izatea</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>ReBrake fitxategi bat kodetzen ari da dagoeneko.</value>
+    <value>HandBrake fitxategi bat kodetzen ari da dagoeneko.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Mesedez, gelditu uneko kodetzea. Arazoak jarraitzen badu, mesedez berrabiarazi HandBrake.</value>
@@ -1036,7 +1032,7 @@ Aholkua: fitxategiak gainidazteko portaera hobespenetatik kontrola daiteke.</val
     <value>Aurrebista</value>
   </data>
   <data name="MainView_ProgressStatusWithTask" xml:space="preserve">
-    <value>Kodetzen: {0}, %{1:00.00}, Geratzen den denbora: {2}, {3}</value>
+    <value>{0}, {1:00.00}%, Time Remaining: {2}</value>
   </data>
   <data name="MainView_Range" xml:space="preserve">
     <value>Sorta:</value>
@@ -1141,7 +1137,7 @@ Aholkua: fitxategiak gainidazteko portaera hobespenetatik kontrola daiteke.</val
     <value>Garbitu 7 egun baino zaharragoak diren erregistro-fitxategiak</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>ReBrake-ri buruz</value>
+    <value>HandBrake-ri buruz</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Aurreratua</value>
@@ -1439,7 +1435,7 @@ VLC eta MPC-HC onartzen dira. Beste errepdroduktore batzuek ere egin dezakete, b
     <value>Irudiaren ezarpenak:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>ReBrake itxi</value>
+    <value>HandBrake itxi</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Saiatu berriro lan guztiak</value>
@@ -1642,6 +1638,9 @@ VLC eta MPC-HC onartzen dira. Beste errepdroduktore batzuek ere egin dezakete, b
   <data name="VideoView_Codec" xml:space="preserve">
     <value>Bideo-kodetzailea:</value>
   </data>
+  <data name="VideoView_ColourRange" xml:space="preserve">
+    <value>Color Range:</value>
+  </data>
   <data name="VideoView_ConstantFramerate" xml:space="preserve">
     <value>Fotograma tasa konstantea</value>
   </data>
@@ -1694,7 +1693,7 @@ VLC eta MPC-HC onartzen dira. Beste errepdroduktore batzuek ere egin dezakete, b
     <value>Erabili sistemaren hizkuntza</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>ReBrake-ri buruz</value>
+    <value>HandBrake-ri buruz</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Edo arrastatu hona fitxategi, fitxategi-multzo edo karpeta bat ...</value>
@@ -2132,7 +2131,7 @@ Onartzen denean, erabiltzaile aurrezarpenak inportatuko dira.</value>
     <value>Bertsio berri bat dago eskuragarri!</value>
   </data>
   <data name="About_Copyright" xml:space="preserve">
-    <value>Copyright (C) 2003-2024 The HandBrake Team</value>
+    <value>Copyright (C) 2003-2026 The HandBrake Team</value>
   </data>
   <data name="Options_LowBatteryLevel" xml:space="preserve">
     <value>Bateria maila baxua:</value>
@@ -2200,16 +2199,16 @@ Mesedez, aukeratu beste aurrezarpen bat.</value>
     <value>Pertsonalizatua (mugarik ez)</value>
   </data>
   <data name="PaddingMode_Fill" xml:space="preserve">
-    <value>Bete (ingurua)</value>
+    <value>Width &amp; Height</value>
   </data>
   <data name="PaddingMode_Height" xml:space="preserve">
-    <value>Altuera (Pillarbox)</value>
+    <value>Height (Letterbox)</value>
   </data>
   <data name="PaddingMode_None" xml:space="preserve">
     <value>Bat ere ez</value>
   </data>
   <data name="PaddingMode_Width" xml:space="preserve">
-    <value>Zabalera (Letterbox)</value>
+    <value>Width (Pillarbox)</value>
   </data>
   <data name="PictureSettingsView_Padding" xml:space="preserve">
     <value>Bete:</value>
@@ -2264,9 +2263,6 @@ Mesedez, aukeratu beste aurrezarpen bat.</value>
   </data>
   <data name="PictureSettingsResLimitModes_none" xml:space="preserve">
     <value>Bat ere ez</value>
-  </data>
-  <data name="PresetManger_Title" xml:space="preserve">
-    <value>Aurrezarpenak kudeatu</value>
   </data>
   <data name="ManagePresetView_DeleteBuiltIn" xml:space="preserve">
     <value>Ezabatu berezko aurrezarpenak</value>
@@ -2454,9 +2450,8 @@ Zure aukera edonoiz alda dezakezu hemen: Ezarpenak -&gt; Orokorra -&gt; Bilatu e
     <value>Eguneratzeak bilatu?</value>
   </data>
   <data name="OptionsViewModel_UpdateNotice" xml:space="preserve">
-    <value>Eguneratu aurretik:
-- Ziurtatu ez dagoela kodetzerik zain ilaran.
-- Egin babeskopiak edo ohar bat sortu dituzun aurrezarpen pertsonalizatuekin, hauek agian ez direlako bertsio berriekin guztiz bateragarriak izango.</value>
+    <value>- Make sure there are no pending encodes in the queue. 
+- Backup or make a note of any custom presets you have created as they may not be fully compatible with newer versions.</value>
   </data>
   <data name="Preset_Default" xml:space="preserve">
     <value>(Lehenetsia)</value>
@@ -2541,10 +2536,10 @@ Zure aukera edonoiz alda dezakezu hemen: Ezarpenak -&gt; Orokorra -&gt; Bilatu e
 Uneko bertsioko ilara fitxategiak soilik onartzen dira.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>ReBrake-ek kodetzea bukatu du!</value>
+    <value>HandBrake-ek kodetzea bukatu du!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>ReBrake-ek ilara bukatu du!</value>
+    <value>HandBrake-ek ilara bukatu du!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Honek desgaitu egingo du ataza-barrako jakinarazpenen aukerak ikustea 'Bukatzean' leihoan. Birgaitu eginbide hau berriro aktibatu nahi baduzu.</value>
@@ -2610,7 +2605,7 @@ Uneko bertsioko ilara fitxategiak soilik onartzen dira.</value>
     <value>Onartzen den kasuetan, kodetze bakarra bizkortzeko hainbat multimedia-motor erabiltzea hobesten du. Desgaitu karga orekatzeko aldi bereko hainbat kodetze multimedia-motorretan.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Ireki ReBrake</value>
+    <value>Ireki HandBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Hardwarearen kodetze euskarria desgaitu egin da, abiarazte arazoren batengatik izan daiteke.
@@ -2620,13 +2615,13 @@ Uneko bertsioko ilara fitxategiak soilik onartzen dira.</value>
 Hardwarearen kodetze euskarria berriro gaitu daiteke ezarpenetan.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>ReBrake ezin izan da abiatu.</value>
+    <value>HandBrake ezin izan da abiatu.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Berrezarri modu segurua</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Mesedez, berrabiarazi ReBrake.</value>
+    <value>Mesedez, berrabiarazi HandBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Esportatu ilararen estatistika datuak (csv)</value>
@@ -2838,7 +2833,7 @@ Aldibereko kode anitz onartzeko, aktibatu "Prozesuaren isolamendua" Tresnak menu
     <value>Start Later</value>
   </data>
   <data name="QueueView_QueueStartTime" xml:space="preserve">
-    <value>Queue Start Time:</value>
+    <value>Queue will automatically start at:</value>
   </data>
   <data name="QueueView_EncodeShutdown" xml:space="preserve">
     <value>Shutting Down Encode ...</value>
@@ -2914,5 +2909,133 @@ Aldibereko kode anitz onartzeko, aktibatu "Prozesuaren isolamendua" Tresnak menu
   </data>
   <data name="Options_MaxTitleScanDuration" xml:space="preserve">
     <value>Maximum DVD and Blu-ray title duration in seconds. Longer titles will be skipped:</value>
+  </data>
+  <data name="DefaultRangeMode_Chapters" xml:space="preserve">
+    <value>Kapituluak</value>
+  </data>
+  <data name="DefaultRangeMode_Seconds" xml:space="preserve">
+    <value>Segunduak</value>
+  </data>
+  <data name="DefaultRangeMode_Frames" xml:space="preserve">
+    <value>Fotogramak</value>
+  </data>
+  <data name="Options_RangeModeSelection" xml:space="preserve">
+    <value>Default Range Mode for Titles:</value>
+  </data>
+  <data name="WhenDone_CustomAction" xml:space="preserve">
+    <value>Custom Action</value>
+  </data>
+  <data name="OptionsView_CustomActionConfig" xml:space="preserve">
+    <value>'Custom Action' Configuration:</value>
+  </data>
+  <data name="MainView_OpenAutonamePreferences" xml:space="preserve">
+    <value>Open Autoname Preferences</value>
+  </data>
+  <data name="Options_RunAction" xml:space="preserve">
+    <value>Run Script / Executable: </value>
+  </data>
+  <data name="OptionsViewModel_PortableMode" xml:space="preserve">
+    <value>HandBrake is currently configured in portable mode. To update a portable install, please download the latest update from the website.</value>
+  </data>
+  <data name="MetaData_Add" xml:space="preserve">
+    <value>Add Row</value>
+  </data>
+  <data name="MainView_DebugMenu" xml:space="preserve">
+    <value>Debug Menu</value>
+  </data>
+  <data name="MainView_DebugExportData" xml:space="preserve">
+    <value>Export debug file (JSON)</value>
+  </data>
+  <data name="MainView_DebugImportData" xml:space="preserve">
+    <value>Import debug file (JSON)</value>
+  </data>
+  <data name="MainView_DebugQualitySweep" xml:space="preserve">
+    <value>Add to Queue - Quality Sweep</value>
+  </data>
+  <data name="LogView_ChooseLogFile" xml:space="preserve">
+    <value>Choose log file :</value>
+  </data>
+  <data name="LogView_AutoScrolling" xml:space="preserve">
+    <value>Auto Scroll</value>
+  </data>
+  <data name="LogLevel_Minimised" xml:space="preserve">
+    <value>Minimised</value>
+  </data>
+  <data name="LogLevel_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="LogLevel_Extended" xml:space="preserve">
+    <value>Extended</value>
+  </data>
+  <data name="QueueView_CancelDelayStart" xml:space="preserve">
+    <value>Cancel Delay</value>
+  </data>
+  <data name="QueueView_StartQueueNow" xml:space="preserve">
+    <value>Start Queue (Immediately)</value>
+  </data>
+  <data name="AudioTrackNaming_None" xml:space="preserve">
+    <value>Bat ere ez</value>
+  </data>
+  <data name="AudioTrackNaming_Unnamed" xml:space="preserve">
+    <value>Unnamed Only</value>
+  </data>
+  <data name="AudioTrackNaming_All" xml:space="preserve">
+    <value>All Tracks</value>
+  </data>
+  <data name="AudioDefaultsView_NamingBehaviour" xml:space="preserve">
+    <value>Track Naming Behaviour:</value>
+  </data>
+  <data name="AudioDefaultsView_AutoNaming" xml:space="preserve">
+    <value>Autonaming:</value>
+  </data>
+  <data name="AudioDefaultsView_PassthruTrackNames" xml:space="preserve">
+    <value>Passthru Track Names</value>
+  </data>
+  <data name="SubtitlesDefaultsView_PassthruTrackName" xml:space="preserve">
+    <value>Passthru Track Names</value>
+  </data>
+  <data name="VideoColourRange_SameAsSource" xml:space="preserve">
+    <value>Fitxategiaren berdina</value>
+  </data>
+  <data name="VideoColourRange_Full" xml:space="preserve">
+    <value>Full</value>
+  </data>
+  <data name="VideoColourRange_Limited" xml:space="preserve">
+    <value>Limited</value>
+  </data>
+  <data name="DarkTheme_Modern" xml:space="preserve">
+    <value>Modern</value>
+  </data>
+  <data name="Options_BeforeUpdating" xml:space="preserve">
+    <value>Before Updating</value>
+  </data>
+  <data name="Options_UpdateNotComplete" xml:space="preserve">
+    <value>The update install was cancelled. </value>
+  </data>
+  <data name="AboutView_ReleaseNotes" xml:space="preserve">
+    <value>Release Notes</value>
+  </data>
+  <data name="Options_ReleaseNotesDesc" xml:space="preserve">
+    <value>You can find out about the latest changes to HandBrake at:</value>
+  </data>
+  <data name="PresetUiType_Menu" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="PresetUiType_Overlay" xml:space="preserve">
+    <value>Overlay</value>
+  </data>
+  <data name="OptionsView_PresetUiType" xml:space="preserve">
+    <value>Display toolbar preset popup as:</value>
+  </data>
+  <data name="QueueViewModel_CancelErrorWillBeCleared" xml:space="preserve">
+    <value>The queue currently has jobs which are in a Cancelled or Errored State. These will be cleared when the queue starts.  
+
+Do you wish to proceed?</value>
+  </data>
+  <data name="QueueView_ExportSelected" xml:space="preserve">
+    <value>Export Queue (Selected)</value>
+  </data>
+  <data name="VideoView_SameAsSource" xml:space="preserve">
+    <value>Fitxategiaren berdina</value>
   </data>
 </root>

@@ -195,10 +195,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, EE. UU
     <value>¿Está seguro?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>ReBrake</value>
+    <value>HandBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>ReBrake ya está codificando.</value>
+    <value>HandBrake ya está codificando.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Hay trabajos en la cola con la misma ruta de destino. Elija una ruta diferente para este trabajo.
@@ -369,12 +369,12 @@ Los preajustes de versiones anteriores deben volver a crearse en la versión act
     <value>No se han encontrado fuentes o títulos validos.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>ReBrake no podrá codificar la fuente seleccionada porque no encontró una fuente válida con títulos para codificar. Esto podría deberse a una de las siguientes razones:
+    <value>HandBrake no podrá codificar la fuente seleccionada porque no encontró una fuente válida con títulos para codificar. Esto podría deberse a una de las siguientes razones:
 
 - La duración de cada título de la fuente está por debajo del umbral de la opción "Duración mínima del título" en 'Preferencias &gt; Avanzadas'.
-- El archivo de origen no es un archivo de video válido o está en un formato que ReBrake no soporta.
+- El archivo de origen no es un archivo de video válido o está en un formato que HandBrake no soporta.
 - Es posible que no tenga acceso de lectura al archivo o que otra aplicación tenga bloqueado el archivo.
-- La fuente puede estar protegida contra copia o incluir DRM. Tenga en cuenta que ReBrake no admite la eliminación de protecciones contra copia.
+- La fuente puede estar protegida contra copia o incluir DRM. Tenga en cuenta que HandBrake no admite la eliminación de protecciones contra copia.
 
 El registro de actividad puede tener más información.</value>
   </data>
@@ -445,11 +445,7 @@ El registro de actividad puede tener más información.</value>
     <value>Ha ocurrido un error desconocido.</value>
   </data>
   <data name="OptionsViewModel_NewUpdate" xml:space="preserve">
-    <value>Una nueva actualización está disponible. Por favor visite el sitio web para ver las notas del lanzamiento.</value>
-  </data>
-  <data name="OptionsViewModel_64bitAvailable" xml:space="preserve">
-    <value>Su sistema soporta la versión de 64bits de HandBrake. Esto ofrece mejoras de estabilidad y rendimiento sobre la versión de 32bits.
- Por favor visite el sitio web para ver las notas de lanzamiento.</value>
+    <value>¡HandBrake {0} ya está disponible! Consulta las notas de la versión en el sitio web.</value>
   </data>
   <data name="OptionsViewModel_NoNewUpdates" xml:space="preserve">
     <value>No hay actualizaciones por el momento.</value>
@@ -697,7 +693,7 @@ Puede configurar el nivel en el que aparece esta alerta en las preferencias.
     <value>El archivo puede estar dañado o ser de una versión anterior incompatible de HandBrake </value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>ReBrake ya esta codificando un archivo.</value>
+    <value>HandBrake ya esta codificando un archivo.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Por favor detenga la codificación actual. Si el problema persiste, por favor reinicie HandBrake.</value>
@@ -1039,7 +1035,7 @@ Sugerencia: El comportamiento de sobrescritura de archivos puede controlarse en 
     <value>Previsualizar</value>
   </data>
   <data name="MainView_ProgressStatusWithTask" xml:space="preserve">
-    <value>Codificando: {0}, {1:00.00}%, Tiempo Restante: {2}, {3}</value>
+    <value>{0}, {1:00.00}%, Tiempo restante:{2}</value>
   </data>
   <data name="MainView_Range" xml:space="preserve">
     <value>Rango:</value>
@@ -1144,7 +1140,7 @@ Sugerencia: El comportamiento de sobrescritura de archivos puede controlarse en 
     <value>Borrar archivos de registro de más de 7 días</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Acerca de ReBrake</value>
+    <value>Acerca de HandBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Avanzado</value>
@@ -1442,7 +1438,7 @@ VLC y MPC-HC son soportados. Otros reproductores pueden funcionar, aunque no han
     <value>Opciones de imagen:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Salir de ReBrake</value>
+    <value>Salir de HandBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Reintentar todos los trabajos</value>
@@ -1645,6 +1641,9 @@ VLC y MPC-HC son soportados. Otros reproductores pueden funcionar, aunque no han
   <data name="VideoView_Codec" xml:space="preserve">
     <value>Codificador de vídeo:</value>
   </data>
+  <data name="VideoView_ColourRange" xml:space="preserve">
+    <value>Rango de Color:</value>
+  </data>
   <data name="VideoView_ConstantFramerate" xml:space="preserve">
     <value>Velocidad de fotogramas constante</value>
   </data>
@@ -1697,7 +1696,7 @@ VLC y MPC-HC son soportados. Otros reproductores pueden funcionar, aunque no han
     <value>Usar idioma del sistema</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Acerca de ReBrake</value>
+    <value>Acerca de HandBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>O suelta un archivo, conjunto de archivos o carpeta aquí ...</value>
@@ -2136,7 +2135,7 @@ Cuando se admita, se habrán importado los preajustes de usuario.</value>
     <value>¡Una nueva versión está disponible!</value>
   </data>
   <data name="About_Copyright" xml:space="preserve">
-    <value>Copyright (C) 2003-2024 The HandBrake Team</value>
+    <value>Copyright (C) 2003-2026 The HandBrake Team</value>
   </data>
   <data name="Options_LowBatteryLevel" xml:space="preserve">
     <value>Nivel de batería bajo:</value>
@@ -2204,16 +2203,16 @@ Por favor, elija un preajuste diferente.</value>
     <value>Personalizado (sin límite)</value>
   </data>
   <data name="PaddingMode_Fill" xml:space="preserve">
-    <value>Rellenar (Envolvente)</value>
+    <value>Ancho y Alto</value>
   </data>
   <data name="PaddingMode_Height" xml:space="preserve">
-    <value>Alto (Pillarbox)</value>
+    <value>Alto (Letterbox)</value>
   </data>
   <data name="PaddingMode_None" xml:space="preserve">
     <value>Ninguno</value>
   </data>
   <data name="PaddingMode_Width" xml:space="preserve">
-    <value>Ancho (Letterbox)</value>
+    <value>Ancho (Pillarbox)</value>
   </data>
   <data name="PictureSettingsView_Padding" xml:space="preserve">
     <value>Rellenar:</value>
@@ -2268,9 +2267,6 @@ Por favor, elija un preajuste diferente.</value>
   </data>
   <data name="PictureSettingsResLimitModes_none" xml:space="preserve">
     <value>Ninguno</value>
-  </data>
-  <data name="PresetManger_Title" xml:space="preserve">
-    <value>Administrar preajustes</value>
   </data>
   <data name="ManagePresetView_DeleteBuiltIn" xml:space="preserve">
     <value>Eliminar preajustes integrados</value>
@@ -2458,9 +2454,8 @@ Puede cambiar su elección en cualquier momento modificando las opciones en Pref
     <value>¿Buscar actualizaciones?</value>
   </data>
   <data name="OptionsViewModel_UpdateNotice" xml:space="preserve">
-    <value>Antes de actualizar:
-- Asegúrese de que no hay codificaciones pendientes en la cola. 
-- Haga una copia de seguridad o anote los preajustes personalizados que haya creado, ya que podrían no ser totalmente compatibles con las versiones más recientes.</value>
+    <value>- Asegúrese de que no haya codificaciones pendientes en la cola.  
+- Copia de seguridad o tome una nota de los preajustes personalizados que haya creado, ya que pueden no ser totalmente compatibles con versiones más nuevas.</value>
   </data>
   <data name="Preset_Default" xml:space="preserve">
     <value>(Por defecto)</value>
@@ -2545,10 +2540,10 @@ Puede cambiar su elección en cualquier momento modificando las opciones en Pref
 Sólo se admiten archivos de cola de la versión actual.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Tu codificación ReBrake está lista.</value>
+    <value>Tu codificación HandBrake está lista.</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>¡Tu cola ReBrake está lista!</value>
+    <value>¡Tu cola HandBrake está lista!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Esto también desactivará las opciones de mostrar notificaciones de la barra de tareas de Windows en la pestaña «Al terminar». Vuelva a habilitarlas si desea volver a activar esta función.</value>
@@ -2614,7 +2609,7 @@ Sólo se admiten archivos de cola de la versión actual.</value>
     <value>Prefiere el uso de varios motores de medios para acelerar una sola codificación cuando sea posible. Desactivar para permitir el equilibrio de carga de múltiples codificaciones paralelas entre motores de medios.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Abrir ReBrake</value>
+    <value>Abrir HandBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>El soporte de codificación de hardware ha sido desactivado ya que es una causa común de problemas de arranque.
@@ -2624,13 +2619,13 @@ Sólo se admiten archivos de cola de la versión actual.</value>
 La codificación por hardware se puede volver a activar en las preferencias.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>ReBrake no ha podido arrancar.</value>
+    <value>HandBrake no ha podido arrancar.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Reiniciar Modo Seguro</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Por favor, reinicie ReBrake.</value>
+    <value>Por favor, reinicie HandBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Exportar datos estadísticos de colas (csv)</value>
@@ -2842,7 +2837,7 @@ Para permitir múltiples codificaciones simultáneas, active «Aislamiento de Pr
     <value>Empezar más tarde</value>
   </data>
   <data name="QueueView_QueueStartTime" xml:space="preserve">
-    <value>Hora de inicio de la cola:</value>
+    <value>La cola comenzará automáticamente en:</value>
   </data>
   <data name="QueueView_EncodeShutdown" xml:space="preserve">
     <value>Apagando Encode ...</value>
@@ -2918,5 +2913,133 @@ Para permitir múltiples codificaciones simultáneas, active «Aislamiento de Pr
   </data>
   <data name="Options_MaxTitleScanDuration" xml:space="preserve">
     <value>Duración máxima de los títulos de DVD y Blu-ray en segundos. Los títulos más largos se omitirán:</value>
+  </data>
+  <data name="DefaultRangeMode_Chapters" xml:space="preserve">
+    <value>Capítulos</value>
+  </data>
+  <data name="DefaultRangeMode_Seconds" xml:space="preserve">
+    <value>Segundos</value>
+  </data>
+  <data name="DefaultRangeMode_Frames" xml:space="preserve">
+    <value>Fotogramas</value>
+  </data>
+  <data name="Options_RangeModeSelection" xml:space="preserve">
+    <value>Modo de rango por defecto para Títulos:</value>
+  </data>
+  <data name="WhenDone_CustomAction" xml:space="preserve">
+    <value>Acción Personalizada</value>
+  </data>
+  <data name="OptionsView_CustomActionConfig" xml:space="preserve">
+    <value>Configuración de 'Acción Personalizada':</value>
+  </data>
+  <data name="MainView_OpenAutonamePreferences" xml:space="preserve">
+    <value>Abrir las preferencias de nombre automático</value>
+  </data>
+  <data name="Options_RunAction" xml:space="preserve">
+    <value>Ejecutar Script/Ejecutable:</value>
+  </data>
+  <data name="OptionsViewModel_PortableMode" xml:space="preserve">
+    <value>HandBrake está configurado actualmente en modo portable. Para actualizar una instalación portable, descargue la última actualización del sitio web.</value>
+  </data>
+  <data name="MetaData_Add" xml:space="preserve">
+    <value>Añadir Fila</value>
+  </data>
+  <data name="MainView_DebugMenu" xml:space="preserve">
+    <value>Menú de depuración</value>
+  </data>
+  <data name="MainView_DebugExportData" xml:space="preserve">
+    <value>Exportar archivo de depuración (JSON)</value>
+  </data>
+  <data name="MainView_DebugImportData" xml:space="preserve">
+    <value>Importar archivo de depuración (JSON)</value>
+  </data>
+  <data name="MainView_DebugQualitySweep" xml:space="preserve">
+    <value>Añadir a la cola - Barrido de calidad</value>
+  </data>
+  <data name="LogView_ChooseLogFile" xml:space="preserve">
+    <value>Elegir el archivo de registro:</value>
+  </data>
+  <data name="LogView_AutoScrolling" xml:space="preserve">
+    <value>Desplazamiento automático</value>
+  </data>
+  <data name="LogLevel_Minimised" xml:space="preserve">
+    <value>Minimizado</value>
+  </data>
+  <data name="LogLevel_Standard" xml:space="preserve">
+    <value>Estándar</value>
+  </data>
+  <data name="LogLevel_Extended" xml:space="preserve">
+    <value>Extendido</value>
+  </data>
+  <data name="QueueView_CancelDelayStart" xml:space="preserve">
+    <value>Cancelar retraso</value>
+  </data>
+  <data name="QueueView_StartQueueNow" xml:space="preserve">
+    <value>Iniciar cola (Inmediatamente)</value>
+  </data>
+  <data name="AudioTrackNaming_None" xml:space="preserve">
+    <value>Ninguno</value>
+  </data>
+  <data name="AudioTrackNaming_Unnamed" xml:space="preserve">
+    <value>Solo sin nombre</value>
+  </data>
+  <data name="AudioTrackNaming_All" xml:space="preserve">
+    <value>Todas las Pistas</value>
+  </data>
+  <data name="AudioDefaultsView_NamingBehaviour" xml:space="preserve">
+    <value>Comportamiento de nombre de pista:</value>
+  </data>
+  <data name="AudioDefaultsView_AutoNaming" xml:space="preserve">
+    <value>Nombre automático:</value>
+  </data>
+  <data name="AudioDefaultsView_PassthruTrackNames" xml:space="preserve">
+    <value>Nombres de las pistas de paso</value>
+  </data>
+  <data name="SubtitlesDefaultsView_PassthruTrackName" xml:space="preserve">
+    <value>Nombres de las pistas de paso</value>
+  </data>
+  <data name="VideoColourRange_SameAsSource" xml:space="preserve">
+    <value>Igual al original</value>
+  </data>
+  <data name="VideoColourRange_Full" xml:space="preserve">
+    <value>Completo</value>
+  </data>
+  <data name="VideoColourRange_Limited" xml:space="preserve">
+    <value>Limitado</value>
+  </data>
+  <data name="DarkTheme_Modern" xml:space="preserve">
+    <value>Moderno</value>
+  </data>
+  <data name="Options_BeforeUpdating" xml:space="preserve">
+    <value>Antes de actualizar</value>
+  </data>
+  <data name="Options_UpdateNotComplete" xml:space="preserve">
+    <value>Se canceló la instalación de la actualización.</value>
+  </data>
+  <data name="AboutView_ReleaseNotes" xml:space="preserve">
+    <value>Notas de la versión</value>
+  </data>
+  <data name="Options_ReleaseNotesDesc" xml:space="preserve">
+    <value>Puede obtener información sobre los últimos cambios de HandBrake en:</value>
+  </data>
+  <data name="PresetUiType_Menu" xml:space="preserve">
+    <value>Menú</value>
+  </data>
+  <data name="PresetUiType_Overlay" xml:space="preserve">
+    <value>Cubrir</value>
+  </data>
+  <data name="OptionsView_PresetUiType" xml:space="preserve">
+    <value>Mostrar la ventana emergente predefinida de la barra de herramientas como:</value>
+  </data>
+  <data name="QueueViewModel_CancelErrorWillBeCleared" xml:space="preserve">
+    <value>La cola contiene actualmente trabajos en estado "Cancelado" o "Con Error". Estos se borrarán al iniciar la cola.
+
+¿Desea continuar?</value>
+  </data>
+  <data name="QueueView_ExportSelected" xml:space="preserve">
+    <value>Exportar Cola (Seleccionada)</value>
+  </data>
+  <data name="VideoView_SameAsSource" xml:space="preserve">
+    <value>Igual al original</value>
   </data>
 </root>

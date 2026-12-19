@@ -1,6 +1,6 @@
 /* muxcommon.c
 
-   Copyright (c) 2003-2024 HandBrake Team
+   Copyright (c) 2003-2026 HandBrake Team
    This file is part of the HandBrake source code
    Homepage: <http://handbrake.fr/>.
    It may be used under the terms of the GNU General Public License v2.
@@ -578,6 +578,8 @@ static void muxClose( hb_work_object_t * muxer )
                         frames_total );
             }
         }
+
+        hb_system_backup_set_excluded(job->file, 0);
     }
 
     for (i = 0; i < mux->ntracks; ++i)
@@ -647,6 +649,7 @@ static int muxInit( hb_work_object_t * muxer, hb_job_t * job )
         switch( job->mux )
         {
             case HB_MUX_AV_MP4:
+            case HB_MUX_AV_MOV:
             case HB_MUX_AV_MKV:
             case HB_MUX_AV_WEBM:
                 mux->m = hb_mux_avformat_init( job );
@@ -686,11 +689,12 @@ static int muxInit( hb_work_object_t * muxer, hb_job_t * job )
         if( mux->m )
         {
             mux->m->init( mux->m );
+            hb_system_backup_set_excluded(job->file, 1);
         }
     }
 
     /* Initialize the work objects that will receive fifo data */
-    muxer->fifo_in = job->fifo_mpeg4;
+    muxer->fifo_in = job->fifo_out;
     if (add_mux_track(mux, job->mux_data, 1))
     {
         goto fail;

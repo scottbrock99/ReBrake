@@ -197,6 +197,11 @@
 
                             <ComboBox Grid.Column="2" Margin="5,0,5,0" DisplayMemberPath="DisplayName" HorizontalAlignment="Stretch"
                                       AutomationProperties.Name="{x:Static Properties:Resources.AudioView_Codec}" >
+                                <ComboBox.ItemContainerStyle>
+                                    <Style TargetType="ComboBoxItem">
+                                        <Setter Property="AutomationProperties.Name" Value="{Binding DisplayName}" />
+                                    </Style>
+                                </ComboBox.ItemContainerStyle>
                                 <ComboBox.SelectedItem>
                                     <MultiBinding Converter="{StaticResource audioEncoderConverter}">
                                         <Binding Path="Encoder" />
@@ -235,7 +240,13 @@
                                       ItemsSource="{Binding TrackReference,  Converter={StaticResource audioMixdownListConverter}}"
                                       SelectedItem="{Binding MixDown, Converter={StaticResource audioMixdownConverter}}"
                                       DisplayMemberPath="DisplayName"
-                                      Visibility="{Binding IsPassthru, Converter={StaticResource boolToVisConverter}, ConverterParameter=true}" />
+                                      Visibility="{Binding IsPassthru, Converter={StaticResource boolToVisConverter}, ConverterParameter=true}" >
+                                <ComboBox.ItemContainerStyle>
+                                    <Style TargetType="ComboBoxItem">
+                                        <Setter Property="AutomationProperties.Name" Value="{Binding DisplayName}" />
+                                    </Style>
+                                </ComboBox.ItemContainerStyle>
+                            </ComboBox>
 
                             <ComboBox Margin="5,0,5,0" Grid.Column="5"
                                       AutomationProperties.Name="{x:Static Properties:Resources.AudioView_Samplerate}"
@@ -288,7 +299,7 @@
                         <Grid Grid.Column="1" Grid.Row="1" HorizontalAlignment="Stretch" Visibility="{Binding IsExpandedTrackView, Converter={StaticResource boolToVisConverter}}">
                             <StackPanel Orientation="Horizontal" Margin="22,5,0,5" >
                                 <TextBlock Text="{x:Static Properties:Resources.AudioView_TrackName}" Style="{StaticResource sectionHeader}"  VerticalAlignment="Center" Margin="0,0,5,0" />
-                                <TextBox Text="{Binding TrackName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Width="250" behaviours:TextBoxBehavior.TripleClickSelectAll="True"
+                                <TextBox Text="{Binding TrackName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" MinWidth="250" MaxWidth="761" behaviours:TextBoxBehavior.TripleClickSelectAll="True"
                                          AutomationProperties.Name="{x:Static Properties:Resources.AudioView_AudioTrackName}"/>                                                                
                             </StackPanel>
                         </Grid>

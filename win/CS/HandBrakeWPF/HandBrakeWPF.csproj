@@ -1,26 +1,26 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
-    <PackageId>ReBrake</PackageId>
+    <PackageId>HandBrake</PackageId>
     <Authors>HandBrake Team</Authors>
     <Company>HandBrake Team</Company>
-    <Product>ReBrake</Product>
-    <Copyright>Copyright © 2003-2024 HandBrake Team</Copyright>
-    <Description>ReBrake: HandBrake 1.9.2 with a lossless Remux mode. GPL-licensed.</Description>
+    <Product>HandBrake</Product>
+    <Copyright>Copyright © 2003-2026 HandBrake Team</Copyright>
+    <Description>HandBrake is an open-source, GPL-licensed, multiplatform,video transcoder.</Description>
     <PackageProjectUrl>https://handbrake.fr</PackageProjectUrl>
     <RepositoryUrl>https://github.com/HandBrake/HandBrake</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <AssemblyVersion>1.9.2.0</AssemblyVersion>
-    <Version>1.9.2</Version>
+    <AssemblyVersion>1.11.2.0</AssemblyVersion>
+    <Version>1.11.2</Version>
     <Platforms>AnyCPU</Platforms>
     <PlatformTarget>AnyCPU</PlatformTarget>
-    <ApplicationIcon>rebrake.ico</ApplicationIcon>
+    <ApplicationIcon>handbrakepineapple.ico</ApplicationIcon>
     <StartupObject />
-    <AssemblyName>ReBrake</AssemblyName>
+    <AssemblyName>HandBrake</AssemblyName>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <LangVersion>latest</LangVersion>
@@ -30,10 +30,14 @@
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <OutputPath>bin\Debug</OutputPath>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1605</WarningsAsErrors>
+    <NoWarn>1701;1702;CS0067</NoWarn>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
     <OutputPath>bin\Release</OutputPath>
+    <WarningsAsErrors>$(WarningsAsErrors);NU1605</WarningsAsErrors>
+    <NoWarn>1701;1702;CS0067</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -45,19 +49,21 @@
 
   <ItemGroup>
     <None Remove="handbrakepineapple.ico" />
+    <None Remove="public.4096.key" />
+    <None Remove="Views\Images\close_no_ring.png" />
     <None Remove="Views\Images\Dark\Reorder.png" />
+    <None Remove="Views\Images\EmptyCoverArt.png" />
     <None Remove="Views\Images\error.png" />
     <None Remove="Views\Images\Light\Reorder.png" />
     <None Remove="Views\Images\pause_small.png" />
   </ItemGroup>
 
   <ItemGroup>
-	<PackageReference Include="Autofac" Version="8.1.1" />
-    <PackageReference Include="gong-wpf-dragdrop" Version="3.2.1" />
+	<PackageReference Include="Autofac" Version="9.0.0" />
+    <PackageReference Include="gong-wpf-dragdrop" Version="4.0.0" />
     <PackageReference Include="Microsoft.Toolkit.Uwp.Notifications" Version="7.1.3" />
     <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.135" />
-    <PackageReference Include="System.Drawing.Common" Version="9.0.0" />
-    <PackageReference Include="System.Management" Version="9.0.0" />
+    <PackageReference Include="System.Management" Version="10.0.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -68,10 +74,9 @@
 
   <ItemGroup>
     <Resource Include="handbrakepineapple.ico" />
-    <Resource Include="rebrake.ico" />
-    <Resource Include="Views\Images\Remux.png" />
     <Resource Include="Views\Images\close64.png" />
     <Resource Include="Views\Images\close64_dark.png" />
+    <Resource Include="Views\Images\close_no_ring.png" />
     <Resource Include="Views\Images\Complete.png" />
     <Resource Include="Views\Images\Dark\Activity.png" />
     <Resource Include="Views\Images\Dark\Activity2.png" />
@@ -93,6 +98,7 @@
     <Resource Include="Views\Images\Dark\Source.png" />
     <Resource Include="Views\Images\Disc.png" />
     <Resource Include="Views\Images\disc_small.png" />
+    <Resource Include="Views\Images\EmptyCoverArt.png" />
     <Resource Include="Views\Images\error.png" />
     <Resource Include="Views\Images\ErrorX.png" />
     <Resource Include="Views\Images\information.png" />
@@ -134,6 +140,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="public.4096.key" />
     <EmbeddedResource Include="public.key" />
   </ItemGroup>
 

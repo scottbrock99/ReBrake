@@ -116,7 +116,6 @@ namespace HandBrakeWPF.ViewModels
             IStaticPreviewViewModel staticPreviewViewModel,
             IQueueViewModel queueViewModel,
             IMetaDataViewModel metaDataViewModel,
-            IPresetManagerViewModel presetManagerViewModel,
             INotifyIconService notifyIconService,
             ISystemService systemService,
             ILog logService,
@@ -144,7 +143,6 @@ namespace HandBrakeWPF.ViewModels
             this.SubtitleViewModel = subtitlesViewModel;
             this.ChaptersViewModel = chaptersViewModel;
             this.StaticPreviewViewModel = staticPreviewViewModel;
-            this.PresetManagerViewModel = presetManagerViewModel;
 
             // Setup Properties
             this.WindowTitle = Resources.HandBrake_Title;
@@ -231,8 +229,6 @@ namespace HandBrakeWPF.ViewModels
         public IMetaDataViewModel MetaDataViewModel { get; set; }
 
         public ISummaryViewModel SummaryViewModel { get; set; }
-
-        public IPresetManagerViewModel PresetManagerViewModel { get; set; }
 
         public int SelectedTab { get; set; }
 
@@ -427,7 +423,7 @@ namespace HandBrakeWPF.ViewModels
             }
         }
 
-        public IEnumerable<OutputFormat> OutputFormats => new List<OutputFormat> { OutputFormat.Mp4, OutputFormat.Mkv, OutputFormat.WebM };
+        public IEnumerable<OutputFormat> OutputFormats => new List<OutputFormat> { OutputFormat.Mp4, OutputFormat.Mov, OutputFormat.Mkv, OutputFormat.WebM };
 
         public string Destination
         {
@@ -475,6 +471,9 @@ namespace HandBrakeWPF.ViewModels
                             case ".m4v":
                                 this.SummaryViewModel.SetContainer(OutputFormat.Mp4);
                                 break;
+                            case ".mov":
+                                this.SummaryViewModel.SetContainer(OutputFormat.Mov);
+                                break;
                             case ".webm":
                                 this.SummaryViewModel.SetContainer(OutputFormat.WebM);
                                 break;
@@ -520,7 +519,20 @@ namespace HandBrakeWPF.ViewModels
                                                 ? this.selectedTitle.Chapters.Last().ChapterNumber
                                                 : 1;
 
-                    this.SelectedPointToPoint = PointToPointMode.Chapters;
+                    DefaultRangeMode defaultRangeMode = this.userSettingService.GetUserSetting<DefaultRangeMode>(UserSettingConstants.DefaultRangeMode);
+                    switch (defaultRangeMode)
+                    {
+                        case DefaultRangeMode.Chapters:
+                            this.SelectedPointToPoint = PointToPointMode.Chapters;
+                            break;
+                        case DefaultRangeMode.Frames:
+                            this.SelectedPointToPoint = PointToPointMode.Frames;
+                            break;
+                        case DefaultRangeMode.Seconds:
+                            this.SelectedPointToPoint = PointToPointMode.Seconds;
+                            break;
+                    }
+
                     this.SelectedAngle = 1;
 
                     this.TriggerAutonameChange(ChangedOption.Source);
@@ -543,6 +555,8 @@ namespace HandBrakeWPF.ViewModels
             {
                 this.CurrentTask.Angle = value;
                 this.NotifyOfPropertyChange(() => this.SelectedAngle);
+
+                this.TriggerAutonameChange(ChangedOption.Angle);
             }
         }
 
@@ -835,6 +849,8 @@ namespace HandBrakeWPF.ViewModels
 
         public bool IsPresetDescriptionVisible { get; set; }
 
+        public bool IsMenuStylePresetDisplayed { get; set; }
+
         public bool IsLegacyMenuShown { get; set; }
 
         public string ShowHideMenuText => this.IsLegacyMenuShown ? Resources.MainView_HideClassicMenu : Resources.MainView_ShowClassicMenu;
@@ -916,6 +932,11 @@ namespace HandBrakeWPF.ViewModels
             this.IsLegacyMenuShown = this.userSettingService.GetUserSetting<bool>(UserSettingConstants.IsLegacyMenuShown);
             this.NotifyOfPropertyChange(() => this.IsLegacyMenuShown);
             this.NotifyOfPropertyChange(() => this.ShowHideMenuText);
+
+            // Preset UI
+            PresetUiType uiType = this.userSettingService.GetUserSetting<PresetUiType>(UserSettingConstants.PresetUiType);
+            this.IsMenuStylePresetDisplayed = uiType == PresetUiType.Menu;
+            this.NotifyOfPropertyChange(() => IsMenuStylePresetDisplayed);
         }
 
         public void Shutdown()
@@ -953,6 +974,12 @@ namespace HandBrakeWPF.ViewModels
 
         /* Menu and Toolbar */
 
+        public void OpenAutonamePreferences()
+        {
+            OpenOptionsScreenCommand command = new OpenOptionsScreenCommand();
+            command.Execute(OptionsTab.OutputFiles);
+        }
+
         public void OpenAboutApplication()
         {
             OpenOptionsScreenCommand command = new OpenOptionsScreenCommand();
@@ -976,21 +1003,21 @@ namespace HandBrakeWPF.ViewModels
         }
 
         // ReBrake: quick Light / Dark / System theme switch (Tools > Theme).
-        public bool IsThemeLight => this.CurrentThemeMode == DarkThemeMode.Light;
+        public bool IsThemeLight => this.CurrentThemeMode == AppThemeMode.Light;
 
-        public bool IsThemeDark => this.CurrentThemeMode == DarkThemeMode.Dark;
+        public bool IsThemeDark => this.CurrentThemeMode == AppThemeMode.Dark;
 
-        public bool IsThemeSystem => this.CurrentThemeMode == DarkThemeMode.System;
+        public bool IsThemeSystem => this.CurrentThemeMode == AppThemeMode.System;
 
-        private DarkThemeMode CurrentThemeMode => (DarkThemeMode)this.userSettingService.GetUserSetting<int>(UserSettingConstants.DarkThemeMode);
+        private AppThemeMode CurrentThemeMode => (AppThemeMode)this.userSettingService.GetUserSetting<int>(UserSettingConstants.DarkThemeMode);
 
-        public void SetThemeLight() => this.SwitchTheme(DarkThemeMode.Light);
+        public void SetThemeLight() => this.SwitchTheme(AppThemeMode.Light);
 
-        public void SetThemeDark() => this.SwitchTheme(DarkThemeMode.Dark);
+        public void SetThemeDark() => this.SwitchTheme(AppThemeMode.Dark);
 
-        public void SetThemeSystem() => this.SwitchTheme(DarkThemeMode.System);
+        public void SetThemeSystem() => this.SwitchTheme(AppThemeMode.System);
 
-        private void SwitchTheme(DarkThemeMode mode)
+        private void SwitchTheme(AppThemeMode mode)
         {
             if (mode == this.CurrentThemeMode)
             {
@@ -1045,21 +1072,7 @@ namespace HandBrakeWPF.ViewModels
             }
             else if (this.StaticPreviewViewModel.IsOpen)
             {
-                WindowHelper.ShowWindow<IPresetManagerViewModel, StaticPreviewView>(this.windowManager);
-            }
-        }
-
-        public void OpenPresetWindow()
-        {
-            if (!this.PresetManagerViewModel.IsOpen)
-            {
-                this.PresetManagerViewModel.IsOpen = true;
-                this.PresetManagerViewModel.SetupWindow(this.HandleManagePresetChanges);
-                this.windowManager.ShowWindow<PresetManagerView>(this.PresetManagerViewModel);
-            }
-            else if (this.PresetManagerViewModel.IsOpen)
-            {
-                WindowHelper.ShowWindow<IPresetManagerViewModel, PresetManagerView>(this.windowManager);
+                WindowHelper.ShowWindow<IStaticPreviewViewModel, StaticPreviewView>(this.windowManager);
             }
         }
 
@@ -1508,7 +1521,7 @@ namespace HandBrakeWPF.ViewModels
             if (this.queueProcessor.Count != 0 || this.queueProcessor.IsPaused)
             {
                 this.NotifyOfPropertyChange(() => this.IsEncoding);
-                this.queueProcessor.Start();
+                this.QueueViewModel.StartQueue(); // Provides user checks.
                 return;
             }
 
@@ -1529,7 +1542,8 @@ namespace HandBrakeWPF.ViewModels
                 }
 
                 this.NotifyOfPropertyChange(() => this.IsEncoding);
-                this.queueProcessor.Start();               
+
+                this.QueueViewModel.StartQueue(); // Provides user checks.
             }
             else
             {
@@ -1753,7 +1767,7 @@ namespace HandBrakeWPF.ViewModels
         {
             SaveFileDialog saveFileDialog = new SaveFileDialog
             {
-                Filter = "mp4|*.mp4;*.m4v|mkv|*.mkv|webm|*.webm", 
+                Filter = "mp4|*.mp4;*.m4v|mov|*.mov|mkv|*.mkv|webm|*.webm", 
                 CheckPathExists = true, 
                 AddExtension = true, 
                 DefaultExt = ".mp4",
@@ -1765,12 +1779,14 @@ namespace HandBrakeWPF.ViewModels
 
             string extension = Path.GetExtension(this.CurrentTask.Destination);
 
-            saveFileDialog.FilterIndex = !string.IsNullOrEmpty(this.CurrentTask.Destination)
-                                         && !string.IsNullOrEmpty(extension)
-                                             ? (extension == ".mp4" || extension == ".m4v" ? 1 : 2)
-                                             : (this.CurrentTask.OutputFormat == OutputFormat.Mkv 
-                                                 ? 2 
-                                                 : (this.CurrentTask.OutputFormat == OutputFormat.WebM ? 3 : 0));
+            saveFileDialog.FilterIndex = this.CurrentTask.OutputFormat switch
+            {
+                OutputFormat.Mp4 => 1,
+                OutputFormat.Mov => 2,
+                OutputFormat.Mkv => 3,
+                OutputFormat.WebM => 4,
+                _ => 0
+            };
 
             string mruDir = this.GetMru(Constants.FileSaveMru);
             if (!string.IsNullOrEmpty(mruDir) && Directory.Exists(mruDir))
@@ -1807,6 +1823,9 @@ namespace HandBrakeWPF.ViewModels
                         case ".mp4":
                         case ".m4v":
                             this.SummaryViewModel.SetContainer(OutputFormat.Mp4);
+                            break;
+                        case ".mov":
+                            this.SummaryViewModel.SetContainer(OutputFormat.Mov);
                             break;
                         case ".webm":
                             this.SummaryViewModel.SetContainer(OutputFormat.WebM);
@@ -2388,6 +2407,11 @@ namespace HandBrakeWPF.ViewModels
                 is_execute = true;
             }
 
+            if (autonameFormat.Contains(Constants.Angle))
+            {
+                is_execute = true;
+            }
+
             if (!is_execute && option == ChangedOption.Preset)
             {
                 is_execute = true;
@@ -2679,6 +2703,12 @@ namespace HandBrakeWPF.ViewModels
                     this.NotifyOfPropertyChange(() => this.ShowAddSelectionToQueue);
                     this.NotifyOfPropertyChange(() => this.ShowAddAllMenuName);
                     this.NotifyOfPropertyChange(() => this.ShowAddSelectionMenuName);
+                    break;
+
+                case UserSettingConstants.PresetUiType:
+                    PresetUiType uiType = this.userSettingService.GetUserSetting<PresetUiType>(UserSettingConstants.PresetUiType);
+                    this.IsMenuStylePresetDisplayed = uiType == PresetUiType.Menu;
+                    this.NotifyOfPropertyChange(() => IsMenuStylePresetDisplayed);
                     break;
             }
         }

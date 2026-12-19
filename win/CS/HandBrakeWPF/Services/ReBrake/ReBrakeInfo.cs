@@ -25,7 +25,15 @@ namespace HandBrakeWPF.Services.ReBrake
     {
         public const string Version = "1.1.0";
 
-        public const string BasedOnHandBrake = "1.9.2";
+        /// <summary>HandBrake version this build is based on (HandBrake's own version number in the GUI project).</summary>
+        public static string BasedOnHandBrake
+        {
+            get
+            {
+                Version v = typeof(ReBrakeInfo).Assembly.GetName().Version;
+                return v == null ? "?" : $"{v.Major}.{v.Minor}.{Math.Max(0, v.Build)}";
+            }
+        }
 
         public const string Repository = "scottbrock99/ReBrake";
 
