@@ -849,6 +849,7 @@ namespace HandBrakeWPF.ViewModels
         {
             // Perform an update check if required
             this.updateService.PerformStartupUpdateCheck(this.HandleUpdateCheckResults);
+            this.CheckForReBrakeUpdateOnStartup(); // ReBrake: checks ReBrake's GitHub releases once a day
 
             // Setup the presets.
             this.presetService.Load();
@@ -1086,10 +1087,91 @@ namespace HandBrakeWPF.ViewModels
             }
         }
 
-        public void CheckForUpdates()
+        /// <summary>
+        /// ReBrake: Help > Check for Updates looks at ReBrake's GitHub releases (HandBrake's updater stays off).
+        /// </summary>
+        public async void CheckForUpdates()
         {
-            OpenOptionsScreenCommand command = new OpenOptionsScreenCommand();
-            command.Execute(OptionsTab.Updates);
+            HandBrakeWPF.Services.ReBrake.ReBrakeUpdateResult result = await HandBrakeWPF.Services.ReBrake.ReBrakeUpdateChecker.CheckAsync();
+            HandBrakeWPF.Services.ReBrake.ReBrakeUpdateChecker.RecordCheck(ReBrakeUpdateStateFile, DateTime.UtcNow);
+
+            if (!result.Success)
+            {
+                MessageBox.Show("Couldn't check for updates:\n" + result.Error + "\n\nYou can look for new versions at " + HandBrakeWPF.Services.ReBrake.ReBrakeInfo.ReleasesPage, "ReBrake", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (!result.IsNewer)
+            {
+                MessageBox.Show($"You have the latest version: {HandBrakeWPF.Services.ReBrake.ReBrakeInfo.DisplayVersion}.", "ReBrake", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            if (MessageBox.Show($"ReBrake {result.LatestVersion} is available. You have {HandBrakeWPF.Services.ReBrake.ReBrakeInfo.Version}.\n\nOpen the download page?", "ReBrake update", MessageBoxButton.YesNo, MessageBoxImage.Information) == MessageBoxResult.Yes)
+            {
+                OpenUrl(result.ReleaseUrl);
+            }
+        }
+
+        private static string ReBrakeUpdateStateFile =>
+            System.IO.Path.Combine(HandBrake.App.Core.Utilities.DirectoryUtilities.GetUserStoragePath(HandBrakeVersionHelper.IsNightly()), "rebrake-update.json");
+
+        /// <summary>Quiet once-a-day check at startup; only speaks up when a newer release exists.</summary>
+        private async void CheckForReBrakeUpdateOnStartup()
+        {
+            try
+            {
+                string state = ReBrakeUpdateStateFile;
+                if (!HandBrakeWPF.Services.ReBrake.ReBrakeUpdateChecker.ShouldCheckOnStartup(state, DateTime.UtcNow))
+                {
+                    return;
+                }
+
+                await System.Threading.Tasks.Task.Delay(TimeSpan.FromSeconds(5)); // let the window finish loading
+                HandBrakeWPF.Services.ReBrake.ReBrakeUpdateResult result = await HandBrakeWPF.Services.ReBrake.ReBrakeUpdateChecker.CheckAsync();
+                if (!result.Success)
+                {
+                    return; // offline etc.: try again next start
+                }
+
+                HandBrakeWPF.Services.ReBrake.ReBrakeUpdateChecker.RecordCheck(state, DateTime.UtcNow);
+                if (!result.IsNewer || HandBrakeWPF.Services.ReBrake.ReBrakeUpdateChecker.IsSkipped(state, result.LatestVersion))
+                {
+                    return;
+                }
+
+                MessageBoxResult answer = MessageBox.Show(
+                    $"ReBrake {result.LatestVersion} is available. You have {HandBrakeWPF.Services.ReBrake.ReBrakeInfo.Version}.\n\n" +
+                    "Yes: open the download page\nNo: remind me later\nCancel: skip this version",
+                    "ReBrake update",
+                    MessageBoxButton.YesNoCancel,
+                    MessageBoxImage.Information);
+
+                if (answer == MessageBoxResult.Yes)
+                {
+                    OpenUrl(result.ReleaseUrl);
+                }
+                else if (answer == MessageBoxResult.Cancel)
+                {
+                    HandBrakeWPF.Services.ReBrake.ReBrakeUpdateChecker.Skip(state, result.LatestVersion);
+                }
+            }
+            catch (Exception)
+            {
+                // never let an update check disturb the app
+            }
+        }
+
+        private static void OpenUrl(string url)
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+            }
+            catch (Exception)
+            {
+                // no browser available
+            }
         }
         
         public void NightlyUpdate()

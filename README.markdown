@@ -27,7 +27,8 @@ Everything in HandBrake 1.9.2 works as before. On top of that, ReBrake adds:
   - **Batch queue:** add files or whole folders, or drag them in. Batch rules can keep only certain audio and subtitle languages for every file.
   - **Safe output:** the source file is never overwritten, and HEVC is tagged `hvc1` in MP4 for Apple and TV playback. A clear note explains anything a container can't hold, such as image subtitles in MP4.
 - **Theme switch:** Tools → Theme → Light / Dark / Match Windows.
-- **Its own name, icon and settings folder.** Update checks are turned off, because HandBrake's updater would replace ReBrake with stock HandBrake.
+- **Its own name, icon and settings folder.** HandBrake's updater is turned off, because it would replace ReBrake with stock HandBrake.
+- **ReBrake update notices:** once a day, ReBrake checks this repository's [Releases](../../releases) and tells you when a newer version is out. You can also use **Help → Check for Updates**. The About box shows the ReBrake version and the HandBrake version it's based on.
 
 ## How Remux works
 
@@ -35,6 +36,14 @@ Remux uses a bundled [FFmpeg](https://ffmpeg.org) (`ffmpeg.exe`/`ffprobe.exe`) t
 
 - `win/CS/HandBrakeWPF/Services/Remux/` (probing, building the FFmpeg command, running it with progress)
 - `win/CS/HandBrakeWPF/ViewModels/RemuxViewModel.cs` and `win/CS/HandBrakeWPF/Views/RemuxView.xaml` (the window)
+
+## Versioning
+
+ReBrake uses its own [semantic version](https://semver.org) (`v1.0.0`, `v1.1.0`, …), independent of HandBrake's. Each release title says which HandBrake it's based on. The version lives in `win/CS/HandBrakeWPF/Services/ReBrake/ReBrakeInfo.cs`.
+
+- **Patch** (v1.0.**1**): fixes, FFmpeg updates, HandBrake bug-fix releases.
+- **Minor** (v1.**1**.0): new ReBrake features, or a new HandBrake feature release.
+- **Major** (v**2**.0.0): changes that break existing use, or HandBrake 2.0.
 
 ## Building
 
