@@ -195,10 +195,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Tem certeza?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake já está convertendo.</value>
+    <value>ReBrake já está convertendo.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Há trabalhos na fila com o mesmo caminho de destino. Escolha um caminho diferente para este trabalho.
@@ -368,12 +368,12 @@ Se continuar, suas legendas não-fixadas serão perdidas.</value>
     <value>Nenhuma origem ou títulos válidos foram encontrados.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>O HandBrake não conseguirá codificar a fonte selecionada, pois não encontrou uma fonte válida com títulos para codificar. Isso pode ser devido a um dos seguintes motivos:
+    <value>O ReBrake não conseguirá codificar a fonte selecionada, pois não encontrou uma fonte válida com títulos para codificar. Isso pode ser devido a um dos seguintes motivos:
 
 - A duração de cada título da fonte está abaixo da opção de limite "Duração mínima do título" em "Preferências &gt; Avançado". 
-- O arquivo de origem não é um arquivo de vídeo válido ou está num formato que o HandBrake não suporta.
+- O arquivo de origem não é um arquivo de vídeo válido ou está num formato que o ReBrake não suporta.
 - Você pode não ter acesso de leitura ao arquivo ou outro aplicativo pode estar bloqueando o arquivo. 
-- A fonte pode estar protegida contra cópia ou incluir DRM. Observe que o HandBrake não suporta a remoção de proteções contra cópia.
+- A fonte pode estar protegida contra cópia ou incluir DRM. Observe que o ReBrake não suporta a remoção de proteções contra cópia.
 
 O registro de atividades pode conter mais informações.</value>
   </data>
@@ -696,7 +696,7 @@ Você deseja continuar?</value>
     <value>O arquivo pode estar corrompido ou veio de uma versão anterior incompatível do HandBrake. </value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>O HandBrake já está convertendo um arquivo.</value>
+    <value>O ReBrake já está convertendo um arquivo.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Por favor, pare a conversão atual. Se o problema persistir, reinicie o HandBrake.</value>
@@ -1143,7 +1143,7 @@ Dica: o comportamento de substituição dos arquivos pode ser controlado nas pre
     <value>Limpar arquivos de log com mais de 7 dias</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Sobre o HandBrake</value>
+    <value>Sobre o ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Avançado</value>
@@ -1441,7 +1441,7 @@ O VLC e o MPC-HC também são compatíveis. Outros reprodutores de mídia també
     <value>Configurações de Imagem:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Sair do HandBrake</value>
+    <value>Sair do ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Recomeçar Todas as Tarefas</value>
@@ -1696,7 +1696,7 @@ O VLC e o MPC-HC também são compatíveis. Outros reprodutores de mídia també
     <value>Usar Idioma do Sistema</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Sobre o HandBrake</value>
+    <value>Sobre o ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Ou solte um arquivo, um conjunto de arquivos ou uma pasta aqui ...</value>
@@ -2542,10 +2542,10 @@ Você pode mudar a sua escolha a qualquer momento, alterando as opções em Pref
 Somente os arquivos da versão atual de fila são compatíveis.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>A sua codificação do HandBrake está pronta!</value>
+    <value>A sua codificação do ReBrake está pronta!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>A fila do seu HandBrake foi concluída!</value>
+    <value>A fila do seu ReBrake foi concluída!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Isso também desativará as opções de mostrar as notificações da barra de tarefas do Windows na guia "Ao concluir". Reative-as se quiser reativar esse recurso.</value>
@@ -2611,7 +2611,7 @@ Somente os arquivos da versão atual de fila são compatíveis.</value>
     <value>Prefere o uso de vários mecanismos de mídia para acelerar uma única codificação, quando for compatível. Desative para permitir o balanceamento de carga de várias codificações paralelas entre os mecanismos de mídia.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Abrir o HandBrake</value>
+    <value>Abrir o ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>O suporte à codificação de hardware foi desativado, pois é uma causa comum de problemas de inicialização.
@@ -2621,13 +2621,13 @@ Somente os arquivos da versão atual de fila são compatíveis.</value>
 O suporte à codificação de hardware pode ser reativado nas preferências.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>Não foi possível iniciar o HandBrake.</value>
+    <value>Não foi possível iniciar o ReBrake.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Redefinir o modo de segurança</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Reinicie o HandBrake.</value>
+    <value>Reinicie o ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Exportar os dados estatísticos da fila (csv)</value>

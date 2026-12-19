@@ -191,10 +191,10 @@ Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</value>
     <value>Vulete veramente ?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake hè in corsu di cudificazione.</value>
+    <value>ReBrake hè in corsu di cudificazione.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Ci sò travagli in a fila d’attesa cù u listessu chjassu di destinazione. Ci vole à sceglie un chjassu sfarente per stu travagliu.
@@ -363,11 +363,11 @@ S’è vo cuntinuate, i vostri sottutituli micca intarsiati seranu persi.</value
     <value>Alcuna fonte o titulu ùn hè statu trovu.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake ùn puderà micca cudificà a fonte selezziunata perchè ùn hà micca trovu di fonte accettevule cù tituli à cudificà. E cagioni pussibule sò :
+    <value>ReBrake ùn puderà micca cudificà a fonte selezziunata perchè ùn hà micca trovu di fonte accettevule cù tituli à cudificà. E cagioni pussibule sò :
 - A durata d’ogni titulu di a fonte hè più corta chì l’ozzione di sogliu « Durata minima » in « Ozzioni &gt; Espertu ». 
-- U schedariu di fonte ùn hè micca un schedariu video accettevule o si trova in un furmatu scunnisciutu da HandBrake.
+- U schedariu di fonte ùn hè micca un schedariu video accettevule o si trova in un furmatu scunnisciutu da ReBrake.
 - Forse, ùn avete micca u dirittu d’accede à u schedariu o un’altra appiecazione l’hà ammarchjunatu.
-- U schedariu di fonte pò esse prutettu contr’à a copia o cuntene un dirittu DRM. Sappiate chì HandBrake ùn permette micca di caccià e prutezzioni contr’à a copia.
+- U schedariu di fonte pò esse prutettu contr’à a copia o cuntene un dirittu DRM. Sappiate chì ReBrake ùn permette micca di caccià e prutezzioni contr’à a copia.
 
 U ghjurnale d’attività puderia cuntene infurmazioni addiziunale.</value>
   </data>
@@ -1139,7 +1139,7 @@ Indiziu : Ciò ch’ella ci vole à fà in casu di rimpiazzamentu di schedariu p
     <value>Viutà i schedarii di ghjurnale di più di 7 ghjorni</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Apprupositu d’HandBrake</value>
+    <value>Apprupositu d’ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Espertu</value>
@@ -1692,7 +1692,7 @@ VLC è MPC-HC sò accettati. D’altri lettori ponu dinù funziunà ma ùn sò m
     <value>Impiegà a lingua di u sistema</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Apprupositu d’HandBrake</value>
+    <value>Apprupositu d’ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Osinnò depone quì, un schedariu, un inseme di schedarii o un cartulare…</value>
@@ -2539,10 +2539,10 @@ Pudete cambià a vostra scelta à ogni mumentu cambiendu l’ozzioni in Preferen
 Solu i schedarii di fila d’attesa da a versione attuale sò accettati.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>A vostra cudificazione HandBrake hè compia !</value>
+    <value>A vostra cudificazione ReBrake hè compia !</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>A vostra fila d’attesa d’HandBrake hè compia !</value>
+    <value>A vostra fila d’attesa d’ReBrake hè compia !</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Què hà da disattivà dinù l’ozzioni d’affissera di e nutificazioni in a barra di e tacche Windows nant’à l’unghjetta « Quandu hè compiu ». Attivitatele torna s’è vo vulete permette torna sta funzione.</value>
@@ -2608,7 +2608,7 @@ Solu i schedarii di fila d’attesa da a versione attuale sò accettati.</value>
     <value>Preferisce l’impiegu di parechji mutori medià per accelerà una cudificazione unica quand’ella hè pussibule. Disattivà a pussibilità d’equilibrà e cariche di parechje cudificazioni in parallelu trà i mutori medià.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Apre HandBrake</value>
+    <value>Apre ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>L’usu di a cudificazione materiale hè statu disattivatu perchè ghjè una causa classica di i prublemi d’avviu.
@@ -2618,13 +2618,13 @@ Solu i schedarii di fila d’attesa da a versione attuale sò accettati.</value>
 L’usu di a cudificazione materiale pò esse attivatu torna in e preferenze.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake ùn pò micca rilanciassi.</value>
+    <value>ReBrake ùn pò micca rilanciassi.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Reinizià u modu assicuratu</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Ci vole à rilancià HandBrake.</value>
+    <value>Ci vole à rilancià ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Espurtà i dati statistichi di fila d’attesa (csv)</value>

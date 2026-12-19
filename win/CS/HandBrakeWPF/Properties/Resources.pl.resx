@@ -195,10 +195,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Jesteś pewny?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake już koduje.</value>
+    <value>ReBrake już koduje.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>W kolejce znajdują się zadania o tej samej ścieżce docelowej. Wybierz inną ścieżkę dla tego zadania.
@@ -369,12 +369,12 @@ Jeśli będziesz kontynuować, Twoje niespalone napisy zostaną utracone.</value
     <value>Nie znaleziono prawidłowego źródła ani tytułów.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake nie będzie mógł zakodować wybranego źródła, ponieważ nie znalazł prawidłowego źródła z tytułami do zakodowania. Może to wynikać z jednego z następujących powodów:
+    <value>ReBrake nie będzie mógł zakodować wybranego źródła, ponieważ nie znalazł prawidłowego źródła z tytułami do zakodowania. Może to wynikać z jednego z następujących powodów:
 
 - Czas trwania każdego tytułu źródłowego jest poniżej opcji progowej „Minimalny czas trwania tytułu” w „Preferencje &gt; Zaawansowane”.
-- Plik źródłowy nie jest prawidłowym plikiem wideo lub jest w formacie, którego HandBrake nie obsługuje.
+- Plik źródłowy nie jest prawidłowym plikiem wideo lub jest w formacie, którego ReBrake nie obsługuje.
 - Możesz nie mieć dostępu do odczytu pliku lub inna aplikacja może mieć blokadę pliku.
-- Źródło może być zabezpieczone przed kopiowaniem lub zawierać DRM. Należy pamiętać, że HandBrake nie obsługuje usuwania zabezpieczeń przed kopiowaniem.
+- Źródło może być zabezpieczone przed kopiowaniem lub zawierać DRM. Należy pamiętać, że ReBrake nie obsługuje usuwania zabezpieczeń przed kopiowaniem.
 
 Dziennik aktywności może zawierać dodatkowe informacje.</value>
   </data>
@@ -698,7 +698,7 @@ Czy chcesz kontynuować?</value>
     <value>Plik może być uszkodzony lub pochodzić ze starszej, niezgodnej wersji HandBrake</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake już koduje plik.</value>
+    <value>ReBrake już koduje plik.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Proszę zatrzymać bieżące kodowanie. Jeśli problem będzie się powtarzał, uruchom ponownie HandBrake.</value>
@@ -1145,7 +1145,7 @@ Wskazówka: Nadpisywanie plików można kontrolować w preferencjach. </value>
     <value>Wyczyść pliki dziennika starsze niż 7 dni</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>O HandBrake</value>
+    <value>O ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Zaawansowany</value>
@@ -1443,7 +1443,7 @@ Obsługiwane przez VLC i MPC-HC. Inni gracze również mogą działać, ale nie 
     <value>Ustawienia obrazu:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Zamknij HandBrake</value>
+    <value>Zamknij ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Spróbuj ponownie wszystkie zadania</value>
@@ -1698,7 +1698,7 @@ Obsługiwane przez VLC i MPC-HC. Inni gracze również mogą działać, ale nie 
     <value>Użyj języka systemu</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>O HandBrake</value>
+    <value>O ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Lub upuść plik, zestaw plików lub folder tutaj ...</value>
@@ -2543,10 +2543,10 @@ Wybierz inne ustawienie wstępne.</value>
 Obsługiwane są tylko pliki kolejek z bieżącej wersji.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Twoje kodowanie HandBrake jest gotowe!</value>
+    <value>Twoje kodowanie ReBrake jest gotowe!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Twoja kolejka HandBrake jest gotowa!</value>
+    <value>Twoja kolejka ReBrake jest gotowa!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Spowoduje to również wyłączenie opcji wyświetlania powiadomień paska zadań systemu Windows na karcie „Po zakończeniu”. Włącz je ponownie, jeśli chcesz ponownie aktywować tę funkcję.</value>
@@ -2612,7 +2612,7 @@ Obsługiwane są tylko pliki kolejek z bieżącej wersji.</value>
     <value>Preferuje korzystanie z wielu silników multimedialnych w celu przyspieszenia pojedynczego kodowania, jeśli jest obsługiwane. Wyłącz, aby zezwolić na równoważenie obciążenia wielu równoległych kodowań w silnikach multimediów.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Otwórz HandBrake</value>
+    <value>Otwórz ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Obsługa kodowania sprzętowego została wyłączona, ponieważ jest to częsta przyczyna problemów z uruchamianiem.
@@ -2622,13 +2622,13 @@ Obsługiwane są tylko pliki kolejek z bieżącej wersji.</value>
 W preferencjach można ponownie włączyć obsługę kodowania sprzętowego.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake  nie mógł rozpocząć.</value>
+    <value>ReBrake  nie mógł rozpocząć.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Zresetuj tryb awaryjny</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Proszę uruchomić ponownie HandBrake.</value>
+    <value>Proszę uruchomić ponownie ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Eksportuj dane statystyczne kolejki (csv)</value>

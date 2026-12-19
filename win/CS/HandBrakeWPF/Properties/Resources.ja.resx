@@ -192,10 +192,10 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>本当によろしいですか？</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrakeはすでにエンコード中です。</value>
+    <value>ReBrakeはすでにエンコード中です。</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>同じ出力先パスに別のジョブがキューにあります。このジョブは違うパスを選択してください。
@@ -366,12 +366,12 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>有効なソースやタイトルが見つかりませんでした。</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrakeは有効なソースとタイトルを見つけられなかったため選択されたソースをエンコードできません。
+    <value>ReBrakeは有効なソースとタイトルを見つけられなかったため選択されたソースをエンコードできません。
 これには次のような原因が考えられます:
 - '設定 &gt; 高度'の"最低タイトル長さ"にあるしきい値より、ソースタイトルの長さが下回っています。
-- ソースファイルが有効なビデオファイルではないか、HandBrakeがサポートしない形式です。
+- ソースファイルが有効なビデオファイルではないか、ReBrakeがサポートしない形式です。
 - ファイルへのアクセス権限がないか、他のアプリケーションがファイルをロックしています。
-- ソースファイルがDRMなどでコピープロテクトがかかっています。HandBrakeはコピープロテクトの除去はサポートしていないことに留意してください。
+- ソースファイルがDRMなどでコピープロテクトがかかっています。ReBrakeはコピープロテクトの除去はサポートしていないことに留意してください。
 
 アクティビティログに更なる情報があるかもしれません。</value>
   </data>
@@ -695,7 +695,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>ファイルが恐らく壊れているか非対応の古いHandBrakeのものです。</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrakeはすでにファイルをエンコード中です。</value>
+    <value>ReBrakeはすでにファイルをエンコード中です。</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>エンコードを停止してください。 もし問題が続くなら、HandBrakeを再起動してみてください。</value>
@@ -1142,7 +1142,7 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  021
     <value>7日前より古いログファイルをクリアする</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>HandBrakeについて</value>
+    <value>ReBrakeについて</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>詳細</value>
@@ -1440,7 +1440,7 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>画像設定:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>HandBrakeを閉じる</value>
+    <value>ReBrakeを閉じる</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>全てのジョブを再試行</value>
@@ -1695,7 +1695,7 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>システム言語を使用する</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>HandBrakeについて</value>
+    <value>ReBrakeについて</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>もしくはファイルかフォルダをここにドラッグする...</value>
@@ -2543,10 +2543,10 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
 現在のバージョンのキューファイルのみがサポートされています。</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>HandBrakeエンコードが完了しました！</value>
+    <value>ReBrakeエンコードが完了しました！</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>HandBrakeキューが完了しました！</value>
+    <value>ReBrakeキューが完了しました！</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>これは'完了時'タブのWindowsタスクバー通知オプションも無効にします。再度この機能を使いたい場合は有効にし直してください。</value>
@@ -2612,7 +2612,7 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
     <value>サポートされていれば単一エンコードに複数メディアエンジンを使用することで速度向上させようとします。無効にするとメディアエンジン間の並列エンコードの負荷バランスを取ります。</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>HandBrakeを開く</value>
+    <value>ReBrakeを開く</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>ハードウェアエンコードサポートはスタートアップによく問題を起こすため無効化されました。
@@ -2622,13 +2622,13 @@ VLCとMPC-HCがサポートされています。他のプレイヤーではお�
 HandBrakeエンコードサポートは設定から最有効化できます。</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrakeを開始できませんでした。</value>
+    <value>ReBrakeを開始できませんでした。</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>セーフモードをリセット</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>HandBrakeを再起動してください。</value>
+    <value>ReBrakeを再起動してください。</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>キュー統計データをエクスポート (csv)</value>

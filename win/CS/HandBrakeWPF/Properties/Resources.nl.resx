@@ -196,10 +196,10 @@ u dan tot de Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Bo
     <value>Weet u het zeker?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake is al aan het coderen.</value>
+    <value>ReBrake is al aan het coderen.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Er staan taken in de rij met hetzelfde bestemmingspad. Kies een ander pad voor deze taak.
@@ -368,12 +368,12 @@ Als u doorgaat, gaan niet-ingebrande ondertitels verloren.</value>
     <value>Geen geldige bron of titels gevonden.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake kan de geselecteerde bron niet coderen omdat het geen geldige bron met titels heeft gevonden om te coderen. Dit kan te wijten zijn aan een van de volgende redenen: 
+    <value>ReBrake kan de geselecteerde bron niet coderen omdat het geen geldige bron met titels heeft gevonden om te coderen. Dit kan te wijten zijn aan een van de volgende redenen: 
 
 - De duur van elke brontitel is onder de drempeloptie "Minimale titelduur" in 'Voorkeuren&gt; Geavanceerd'. 
-- Het bronbestand is geen geldig videobestand of heeft een formaat dat HandBrake niet ondersteunt.
+- Het bronbestand is geen geldig videobestand of heeft een formaat dat ReBrake niet ondersteunt.
 - Mogelijk is er geen leestoegang tot het bestand of houdt een andere applicatie het bestand vergrendeld. 
-- De bron kan tegen kopiëren zijn beveiligd of DRM bevatten. HandBrake bevat geen ondersteuning het verwijderen van kopieerbeveiligingen.
+- De bron kan tegen kopiëren zijn beveiligd of DRM bevatten. ReBrake bevat geen ondersteuning het verwijderen van kopieerbeveiligingen.
 
 Het activiteitenlogboek kan nadere informatie bevatten.</value>
   </data>
@@ -698,7 +698,7 @@ Doorgaan?</value>
     <value>Het bestand kan beschadigd zijn of afkomstig van een oudere incompatibele versie van HandBrake</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake codeert al een bestand.</value>
+    <value>ReBrake codeert al een bestand.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Stop de huidige codering. Start HandBrake opnieuw op als het probleem aanhoudt.</value>
@@ -1145,7 +1145,7 @@ Tip: de optie Bestanden overschrijven kan worden ingesteld bij voorkeuren.</valu
     <value>Logbestanden na 7 dagen wissen </value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Over HandBrake</value>
+    <value>Over ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Geavanceerd</value>
@@ -1443,7 +1443,7 @@ VLC en MPC-HC worden ondersteund. Andere mediaspelers werken mogelijk ook, maar 
     <value>Beeldinstellingen:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>HandBrake afsluiten</value>
+    <value>ReBrake afsluiten</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Alle taken opnieuw uitvoeren</value>
@@ -1698,7 +1698,7 @@ VLC en MPC-HC worden ondersteund. Andere mediaspelers werken mogelijk ook, maar 
     <value>Systeemtaal</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Over HandBrake</value>
+    <value>Over ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Of sleep een bestand, een verzameling bestanden of een map hierheen...</value>
@@ -2544,10 +2544,10 @@ U kunt uw keuze op elk moment wijzigen door de opties in Voorkeuren -&gt; Algeme
 Alleen wachtrijbestanden van de huidige versie worden ondersteund.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Uw HandBrake-codering is klaar!</value>
+    <value>Uw ReBrake-codering is klaar!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Uw HandBrake-wachtrij is klaar!</value>
+    <value>Uw ReBrake-wachtrij is klaar!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Hiermee worden ook de opties voor het vertonen van meldingen op de taakbalk op het tabblad 'Wanneer klaar' uitgeschakeld. Schakel deze opnieuw in als u deze functie opnieuw wilt activeren.</value>
@@ -2613,7 +2613,7 @@ Alleen wachtrijbestanden van de huidige versie worden ondersteund.</value>
     <value>Geeft de voorkeur aan het gebruik van meerdere media-engines om een enkele codering te versnellen waar deze wordt ondersteund. Schakel deze optie uit om het balanceren van meerdere parallelle coderingen tussen mediamotoren mogelijk te maken.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>HandBrake openen</value>
+    <value>ReBrake openen</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Ondersteuning voor hardwarecodering is uitgeschakeld omdat dit een veelvoorkomende oorzaak is van opstartproblemen.
@@ -2623,13 +2623,13 @@ Alleen wachtrijbestanden van de huidige versie worden ondersteund.</value>
 Ondersteuning voor hardwarecodering kan opnieuw worden ingeschakeld in voorkeuren.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake kon niet starten.</value>
+    <value>ReBrake kon niet starten.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Safe mode opnieuw instellen</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Start HandBrake opnieuw.</value>
+    <value>Start ReBrake opnieuw.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Wachtrij-statistieken exporteren (csv)</value>

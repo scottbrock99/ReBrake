@@ -195,10 +195,10 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Είστε σίγουροι;</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>Το HandBrake κωδικοποιεί ήδη.</value>
+    <value>Το ReBrake κωδικοποιεί ήδη.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Υπάρχουν εργασίες στην ουρά με την ίδια διαδρομή προορισμού. Επιλέξτε διαφορετική διαδρομή για αυτήν την εργασία.</value>
@@ -364,12 +364,12 @@ Foundation, Inc., Franklin Street 51, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>Δεν βρέθηκε έγκυρη πηγή ή τίτλοι.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>Το HandBrake δεν μπορεί να κωδικοποιήσει την επιλεγμένη πηγή, καθώς δεν βρήκε έγκυρη πηγή με τίτλους προς κωδικοποίηση.
+    <value>Το ReBrake δεν μπορεί να κωδικοποιήσει την επιλεγμένη πηγή, καθώς δεν βρήκε έγκυρη πηγή με τίτλους προς κωδικοποίηση.
 Αυτό μπορεί να οφείλεται σε έναν από τους παρακάτω λόγους:
 
 - Η διάρκεια κάθε τίτλου πηγής είναι κάτω από την επιλογή "Ελάχιστη διάρκεια τίτλου" στο "Προτιμήσεις &gt; Προχωρημένες'. 
-- Το αρχείο προέλευσης δεν είναι έγκυρο αρχείο βίντεο ή είναι σε μορφή που δεν υποστηρίζει το HandBrake.
-- Η πηγή μπορεί να προστατεύεται από αντιγραφή ή να περιέχει DRM. Λάβετε υπόψη ότι το HandBrake δεν υποστηρίζει την αφαίρεση των προστασιών αντιγραφής.
+- Το αρχείο προέλευσης δεν είναι έγκυρο αρχείο βίντεο ή είναι σε μορφή που δεν υποστηρίζει το ReBrake.
+- Η πηγή μπορεί να προστατεύεται από αντιγραφή ή να περιέχει DRM. Λάβετε υπόψη ότι το ReBrake δεν υποστηρίζει την αφαίρεση των προστασιών αντιγραφής.
 
 Το αρχείο καταγραφής δραστηριότητας μπορεί να έχει περισσότερες πληροφορίες.</value>
   </data>
@@ -694,7 +694,7 @@ Encoding 1 Job</value>
     <value>Το αρχείο μπορεί να είναι κατεστραμμένο ή από παλαιότερη μη συμβατή έκδοση του HandBrake</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>Το HandBrake κωδικοποιεί ήδη ένα αρχείο.</value>
+    <value>Το ReBrake κωδικοποιεί ήδη ένα αρχείο.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Σταματήστε την τρέχουσα κωδικοποίηση. Εάν το πρόβλημα παραμένει, επανεκκινήστε το HandBrake.</value>
@@ -1144,7 +1144,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Εκκαθάριση αρχείων καταγραφής παλαιότερα των 7 ημερών</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Σχετικά με το HandBrake</value>
+    <value>Σχετικά με το ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Προχωρημένο</value>
@@ -1454,7 +1454,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Ρυθμίσεις εικόνας:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Κλείστε το HandBrake</value>
+    <value>Κλείστε το ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Επανάληψη όλων των εργασιών</value>
@@ -1709,7 +1709,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Χρήση Γλώσσας Συστήματος</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Σχετικά με το HandBrake</value>
+    <value>Σχετικά με το ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Or drop a file, set of files or folder here ...</value>
@@ -2565,10 +2565,10 @@ You can drag/drop or enter the text above.</value>
 Υποστηρίζονται μόνο αρχεία ουράς από την τρέχουσα έκδοση.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Η κωδικοποίηση στο HandBrake ολοκληρώθηκε!</value>
+    <value>Η κωδικοποίηση στο ReBrake ολοκληρώθηκε!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Η ουρά στο HandBrake ολοκληρώθηκε!</value>
+    <value>Η ουρά στο ReBrake ολοκληρώθηκε!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Αυτό θα απενεργοποιήσει επίσης τις επιλογές εμφάνισης ειδοποιήσεων στη γραμμή εργασιών των Windows στην καρτέλα "Όταν τελειώσει". Ενεργοποιήστε την ξανά εάν θέλετε πάλι αυτήν τη δυνατότητα.</value>
@@ -2636,7 +2636,7 @@ You can drag/drop or enter the text above.</value>
     <value>Προτιμά τη χρήση πολλαπλών μηχανών πολυμέσων για την επιτάχυνση μιας μεμονωμένης κωδικοποίησης όπου υποστηρίζεται. Απενεργοποιήστε για να επιτρέψετε την εξισορρόπηση φορτίου πολλαπλών παράλληλων κωδικοποιήσεων σε μηχανές πολυμέσων.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Ανοίξτε το HandBrake</value>
+    <value>Ανοίξτε το ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Η υποστήριξη κωδικοποίησης υλικού έχει απενεργοποιηθεί καθώς αποτελεί συχνή αιτία προβλημάτων εκκίνησης.
@@ -2645,13 +2645,13 @@ You can drag/drop or enter the text above.</value>
 Η υποστήριξη κωδικοποίησης υλικού μπορεί να ενεργοποιηθεί ξανά στις προτιμήσεις.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>Το HandBrake δεν μπόρεσε να ξεκινήσει.</value>
+    <value>Το ReBrake δεν μπόρεσε να ξεκινήσει.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Επαναφορά Ασφαλής Λειτουργία</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Επανεκκινήστε το HandBrake.</value>
+    <value>Επανεκκινήστε το ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Εξαγωγή Στατιστικών Δεδομένων Ουράς (csv)</value>

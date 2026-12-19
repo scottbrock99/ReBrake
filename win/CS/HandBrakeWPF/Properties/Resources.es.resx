@@ -195,10 +195,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, EE. UU
     <value>¿Está seguro?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake ya está codificando.</value>
+    <value>ReBrake ya está codificando.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Hay trabajos en la cola con la misma ruta de destino. Elija una ruta diferente para este trabajo.
@@ -369,12 +369,12 @@ Los preajustes de versiones anteriores deben volver a crearse en la versión act
     <value>No se han encontrado fuentes o títulos validos.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake no podrá codificar la fuente seleccionada porque no encontró una fuente válida con títulos para codificar. Esto podría deberse a una de las siguientes razones:
+    <value>ReBrake no podrá codificar la fuente seleccionada porque no encontró una fuente válida con títulos para codificar. Esto podría deberse a una de las siguientes razones:
 
 - La duración de cada título de la fuente está por debajo del umbral de la opción "Duración mínima del título" en 'Preferencias &gt; Avanzadas'.
-- El archivo de origen no es un archivo de video válido o está en un formato que HandBrake no soporta.
+- El archivo de origen no es un archivo de video válido o está en un formato que ReBrake no soporta.
 - Es posible que no tenga acceso de lectura al archivo o que otra aplicación tenga bloqueado el archivo.
-- La fuente puede estar protegida contra copia o incluir DRM. Tenga en cuenta que HandBrake no admite la eliminación de protecciones contra copia.
+- La fuente puede estar protegida contra copia o incluir DRM. Tenga en cuenta que ReBrake no admite la eliminación de protecciones contra copia.
 
 El registro de actividad puede tener más información.</value>
   </data>
@@ -697,7 +697,7 @@ Puede configurar el nivel en el que aparece esta alerta en las preferencias.
     <value>El archivo puede estar dañado o ser de una versión anterior incompatible de HandBrake </value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake ya esta codificando un archivo.</value>
+    <value>ReBrake ya esta codificando un archivo.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Por favor detenga la codificación actual. Si el problema persiste, por favor reinicie HandBrake.</value>
@@ -1144,7 +1144,7 @@ Sugerencia: El comportamiento de sobrescritura de archivos puede controlarse en 
     <value>Borrar archivos de registro de más de 7 días</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Acerca de HandBrake</value>
+    <value>Acerca de ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Avanzado</value>
@@ -1442,7 +1442,7 @@ VLC y MPC-HC son soportados. Otros reproductores pueden funcionar, aunque no han
     <value>Opciones de imagen:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Salir de HandBrake</value>
+    <value>Salir de ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Reintentar todos los trabajos</value>
@@ -1697,7 +1697,7 @@ VLC y MPC-HC son soportados. Otros reproductores pueden funcionar, aunque no han
     <value>Usar idioma del sistema</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Acerca de HandBrake</value>
+    <value>Acerca de ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>O suelta un archivo, conjunto de archivos o carpeta aquí ...</value>
@@ -2545,10 +2545,10 @@ Puede cambiar su elección en cualquier momento modificando las opciones en Pref
 Sólo se admiten archivos de cola de la versión actual.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Tu codificación HandBrake está lista.</value>
+    <value>Tu codificación ReBrake está lista.</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>¡Tu cola HandBrake está lista!</value>
+    <value>¡Tu cola ReBrake está lista!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Esto también desactivará las opciones de mostrar notificaciones de la barra de tareas de Windows en la pestaña «Al terminar». Vuelva a habilitarlas si desea volver a activar esta función.</value>
@@ -2614,7 +2614,7 @@ Sólo se admiten archivos de cola de la versión actual.</value>
     <value>Prefiere el uso de varios motores de medios para acelerar una sola codificación cuando sea posible. Desactivar para permitir el equilibrio de carga de múltiples codificaciones paralelas entre motores de medios.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Abrir HandBrake</value>
+    <value>Abrir ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>El soporte de codificación de hardware ha sido desactivado ya que es una causa común de problemas de arranque.
@@ -2624,13 +2624,13 @@ Sólo se admiten archivos de cola de la versión actual.</value>
 La codificación por hardware se puede volver a activar en las preferencias.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake no ha podido arrancar.</value>
+    <value>ReBrake no ha podido arrancar.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Reiniciar Modo Seguro</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Por favor, reinicie HandBrake.</value>
+    <value>Por favor, reinicie ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Exportar datos estadísticos de colas (csv)</value>

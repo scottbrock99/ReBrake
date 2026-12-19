@@ -195,10 +195,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Ви впевнені?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake вже кодує.</value>
+    <value>ReBrake вже кодує.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>У черзі є завдання з однаковим шляхом призначення. Будь ласка, виберіть інший шлях для цього завдання.
@@ -367,12 +367,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Не знайдено дійсного джерела чи заголовків.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake не зможе кодувати вибране джерело, оскільки не знайдено дійсного джерела із заголовками для кодування. Це може бути пов'язано з однією з наступних причин:
+    <value>ReBrake не зможе кодувати вибране джерело, оскільки не знайдено дійсного джерела із заголовками для кодування. Це може бути пов'язано з однією з наступних причин:
 
 - Тривалість кожного заголовку джерела менша за порогове значення «Мінімальна тривалість заголовку» у «Параметри &gt; Додатково». 
-- Вхідний файл не є дійсним відеофайлом або має формат, який HandBrake не підтримує.
+- Вхідний файл не є дійсним відеофайлом або має формат, який ReBrake не підтримує.
 - Можливо, ви не маєте доступу на читання до файлу або інша програма заблокувала файл. 
-- Джерело може бути захищене від копіювання або містити DRM. Зверніть увагу, що HandBrake не підтримує зняття захисту від копіювання.
+- Джерело може бути захищене від копіювання або містити DRM. Зверніть увагу, що ReBrake не підтримує зняття захисту від копіювання.
 
 Журнал активності може містити додаткову інформацію.</value>
   </data>
@@ -697,7 +697,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Файл може бути пошкодженим або зі старішої, несумісної версії HandBrake</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake вже кодує файл.</value>
+    <value>ReBrake вже кодує файл.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Будь ласка, зупиніть поточне кодування. Якщо проблема не зникає – перезапустіть HandBrake.</value>
@@ -1144,7 +1144,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Очищувати файли журналу старші за 7 днів</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Про HandBrake</value>
+    <value>Про ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Додатково</value>
@@ -1442,7 +1442,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Параметри зображення:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Закрити HandBrake</value>
+    <value>Закрити ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Повторіть усі завдання</value>
@@ -1697,7 +1697,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Системна мова</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Про HandBrake</value>
+    <value>Про ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Або перетягніть сюди файл, групу файлів чи папку…</value>
@@ -2544,10 +2544,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
 Підтримуються лише файли черги з поточної версії.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Ваше кодування HandBrake готове!</value>
+    <value>Ваше кодування ReBrake готове!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Ваша черга на HandBrake завершена!</value>
+    <value>Ваша черга на ReBrake завершена!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Це також вимкне опції показу сповіщень на панелі завдань на вкладці "Після завершення". Увімкніть знову, якщо ви хочете знову активувати цю функцію.</value>
@@ -2613,7 +2613,7 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Надає перевагу використанню декількох медіа-рушіїв для пришвидшення одного кодування, якщо це підтримується. Вимкніть, щоб дозволити розподілення навантаження між кількома паралельними кодуваннями на різних медіа-рушіях.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Відкрити HandBrake</value>
+    <value>Відкрити ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Підтримка апаратного кодування була вимкнена, оскільки це поширена причина проблем із запуском.
@@ -2623,13 +2623,13 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
 Підтримку апаратного кодування можна увімкнути у налаштуваннях.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake не зміг запуститися.</value>
+    <value>ReBrake не зміг запуститися.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Скидання безпечного режиму</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Будь ласка, перезавантажте HandBrake.</value>
+    <value>Будь ласка, перезавантажте ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Експорт даних статистики черги (csv)</value>

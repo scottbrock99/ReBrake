@@ -195,10 +195,10 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 0211
     <value>N'esteu segur?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>El HandBrake ja està codificant.</value>
+    <value>El ReBrake ja està codificant.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Hi ha tasques a la cua amb el mateix camí de destinació. Seleccioneu un camí diferent per a la tasca.
@@ -365,11 +365,11 @@ Si procediu, els subtítols no incrustats es perdran.</value>
     <value>No s'han trobat títols ni fitxers d'origen vàlids.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>El HandBrake no podrà codificar el fitxer seleccionat atès que no ha trobat un títol vàlid a codificar. Això pot ser a causa de diverses raons:
+    <value>El ReBrake no podrà codificar el fitxer seleccionat atès que no ha trobat un títol vàlid a codificar. Això pot ser a causa de diverses raons:
 - La durada de cada fitxer és inferior a la de l'opció «Durada mínima del títol» establerta a «Preferències &gt; Avançat».
-- El fitxer d'origen no és un fitxer de vídeo vàlid o té un format que el HandBrake no admet.
+- El fitxer d'origen no és un fitxer de vídeo vàlid o té un format que el ReBrake no admet.
 - No teniu accés al fitxer o un altre programa el bloca.
-- El fitxer d'origen és una còpia o té DRM. Tingueu en compte que el HandBrake no ofereix l'eliminació de protecció de còpia.
+- El fitxer d'origen és una còpia o té DRM. Tingueu en compte que el ReBrake no ofereix l'eliminació de protecció de còpia.
 És possible que el registre d'activitat en tingui informació addicional.</value>
   </data>
   <data name="Main_QueueLabel" xml:space="preserve">
@@ -693,7 +693,7 @@ Voleu continuar?</value>
     <value>És possible que el fitxer s'hagi corromput o que sigui d'una versió anterior del HandBrake ja no compatible.</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>El HandBrake ja està codificant un fitxer.</value>
+    <value>El ReBrake ja està codificant un fitxer.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Atureu la codificació actual. Si el problema persisteix, reinicieu el HandBrake.</value>
@@ -1140,7 +1140,7 @@ Consell: El comportament de la sobreescriptura de fitxers es pot modificar a «P
     <value>Esborra els fitxers de registre de més de 7 dies d'antiguitat</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Quant al HandBrake</value>
+    <value>Quant al ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Avançat</value>
@@ -1438,7 +1438,7 @@ Els reproductors VLC i MPC-HC són compatibles. Potser uns altres reproductors t
     <value>Opcions d'imatge:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Surt del HandBrake</value>
+    <value>Surt del ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Reintenta totes les tasques</value>
@@ -1693,7 +1693,7 @@ Els reproductors VLC i MPC-HC són compatibles. Potser uns altres reproductors t
     <value>Utilitza la llengua del sistema</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Quant al HandBrake</value>
+    <value>Quant al ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>O deixeu anar aquí un fitxer, un conjunt de fitxers, una carpeta...</value>
@@ -2540,10 +2540,10 @@ Podeu canviar la vostra elecció sempre que vulgueu anant a Preferències -&gt; 
 Només són compatibles els fitxers de cua de la versió actual.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>HandBrake ha finalitzat la codificació!</value>
+    <value>ReBrake ha finalitzat la codificació!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>HandBrake ha completat la cua!</value>
+    <value>ReBrake ha completat la cua!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Això també deshabilitarà les opcions per mostrar les notificacions de la barra de tasques del Windows a la pestanya «En acabat». Torneu-les a habilitar si voleu recuperar aquesta característica.</value>
@@ -2609,7 +2609,7 @@ Només són compatibles els fitxers de cua de la versió actual.</value>
     <value>Dona preferència a l'ús de diversos motors multimèdia per accelerar una sola codificació on sigui possible. Desactiveu l'opció per permetre l'equilibri de càrrega de diverses codificacions paral·leles entre els motors multimèdia.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Obre el HandBrake</value>
+    <value>Obre el ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>La codificació per maquinari ha estat desactivada perquè és la causa més comuna dels problemes d'arrencada.
@@ -2619,13 +2619,13 @@ Només són compatibles els fitxers de cua de la versió actual.</value>
 Podeu tornar a activar la codificació de maquinar a les preferències.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>El HandBrake no s'ha pogut executar.</value>
+    <value>El ReBrake no s'ha pogut executar.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Restableix el Mode segur</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Reinicieu el HandBrake.</value>
+    <value>Reinicieu el ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Exporta les estadístiques de la cua (csv)</value>

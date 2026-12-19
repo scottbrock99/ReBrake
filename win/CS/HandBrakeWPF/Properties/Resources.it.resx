@@ -195,10 +195,10 @@ Boston, MA 02110-1301, USA.</value>
     <value>Sei sicuro?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake sta già convertendo.</value>
+    <value>ReBrake sta già convertendo.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Ci sono già processi in coda con lo stesso percorso di destinazione. Si prega di scegliere un percorso diverso per questo processo.
@@ -367,12 +367,12 @@ Altrimenti, i sottotitoli non in sovraimpressione andranno perduti.</value>
     <value>Nessuna sorgente o titoli validi trovati.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake non è in grado di codificare la sorgente selezionata in quanto non ha rilevato una sorgente valida con dei titoli codificabili. Ciò potrebbe essere stato causato da una delle seguenti ragioni:
+    <value>ReBrake non è in grado di codificare la sorgente selezionata in quanto non ha rilevato una sorgente valida con dei titoli codificabili. Ciò potrebbe essere stato causato da una delle seguenti ragioni:
 
 - La durata di ciascun titolo della sorgente potrebbe essere al di sotto della soglia di "Durata Minima del Titolo" indicata nella relativa opzione in 'Preferenze &gt; Avanzate'.
-- Il file sorgente non è un file video valido oppure non è in un formato supportato da HandBrake.
+- Il file sorgente non è un file video valido oppure non è in un formato supportato da ReBrake.
 -È possibile che non si abbiano i permessi di lettura del file oppure che un'altra applicazione lo stia usando in questo momento.
-- La sorgente potrebbe essere protetta da copia oppure contenere DRM. Si ricorda che HandBrake non supporta la rimozione di sistemi di protezione copia.
+- La sorgente potrebbe essere protetta da copia oppure contenere DRM. Si ricorda che ReBrake non supporta la rimozione di sistemi di protezione copia.
 
 Il Resoconto delle Attività potrebbe fornire ulteriori informazioni.</value>
   </data>
@@ -697,7 +697,7 @@ Continuare?</value>
     <value>Il file potrebbe essere corrotto o provenire da una vecchia versione di HandBrake non più compatibile</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake sta già codificando un file.</value>
+    <value>ReBrake sta già codificando un file.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Si prega di interrompere la codifica in corso. Se il problema persiste, riavviare HandBrake</value>
@@ -1144,7 +1144,7 @@ Suggerimento: le opzioni della sovrascrittura possono essere modificate nelle Pr
     <value>Pulisci i resoconti più vecchi di 7 giorni</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Riguardo HandBrake</value>
+    <value>Riguardo ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Avanzate</value>
@@ -1442,7 +1442,7 @@ Sono supportati VLC e MPC-HC. Altri riproduttori multimediali potrebbero funzion
     <value>Impostazioni immagine:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Chiudi HandBrake</value>
+    <value>Chiudi ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Riprova tutte le conversioni</value>
@@ -1697,7 +1697,7 @@ Sono supportati VLC e MPC-HC. Altri riproduttori multimediali potrebbero funzion
     <value>Usa la lingua di sistema</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Informazioni su HandBrake</value>
+    <value>Informazioni su ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Oppure trascina un file, insieme di file o una cartella qui ...</value>
@@ -2544,10 +2544,10 @@ Puoi cambiare la tua scelta in qualsiasi momento andando in Preferenze -&gt; Gen
 Sono supportati solo file della coda della versione corrente.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>HandBrake ha completato la codifica!</value>
+    <value>ReBrake ha completato la codifica!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>HandBrake ha completato la coda!</value>
+    <value>ReBrake ha completato la coda!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Ciò disabiliterà anche le opzioni per mostrare le notifiche nella barra di Windows all'interno della scheda 'Al Completamento'. Riabilitalo se vuoi che vengano riattivate tali funzionalità.</value>
@@ -2613,7 +2613,7 @@ Sono supportati solo file della coda della versione corrente.</value>
     <value>Usa molteplici sistemi di codifica per velocizzare una codifica singola, se supportato. Disabilitarlo permette di bilanciare il carico in parallelo tra vari sistemi di codifica.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Avvia HandBrake</value>
+    <value>Avvia ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Il supporto alla codifica via hardware è stato disabilitato in quanto causa comune di problemi all'avvio.
@@ -2623,13 +2623,13 @@ Sono supportati solo file della coda della versione corrente.</value>
 La codifica via hardware può essere riabilitata nelle Preferenze.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>Impossibile avviare HandBrake.</value>
+    <value>Impossibile avviare ReBrake.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Reimposta Modalità Sicura</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Si prega di riavviare HandBrake.</value>
+    <value>Si prega di riavviare ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Esporta Statistiche della Coda (csv)</value>

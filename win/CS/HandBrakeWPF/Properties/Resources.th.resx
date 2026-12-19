@@ -195,10 +195,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</
     <value>คุณแน่ใจใช่ไหม?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake กำลังดำเนินการเข้ารหัสอยู่แล้วตอนนี้</value>
+    <value>ReBrake กำลังดำเนินการเข้ารหัสอยู่แล้วตอนนี้</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>There are jobs on the queue with the same destination path. Please choose a different path for this job.
@@ -367,12 +367,12 @@ Foreign Audio Preferred, else First - หากมีแทร็กภาษา
     <value>ไม่พบไฟล์ต้นทางหรือชื่อที่ถูกต้อง</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake will not be able to encode the selected source as it did not find a valid source with titles to encode. This could be due to one of the following reasons:
+    <value>ReBrake will not be able to encode the selected source as it did not find a valid source with titles to encode. This could be due to one of the following reasons:
 
 - The duration of each source title is below the "Minimum Title Duration" threshold option in 'Preferences &gt; Advanced'. 
-- The source file is not a valid video file or is in a format that HandBrake does not support.
+- The source file is not a valid video file or is in a format that ReBrake does not support.
 - You may not have read access to the file or another application may have a lock on the file. 
-- The source may be copy protected or include DRM. Please note that HandBrake does not support the removal of copy protections.
+- The source may be copy protected or include DRM. Please note that ReBrake does not support the removal of copy protections.
 
 The Activity log may have further information.</value>
   </data>
@@ -694,7 +694,7 @@ Encoding 1 Job</value>
     <value>ไฟล์อาจเสียหายหรือจาก HandBrake เวอร์ชันเก่าที่เข้ากันไม่ได้</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake อยู่ในไฟล์ที่เข้ารหัสแล้ว</value>
+    <value>ReBrake อยู่ในไฟล์ที่เข้ารหัสแล้ว</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>โปรดหยุดการเข้ารหัสปัจจุบัน หากปัญหายังคงอยู่ โปรดรีสตาร์ท HandBrake</value>
@@ -1141,7 +1141,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>ล้างไฟล์บันทึกที่เก่ากว่า 7 วัน</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>เกี่ยวกับ HandBrake</value>
+    <value>เกี่ยวกับ ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>ขั้นสูง</value>
@@ -1439,7 +1439,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>การตั้งค่ารูปภาพ：</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>ออกจาก HandBrake</value>
+    <value>ออกจาก ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>ลองงานทั้งหมดอีกครั้ง</value>
@@ -1694,7 +1694,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>ใช้ภาษาของระบบ</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>เกี่ยวกับ HandBrake</value>
+    <value>เกี่ยวกับ ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Or drop a file, set of files or folder here ...</value>
@@ -2541,10 +2541,10 @@ You can drag/drop or enter the text above.</value>
 Only queue files from the current version are supported.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Your HandBrake encode is done!</value>
+    <value>Your ReBrake encode is done!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Your HandBrake queue is done!</value>
+    <value>Your ReBrake queue is done!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>This will also disable the show windows taskbar notifications options on the 'When Done' tab. Re-enable these if you want to re-activate this feature.</value>
@@ -2610,7 +2610,7 @@ Only queue files from the current version are supported.</value>
     <value>Prefers the use of multiple media engines to speed up a single encode where supported. Disable to allow load balancing multiple parallel encodes across media engines.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Open HandBrake</value>
+    <value>Open ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Hardware encoding support has been disabled as it is a common cause of start-up issues.
@@ -2620,13 +2620,13 @@ Only queue files from the current version are supported.</value>
 Hardware encoding support can be re-enabled in preferences. </value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake was unable to start.</value>
+    <value>ReBrake was unable to start.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Reset Safe Mode</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Please restart HandBrake.</value>
+    <value>Please restart ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Export Queue Statistics Data (csv)</value>

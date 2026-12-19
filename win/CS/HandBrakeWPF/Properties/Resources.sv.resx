@@ -195,10 +195,10 @@ Boston, MA 02110-1301, USA.</value>
     <value>Är du säker?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake enkodar redan.</value>
+    <value>ReBrake enkodar redan.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Det finns jobb i kön med samma målsökväg. Välj en annan sökväg för detta jobb.
@@ -367,12 +367,12 @@ Om du vill fortsätta så kommer dina icke-inbrända undertexter att försvinna.
     <value>Ingen giltig källa eller titlar hittades.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake kommer inte kunna enkoda den valda källan eftersom den inte hittade en giltig källa med titlar att enkoda. Detta kan bero på en av följande orsaker:
+    <value>ReBrake kommer inte kunna enkoda den valda källan eftersom den inte hittade en giltig källa med titlar att enkoda. Detta kan bero på en av följande orsaker:
 
 - Längden för varje källfil är mindre än tröskelvärdet för alternativet "Minsta titellängd" i 'Inställningar -&gt; Avancerat'.
-- Källfilen är inte en giltig videofil eller är i ett format som HandBrake inte har stöd för.
+- Källfilen är inte en giltig videofil eller är i ett format som ReBrake inte har stöd för.
 - Du kanske inte har läsrättigheter till filen eller ett annan program kanske har låst filen.
-- Källan kan vara kopieringsskyddad eller inkludera DRM. Observera att HandBrake inte har stöd för att ta bort kopieringsskydd.
+- Källan kan vara kopieringsskyddad eller inkludera DRM. Observera att ReBrake inte har stöd för att ta bort kopieringsskydd.
 
 Aktivitetsloggen kan innehålla ytterligare information.</value>
   </data>
@@ -697,7 +697,7 @@ Vill du fortsätta?</value>
     <value>Filen kan vara skadad eller från en äldre inkompatibel version av HandBrake</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake enkodar redan en fil.</value>
+    <value>ReBrake enkodar redan en fil.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Stoppa den aktuella enkodningen. Starta om HandBrake om problemet kvarstår.</value>
@@ -1144,7 +1144,7 @@ Tips: Beteendet för filöverskrivning kan styras i inställningarna.</value>
     <value>Töm loggfiler äldre än 7 dagar</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Om HandBrake</value>
+    <value>Om ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Avancerat</value>
@@ -1442,7 +1442,7 @@ VLC och MPC-HC stöds. Övriga uppspelare kan också fungera men har inte testat
     <value>Bildinställningar:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Avsluta HandBrake</value>
+    <value>Avsluta ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Starta om alla jobb igen</value>
@@ -1697,7 +1697,7 @@ VLC och MPC-HC stöds. Övriga uppspelare kan också fungera men har inte testat
     <value>Använd systemets språk</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Om HandBrake</value>
+    <value>Om ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Eller släpp en fil, ett antal filer eller mapp här ...</value>
@@ -2544,10 +2544,10 @@ Du kan ändra ditt val senare genom att ändra alternativet i Inställningar -&g
 Endast köfiler från den aktuella versionen stöds.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Din HandBrake-enkodning är färdig!</value>
+    <value>Din ReBrake-enkodning är färdig!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Din HandBrake-kö är färdig!</value>
+    <value>Din ReBrake-kö är färdig!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Detta kommer även inaktivera alternativet för visning av aviseringar från Windows aktivitetsfält på 'När färdig'-fliken. Återaktivera dessa om du vill återaktivera denna funktion.</value>
@@ -2613,7 +2613,7 @@ Endast köfiler från den aktuella versionen stöds.</value>
     <value>Föredrar användningen av flera mediamotorer som stöds för att snabba upp en enstaka enkodning. Inaktivera för att tillåta lastbalansering av parallella enkodningar mellan mediamotorer.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Öppna HandBrake</value>
+    <value>Öppna ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Stöd för hårdvaruenkodning har inaktiverats eftersom det är en vanlig orsak till uppstartsproblem.
@@ -2623,13 +2623,13 @@ Endast köfiler från den aktuella versionen stöds.</value>
 Stöd för hårdvaruenkodning kan återaktiveras i inställningarna.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake kunde inte startas.</value>
+    <value>ReBrake kunde inte startas.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Återställ säkert läge</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Starta om HandBrake.</value>
+    <value>Starta om ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Exportera köstatistik (csv)</value>

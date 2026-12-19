@@ -198,10 +198,10 @@ MA 02110-1301, USA.
     <value>Oletko varma?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake koodaa jo.</value>
+    <value>ReBrake koodaa jo.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Jonossa on töitä, joilla on sama kohdesijainti. Valitse tälle työlle toinen sijainti.
@@ -370,12 +370,12 @@ Jos jatkat, kuvaan polttamattomat tekstitykset menetetään.</value>
     <value>Kelvollisia lähteitä tai nimikkeitä ei löytynyt.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake ei kykene koodaamaan valittua lähdettä, koska se ei löytänyt siitä koodattavaksi kelvollisia nimekkeitä. Tämä voi johtuu seuraavista syistä:
+    <value>ReBrake ei kykene koodaamaan valittua lähdettä, koska se ei löytänyt siitä koodattavaksi kelvollisia nimekkeitä. Tämä voi johtuu seuraavista syistä:
 
 – Kunkin lähdenimekkeen kesto on alle ”Asetukset &gt; Lisäasetukset” -kohdassa anneetun ”Nimekkeen vähimmäiskesto” -arvon.
-– Lähdetiedosto ei ole kelvollinen videotiedosto ja on muotoa, jota HandBrake ei tue.
+– Lähdetiedosto ei ole kelvollinen videotiedosto ja on muotoa, jota ReBrake ei tue.
 – Tiedostoon ei ole lukuoikeuksia tai toinen sovellus on lukinnut sen.
-– Lähde on kopio- tai DRM-suojattu. Huomaa, ettei HandBrake tue kopiosuojausten poistamista.
+– Lähde on kopio- tai DRM-suojattu. Huomaa, ettei ReBrake tue kopiosuojausten poistamista.
 
 Lisätietoa voi löytyä toimintalokista.</value>
   </data>
@@ -700,7 +700,7 @@ Haluatko jatkaa?</value>
     <value>Tiedosto voi olla vioittunut tai vanhemmasta, epäyhteensopivasta HandBraken versiosta.</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake koodaa jo tiedostoa.</value>
+    <value>ReBrake koodaa jo tiedostoa.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Pysäytä nykyinen koodaus. Jos ongelma toistuu, käynnistä HandBrake uudelleen.</value>
@@ -1147,7 +1147,7 @@ Vihje: Tiedoston korvaamista voi hallita asetuksista.</value>
     <value>Tyhjennä 7 päivää vanhemmat lokit</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Tietoa HandBrakestä</value>
+    <value>Tietoa ReBrakestä</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Lisäasetukset</value>
@@ -1445,7 +1445,7 @@ VLC ja MPC-HC ovat tuettuja, muut toistimet voivat toimia, mutta sitä ei ole va
     <value>Kuva-asetukset:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Lopeta HandBrake</value>
+    <value>Lopeta ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Yritä kaikkia töitä uudelleen</value>
@@ -1700,7 +1700,7 @@ VLC ja MPC-HC ovat tuettuja, muut toistimet voivat toimia, mutta sitä ei ole va
     <value>Käytä järjestelmän kieltä</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Tietoa HandBrakestä</value>
+    <value>Tietoa ReBrakestä</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Tai pudota tähän tiedosto tai tiedostoja…</value>
@@ -2547,10 +2547,10 @@ Valinnan voi muuttaa milloin vain kohdasta Asetukset → Yleisasetukset → Etsi
 Vain nykyisen version jonotiedostoja tuetaan.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>HandBrake-koodauksesi on valmis!</value>
+    <value>ReBrake-koodauksesi on valmis!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>HandBrake-jonosi on valmis!</value>
+    <value>ReBrake-jonosi on valmis!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Tämä poistaa käytöstä myös näytä ikkunat -tehtäväpalkki-ilmoitusten valinnat ”Kun valmista” -välilehdeltä. Ota ne uudelleen käyttöön, jos haluat aktivoida piirteen uudelleen.</value>
@@ -2616,7 +2616,7 @@ Vain nykyisen version jonotiedostoja tuetaan.</value>
     <value>Suosii monien mediamoottorien käyttöä yksittäisen koodauksen nopeuttamiseksi, jos sitä tuetaan. Poista käytöstä, jos haluat käyttää useampien rinnakkaisten koodausten kuorman tasapainotusta mediamoottorien välillä.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Avaa HandBrake</value>
+    <value>Avaa ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Laitteistokoodaustuki on poistettu käytöstä, koska se on tavallinen syy käynnistysvaikeuksiin.
@@ -2626,13 +2626,13 @@ Vain nykyisen version jonotiedostoja tuetaan.</value>
 Laitteistokoodaustuen voi ottaa uudelleen käyttöön asetuksista.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake ei kyennyt käynnistymään.</value>
+    <value>ReBrake ei kyennyt käynnistymään.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Käynnistä vikasietotilassa</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Käynnistä HandBrake uudelleen.</value>
+    <value>Käynnistä ReBrake uudelleen.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Vientijonon tilastotiedot (CSV)</value>

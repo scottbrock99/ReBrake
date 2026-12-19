@@ -196,10 +196,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Вы уверены?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake уже кодирует.</value>
+    <value>ReBrake уже кодирует.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Есть задания в очереди с тем же путем назначения. Пожалуйста, выберите другой путь для этого задания.
@@ -369,12 +369,12 @@ Foreign Audio Preferred, else First - Если существует дорожк
     <value>Действительный источник или заголовки не найдены.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake will not be able to encode the selected source as it did not find a valid source with titles to encode. This could be due to one of the following reasons:
+    <value>ReBrake will not be able to encode the selected source as it did not find a valid source with titles to encode. This could be due to one of the following reasons:
 
 - The duration of each source title is below the "Minimum Title Duration" threshold option in 'Preferences &gt; Advanced'. 
-- The source file is not a valid video file or is in a format that HandBrake does not support.
+- The source file is not a valid video file or is in a format that ReBrake does not support.
 - You may not have read access to the file or another application may have a lock on the file. 
-- The source may be copy protected or include DRM. Please note that HandBrake does not support the removal of copy protections.
+- The source may be copy protected or include DRM. Please note that ReBrake does not support the removal of copy protections.
 
 The Activity log may have further information.</value>
   </data>
@@ -699,7 +699,7 @@ Encoding 1 Job</value>
     <value>Файл может быть поврежден или относится к старой версии HandBrake</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake уже кодирует файл.</value>
+    <value>ReBrake уже кодирует файл.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Пожалуйста, остановите кодирование. Если проблема сохранится, перезапустите HandBrake.</value>
@@ -1146,7 +1146,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>Очищать файлы журнала старше 7 дней</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>О HandBrake</value>
+    <value>О ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Расширенные</value>
@@ -1444,7 +1444,7 @@ VLC and MPC-HC are supported. Other players may also work but are not validated.
     <value>Настройки изображения:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Выйти из HandBrake</value>
+    <value>Выйти из ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Повторить все задания</value>
@@ -1699,7 +1699,7 @@ VLC and MPC-HC are supported. Other players may also work but are not validated.
     <value>Использовать системный язык</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>О HandBrake</value>
+    <value>О ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Или перетащите файл(ы) или папку сюда...</value>
@@ -2544,7 +2544,7 @@ You can change your choice at any time by changing the options in Preferences -&
 Only queue files from the current version are supported.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Ваше кодирование в HandBrake завершено!</value>
+    <value>Ваше кодирование в ReBrake завершено!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
     <value>Ваша очередь в Handbrake обработана!</value>
@@ -2613,7 +2613,7 @@ Only queue files from the current version are supported.</value>
     <value>Prefers the use of multiple media engines to speed up a single encode where supported. Disable to allow load balancing multiple parallel encodes across media engines.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Открыть HandBrake</value>
+    <value>Открыть ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Hardware encoding support has been disabled as it is a common cause of start-up issues.
@@ -2629,7 +2629,7 @@ Hardware encoding support can be re-enabled in preferences. </value>
     <value>Reset Safe Mode</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Пожалуйста, перезапустите HandBrake!</value>
+    <value>Пожалуйста, перезапустите ReBrake!</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Export Queue Statistics Data (csv)</value>

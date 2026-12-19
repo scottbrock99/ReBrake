@@ -195,10 +195,10 @@ avec ce programme; sinon écrivez à la Free Software Foundation, Inc.,
     <value>Êtes-vous sûr ?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake est déjà en train d'encoder.</value>
+    <value>ReBrake est déjà en train d'encoder.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Il y a des tâches dans la file d'attente avec le même chemin de destination. Veuillez choisir un chemin différent pour cette tâche.
@@ -367,12 +367,12 @@ Si vous continuez, vos sous-titres non-incrustés seront perdus.</value>
     <value>Aucune source ou titre valide trouvé.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake ne pourra pas encoder la source sélectionnée, car il n'a pas trouvé de source valide avec des titres à encoder. Cela pourrait être dû à l'une des raisons suivantes :
+    <value>ReBrake ne pourra pas encoder la source sélectionnée, car il n'a pas trouvé de source valide avec des titres à encoder. Cela pourrait être dû à l'une des raisons suivantes :
 
 - La durée de chaque titre source est inférieure à l'option de seuil "Durée Minimale du Titre" dans "Préférences &gt; Avancées".
-- Le fichier source n'est pas un fichier vidéo valide ou est dans un format non pris en charge par HandBrake.
+- Le fichier source n'est pas un fichier vidéo valide ou est dans un format non pris en charge par ReBrake.
 - Il se peut que vous n'ayez pas les droits d'accès en lecture au fichier ou qu'une autre application détienne un verrou sur celui-ci.
-- La source peut être protégée contre la copie ou inclure un DRM. Veuillez noter que HandBrake ne prend pas en charge la suppression des protections contre la copie.
+- La source peut être protégée contre la copie ou inclure un DRM. Veuillez noter que ReBrake ne prend pas en charge la suppression des protections contre la copie.
 
 Le journal d'activité peut contenir des informations supplémentaires.</value>
   </data>
@@ -697,7 +697,7 @@ Souhaitez-vous continuer ?</value>
     <value>Le fichier est peut-être corrompu ou provient d'une ancienne version incompatible d'HandBrake.</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake est déjà en train d'encoder un fichier</value>
+    <value>ReBrake est déjà en train d'encoder un fichier</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Veuillez arrêter l'encodage en cours. Si le problème persiste, redémarrez HandBrake.</value>
@@ -1442,7 +1442,7 @@ VLC et MPC-HC sont pris en charge. D'autres lecteurs peuvent également fonction
     <value>Paramètres d'image :</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Fermer HandBrake</value>
+    <value>Fermer ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Relancer tous les tâches</value>
@@ -2544,10 +2544,10 @@ Vous pouvez revenir sur ce choix à tout moment en modifiant l'option dans Préf
 Seul les fichier de file d'attente de la version actuelle sont supportés.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Votre encodage HandBrake est terminé !</value>
+    <value>Votre encodage ReBrake est terminé !</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Votre file d'attente HandBrake est complétée !</value>
+    <value>Votre file d'attente ReBrake est complétée !</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Cela désactivera également les options d'affichage des notifications de la barre des tâches Windows dans l'onglet "Lorsque Terminé". Réactivez-les si vous souhaitez réactiver cette fonctionnalité.</value>
@@ -2613,7 +2613,7 @@ Seul les fichier de file d'attente de la version actuelle sont supportés.</valu
     <value>Préférer l'utilisation de plusieurs moteurs média pour accélérer un unique encodage lorsque supporté. Déactiver pour autoriser la répartition en parallèle de plusieurs encodages sur les moteurs médias.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Ouvrir HandBrake</value>
+    <value>Ouvrir ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Le support d'encodage matériel a été désactivé, car il est une source courante de problèmes de démarrage.
@@ -2623,13 +2623,13 @@ Seul les fichier de file d'attente de la version actuelle sont supportés.</valu
 Le support de l'encodage matériel peut être réactivé depuis les préférences.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake n'a pas pu démarer.</value>
+    <value>ReBrake n'a pas pu démarer.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Réinitialiser le mode Sans-Échec</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Veuillez redémarrer HandBrake.</value>
+    <value>Veuillez redémarrer ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Données de Statistiques des Files d'Attente (csv)</value>

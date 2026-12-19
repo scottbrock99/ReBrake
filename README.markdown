@@ -1,45 +1,59 @@
-# HandBrake [![macOS Build](https://github.com/HandBrake/HandBrake/workflows/macOS%20build/badge.svg)](https://github.com/HandBrake/HandBrake/actions?query=workflow%3A%22macOS+build%22) [![Windows Build](https://github.com/HandBrake/HandBrake/workflows/Windows%20Build/badge.svg)](https://github.com/HandBrake/HandBrake/actions?query=workflow%3A%22Windows+Build%22) [![Linux Build](https://github.com/HandBrake/HandBrake/workflows/Linux%20Build/badge.svg)](https://github.com/HandBrake/HandBrake/actions?query=workflow%3A%22Linux+Build%22)
+<img src="graphics/rebrake/rebrake-icon.png" alt="ReBrake icon" width="96" align="right" />
 
+# ReBrake
 
-HandBrake is an open-source video transcoder available for Linux, Mac, and Windows, licensed under the [GNU General Public License (GPL) Version 2](LICENSE).
+**ReBrake** is an unofficial Windows build of [HandBrake](https://handbrake.fr) 1.9.2 that adds a lossless **Remux** mode. It can re-encode, like HandBrake, or remux.
 
-HandBrake takes videos you already have and makes new ones that work on your mobile phone, tablet, TV media player, game console, computer, or web browser—nearly anything that supports modern video formats.
+> ReBrake is not made, endorsed or supported by the HandBrake Team. Please don't ask them for help with it. Everything that comes from HandBrake belongs to its authors, and you can get the original at [handbrake.fr](https://handbrake.fr).
 
-HandBrake works with most common video files and formats, including ones created by consumer and professional video cameras, mobile devices such as phones and tablets, game and computer screen recordings, and DVD and Blu-ray discs. HandBrake leverages tools such as FFmpeg, x264, and x265 to create new MP4 or MKV video files from these *Sources*.
+## Download
 
-For information on downloading, building/installing, and using HandBrake, see the official [HandBrake Documentation](https://handbrake.fr/docs).
+Get the installer from the [**Releases**](../../releases) page (Windows 10/11, 64-bit). No separate .NET install is needed.
 
-## Community Support
+The installer isn't code-signed, so Windows may show **"Windows protected your PC"**. Click **More info → Run anyway**.
 
-Visit the [HandBrake Community Forums](https://forum.handbrake.fr/).
+ReBrake installs separately from HandBrake and keeps its own settings in `%AppData%\ReBrake`, so both can be installed side by side.
 
-For information on HandBrake's community support channels, please see [Community Support](https://handbrake.fr/docs/en/latest/help/community-support.html).
+## What's added
 
-Our [community rules](https://forum.handbrake.fr/app.php/rules) and [code of conduct](https://github.com/HandBrake/HandBrake/blob/master/CODE_OF_CONDUCT.md) apply to both our site and GitHub.
+Everything in HandBrake 1.9.2 works as before. On top of that, ReBrake adds:
 
+- **Remux window** (toolbar button, Tools menu, or **Ctrl+R**). It copies streams into a new container without re-encoding, so there's no quality loss and it runs about as fast as a file copy.
+  - **Containers:** MKV, MP4, M4V, MOV and TS.
+  - **Track picking:** keep or drop each video, audio and subtitle track, and set language, title, Default and Forced flags.
+  - **Select all / Deselect all** for audio and subtitle tracks.
+  - **English subtitles only:** on by default. Subtitles tagged in other languages start unticked.
+  - **Add subtitles from a file:** .srt, .ass/.ssa, .vtt, .sup, .idx/.sub. A name like `Movie.en.forced.srt` sets the language and Forced flag, and Windows-1252 SRT files are read correctly.
+  - **Batch queue:** add files or whole folders, or drag them in. Batch rules can keep only certain audio and subtitle languages for every file.
+  - **Safe output:** the source file is never overwritten, and HEVC is tagged `hvc1` in MP4 for Apple and TV playback. A clear note explains anything a container can't hold, such as image subtitles in MP4.
+- **Theme switch:** Tools → Theme → Light / Dark / Match Windows.
+- **Its own name, icon and settings folder.** Update checks are turned off, because HandBrake's updater would replace ReBrake with stock HandBrake.
 
-## Contributing
+## How Remux works
 
-We welcome most contributions. While it is our goal to allow everyone to contribute, contributions not meeting the project's goals or  standards may be rejected.
+Remux uses a bundled [FFmpeg](https://ffmpeg.org) (`ffmpeg.exe`/`ffprobe.exe`) to stream-copy the selected tracks. The code is in:
 
-Please read our [guide to contributing](https://handbrake.fr/docs/en/latest/contributing/contribute.html). This will provide you with all the information you need to start contributing to the project. 
+- `win/CS/HandBrakeWPF/Services/Remux/` (probing, building the FFmpeg command, running it with progress)
+- `win/CS/HandBrakeWPF/ViewModels/RemuxViewModel.cs` and `win/CS/HandBrakeWPF/Views/RemuxView.xaml` (the window)
 
-## Translations
+## Building
 
-We are now accepting translations via  [Transifex](https://www.transifex.com/HandBrakeProject/public) 
+ReBrake changes only the Windows GUI (`win/CS`). The installer bundles:
 
-Please read our [Translations Guide](https://github.com/HandBrake/HandBrake/blob/master/TRANSLATION.markdown) and follow the instructions if you are interested in joining the translation effort.
+- the official HandBrake 1.9.2 engine (`hb.dll`) from the HandBrake release, and
+- a 64-bit GPL FFmpeg build from [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds).
 
+To build the GUI with the .NET 8 SDK:
 
-## Additional Information
+```
+dotnet publish win/CS/HandBrakeWPF/HandBrakeWPF.csproj -c Release -r win-x64 --self-contained true
+dotnet publish win/CS/HandBrake.Worker/HandBrake.Worker.csproj -c Release -r win-x64 --self-contained true
+```
 
-[Application / Project Information](https://github.com/HandBrake/HandBrake/wiki/Application-Information)  
-[Authors](AUTHORS.markdown)  
-[License](LICENSE)  
-[News](NEWS.markdown)  
+Put `hb.dll` next to `ReBrake.exe`, and `ffmpeg.exe` and `ffprobe.exe` in an `ffmpeg` subfolder.
 
-## Special Thanks
+## License
 
-<a href="https://www.macstadium.com/"><img width="200" alt="MacStadium" src="https://uploads-ssl.webflow.com/5ac3c046c82724970fc60918/5c019d917bba312af7553b49_MacStadium-developerlogo.png"></a>
+ReBrake is licensed under the [GNU General Public License, version 2](LICENSE), like HandBrake. This repository is the complete source for ReBrake's changes. The FFmpeg build it bundles is also GPL; its source is available from [FFmpeg](https://ffmpeg.org/download.html) and [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds).
 
-and to many others who have contributed! [Thanks](THANKS.markdown)
+HandBrake is © the HandBrake Team. See [AUTHORS.markdown](AUTHORS.markdown).

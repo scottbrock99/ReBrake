@@ -1,0 +1,286 @@
+<Window x:Class="HandBrakeWPF.Views.RemuxView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:Converters="clr-namespace:HandBrakeWPF.Converters"
+        xmlns:Helpers="clr-namespace:HandBrakeWPF.Helpers"
+        Title="{Binding Title}"
+        Width="1180"
+        Height="760"
+        MinWidth="860"
+        MinHeight="560"
+        AllowDrop="True"
+        Drop="Window_Drop"
+        DragOver="Window_DragOver"
+        WindowStartupLocation="CenterScreen"
+        TextOptions.TextFormattingMode="Display">
+
+    <Window.Resources>
+        <!-- Column headers can't see the grid's data; they bind through this proxy instead. -->
+        <Helpers:BindingProxy x:Key="Proxy" Data="{Binding}" />
+        <Converters:BooleanToVisibilityConverter x:Key="boolToVisConverter" />
+
+        <Style x:Key="ToolButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Padding" Value="10,4" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="MinWidth" Value="80" />
+        </Style>
+
+        <Style x:Key="SectionHeader" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Margin" Value="0,10,0,4" />
+        </Style>
+
+        <Style TargetType="DataGrid" BasedOn="{StaticResource {x:Type DataGrid}}">
+            <Setter Property="AutoGenerateColumns" Value="False" />
+            <Setter Property="CanUserAddRows" Value="False" />
+            <Setter Property="CanUserDeleteRows" Value="False" />
+            <Setter Property="CanUserReorderColumns" Value="False" />
+            <Setter Property="CanUserResizeRows" Value="False" />
+            <Setter Property="HeadersVisibility" Value="Column" />
+            <Setter Property="SelectionMode" Value="Single" />
+            <Setter Property="GridLinesVisibility" Value="Horizontal" />
+            <Setter Property="RowHeaderWidth" Value="0" />
+            <Setter Property="MaxHeight" Value="190" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="RowBackground" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="#888888" />
+        </Style>
+
+        <!-- Shared column templates -->
+        <DataTemplate x:Key="IncludeCell">
+            <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center"
+                      IsChecked="{Binding Include, UpdateSourceTrigger=PropertyChanged}" ToolTip="Keep this track" />
+        </DataTemplate>
+        <DataTemplate x:Key="DefaultCell">
+            <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center"
+                      IsChecked="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}" ToolTip="Player picks this track automatically" />
+        </DataTemplate>
+        <DataTemplate x:Key="ForcedCell">
+            <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center"
+                      IsChecked="{Binding IsForced, UpdateSourceTrigger=PropertyChanged}" ToolTip="Forced subtitles (foreign-language parts only)" />
+        </DataTemplate>
+        <DataTemplate x:Key="LanguageCell">
+            <ComboBox IsEditable="True" MinWidth="70"
+                      ItemsSource="{Binding DataContext.LanguageCodes, RelativeSource={RelativeSource AncestorType=Window}}"
+                      Text="{Binding Language, UpdateSourceTrigger=LostFocus}"
+                      ToolTip="ISO 639-2 code, e.g. eng, spa, fre, jpn" />
+        </DataTemplate>
+        <DataTemplate x:Key="TitleCell">
+            <TextBox Text="{Binding Title, UpdateSourceTrigger=LostFocus}" MinWidth="120" BorderThickness="0" Background="Transparent" VerticalAlignment="Center" />
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel Margin="10">
+
+        <!-- Toolbar -->
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+            <Button Content="Add Files…" Command="{Binding AddFilesCommand}" Style="{StaticResource ToolButton}" />
+            <Button Content="Add Folder…" Command="{Binding AddFolderCommand}" Style="{StaticResource ToolButton}" />
+            <Button Content="Remove" Command="{Binding RemoveItemCommand}" Style="{StaticResource ToolButton}" />
+            <Button Content="Clear Finished" Command="{Binding ClearFinishedCommand}" Style="{StaticResource ToolButton}" />
+            <Separator Margin="6,2,12,2" Style="{StaticResource {x:Static ToolBar.SeparatorStyleKey}}" />
+            <Button Content="▶  Start Remux" Command="{Binding StartCommand}" Style="{StaticResource ToolButton}" FontWeight="SemiBold" MinWidth="120" />
+            <Button Content="■  Stop" Command="{Binding StopCommand}" Style="{StaticResource ToolButton}" />
+        </StackPanel>
+
+        <!-- Status bar -->
+        <Border DockPanel.Dock="Bottom" Padding="2,6,2,0">
+            <TextBlock Text="{Binding StatusText}" TextTrimming="CharacterEllipsis" />
+        </Border>
+
+        <!-- Output settings -->
+        <GroupBox DockPanel.Dock="Bottom" Header="Output" Margin="0,8,0,0" Padding="6" IsEnabled="{Binding IsNotRunning}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Container:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <StackPanel Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal">
+                    <ComboBox ItemsSource="{Binding Containers}" SelectedItem="{Binding Container}" Width="90" />
+                    <TextBlock Text="{Binding ContainerHint}" VerticalAlignment="Center" Margin="10,0,0,0" Opacity="0.75" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <TextBlock Grid.Row="1" Text="Save to:" VerticalAlignment="Center" Margin="0,6,8,0" />
+                <Grid Grid.Row="1" Grid.Column="1" Margin="0,6,0,0">
+                    <TextBox Text="{Binding OutputFolder, UpdateSourceTrigger=PropertyChanged}" VerticalContentAlignment="Center" x:Name="OutputFolderBox" />
+                    <TextBlock Text="Same folder as each source file" IsHitTestVisible="False" Opacity="0.5" Margin="6,0" VerticalAlignment="Center">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Text, ElementName=OutputFolderBox}" Value="">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+                <StackPanel Grid.Row="1" Grid.Column="2" Orientation="Horizontal" Margin="6,6,0,0">
+                    <Button Content="Browse…" Command="{Binding BrowseOutputCommand}" Padding="10,2" />
+                    <Button Content="Open" Command="{Binding OpenOutputCommand}" Padding="10,2" Margin="6,0,0,0" />
+                </StackPanel>
+
+                <WrapPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,8,0,0">
+                    <CheckBox Content="Keep chapters" IsChecked="{Binding KeepChapters}" Margin="0,0,16,0" />
+                    <CheckBox Content="Keep fonts / attachments (MKV)" IsChecked="{Binding KeepAttachments}" Margin="0,0,16,0" />
+                    <CheckBox Content="Web optimized (MP4)" IsChecked="{Binding FastStart}" IsEnabled="{Binding IsMp4Output}" Margin="0,0,16,0" />
+                    <CheckBox Content="English subtitles only" IsChecked="{Binding EnglishSubtitlesOnly}" Margin="0,0,16,0"
+                              ToolTip="Untick subtitles in other languages when files are added. Untagged subtitles stay ticked." />
+                    <CheckBox Content="Overwrite existing files" IsChecked="{Binding Overwrite}" />
+                </WrapPanel>
+
+                <Expander Grid.Row="3" Grid.ColumnSpan="3" Header="Batch track rules (apply to every file in the queue)" Margin="0,8,0,0">
+                    <WrapPanel Margin="4,6,0,0">
+                        <TextBlock Text="Keep audio languages:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <TextBox Text="{Binding AudioLanguages, UpdateSourceTrigger=PropertyChanged}" Width="140" ToolTip="e.g. eng, jpn  (blank = keep all audio)" />
+                        <TextBlock Text="Subtitles:" VerticalAlignment="Center" Margin="18,0,6,0" />
+                        <ComboBox ItemsSource="{Binding SubtitleRules}" SelectedItem="{Binding SubtitleRule}" Width="170" />
+                        <TextBox Text="{Binding SubtitleLanguages, UpdateSourceTrigger=PropertyChanged}" Width="140" Margin="6,0,0,0"
+                                 IsEnabled="{Binding IsSubtitleLanguageRule}" ToolTip="e.g. eng, spa" />
+                        <Button Content="Apply to All Files" Command="{Binding ApplyRulesCommand}" Padding="10,2" Margin="12,0,0,0" />
+                    </WrapPanel>
+                </Expander>
+            </Grid>
+        </GroupBox>
+
+        <!-- Main area: queue + selected file -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="360" MinWidth="240" />
+                <ColumnDefinition Width="6" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Queue -->
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Text="Queue  (drop videos or a folder here)" Style="{StaticResource SectionHeader}" Margin="0,0,0,4" />
+                <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}" HorizontalContentAlignment="Stretch"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="2,4">
+                                <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding SourcePath}" />
+                                <TextBlock Text="{Binding Summary}" Opacity="0.7" FontSize="11" />
+                                <Grid Margin="0,3,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <ProgressBar Value="{Binding Progress}" Maximum="100" Height="6" VerticalAlignment="Center" />
+                                    <TextBlock Grid.Column="1" Text="{Binding StatusText}" FontSize="11" Margin="8,0,0,0" MinWidth="70" />
+                                </Grid>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </DockPanel>
+
+            <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" Background="Transparent" />
+
+            <!-- Selected file -->
+            <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" Padding="4,0,0,0">
+                <Grid>
+                    <TextBlock Text="Select a file in the queue to choose its tracks."
+                               HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.6" Margin="0,80,0,0"
+                               Visibility="{Binding HasSelection, Converter={StaticResource boolToVisConverter}, ConverterParameter=true}" />
+
+                    <StackPanel DataContext="{Binding SelectedItem}"
+                                Visibility="{Binding DataContext.HasSelection, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource boolToVisConverter}}"
+                                IsEnabled="{Binding DataContext.IsNotRunning, RelativeSource={RelativeSource AncestorType=Window}}">
+
+                        <TextBlock Text="{Binding FileName}" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,2" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Text="{Binding SourcePath}" Opacity="0.6" FontSize="11" TextTrimming="CharacterEllipsis" />
+
+                        <Border Margin="0,8,0,0" Padding="8" BorderThickness="1" CornerRadius="3" BorderBrush="#888888">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Message}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="Show file" VerticalAlignment="Top" Padding="8,2" Margin="8,0,0,0"
+                                        Command="{Binding DataContext.OpenOutputCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+                                <TextBox Text="{Binding Message, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" MaxHeight="120" VerticalScrollBarVisibility="Auto" />
+                            </DockPanel>
+                        </Border>
+
+                        <TextBlock Text="Video" Style="{StaticResource SectionHeader}" />
+                        <DataGrid ItemsSource="{Binding VideoTracks}">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn Header="Keep" CellTemplate="{StaticResource IncludeCell}" Width="50" />
+                                <DataGridTextColumn Header="Track" Binding="{Binding DisplayName}" IsReadOnly="True" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <TextBlock Text="Audio" Style="{StaticResource SectionHeader}" />
+                        <DataGrid ItemsSource="{Binding AudioTracks}">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn CellTemplate="{StaticResource IncludeCell}" Width="100">
+                                    <DataGridTemplateColumn.Header>
+                                        <CheckBox IsChecked="{Binding Data.SelectedItem.AllAudioIncluded, Source={StaticResource Proxy}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                  Content="{Binding Data.SelectedItem.AllAudioLabel, Source={StaticResource Proxy}, FallbackValue='Select all'}"
+                                                  ToolTip="Tick or untick every track in this list" />
+                                    </DataGridTemplateColumn.Header>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="Track" Binding="{Binding DisplayName}" IsReadOnly="True" Width="*" />
+                                <DataGridTemplateColumn Header="Language" CellTemplate="{StaticResource LanguageCell}" Width="90" />
+                                <DataGridTemplateColumn Header="Title" CellTemplate="{StaticResource TitleCell}" Width="170" />
+                                <DataGridTemplateColumn Header="Default" CellTemplate="{StaticResource DefaultCell}" Width="60" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+
+                        <DockPanel Margin="0,10,0,4">
+                            <TextBlock Text="Subtitles" Style="{StaticResource SectionHeader}" Margin="0" VerticalAlignment="Center" />
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button Content="Add Subtitle File…" Padding="10,2" Command="{Binding DataContext.AddSubtitleCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+                            </StackPanel>
+                        </DockPanel>
+                        <DataGrid ItemsSource="{Binding SubtitleTracks}" SelectedItem="{Binding DataContext.SelectedSubtitle, RelativeSource={RelativeSource AncestorType=Window}}">
+                            <DataGrid.Columns>
+                                <DataGridTemplateColumn CellTemplate="{StaticResource IncludeCell}" Width="100">
+                                    <DataGridTemplateColumn.Header>
+                                        <CheckBox IsChecked="{Binding Data.SelectedItem.AllSubtitlesIncluded, Source={StaticResource Proxy}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                  Content="{Binding Data.SelectedItem.AllSubtitlesLabel, Source={StaticResource Proxy}, FallbackValue='Select all'}"
+                                                  ToolTip="Tick or untick every track in this list" />
+                                    </DataGridTemplateColumn.Header>
+                                </DataGridTemplateColumn>
+                                <DataGridTextColumn Header="Track" Binding="{Binding DisplayName}" IsReadOnly="True" Width="*" />
+                                <DataGridTemplateColumn Header="Language" CellTemplate="{StaticResource LanguageCell}" Width="90" />
+                                <DataGridTemplateColumn Header="Title" CellTemplate="{StaticResource TitleCell}" Width="150" />
+                                <DataGridTemplateColumn Header="Default" CellTemplate="{StaticResource DefaultCell}" Width="60" />
+                                <DataGridTemplateColumn Header="Forced" CellTemplate="{StaticResource ForcedCell}" Width="56" />
+                                <DataGridTemplateColumn Width="34">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Button Content="✕" Padding="4,0" ToolTip="Remove this subtitle file"
+                                                    Visibility="{Binding IsExternal, Converter={StaticResource boolToVisConverter}}"
+                                                    Command="{Binding DataContext.RemoveSubtitleCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                    CommandParameter="{Binding}" />
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                        <TextBlock Margin="0,4,0,0" Opacity="0.65" FontSize="11" TextWrapping="Wrap"
+                                   Text="Only the subtitles inside the video are listed. To add one from a file, use Add Subtitle File… or drop .srt, .ass, .sup or .idx files on this window." />
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </DockPanel>
+</Window>

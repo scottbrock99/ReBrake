@@ -43,6 +43,8 @@
                              MouseDoubleClick="AboutTextBox_OnMouseDoubleClick" x:Name="versionTextBox" />
                 </StackPanel>
 
+                <TextBlock Grid.Row="0" Margin="5,40,0,0" TextWrapping="Wrap" FontWeight="SemiBold"
+                           Text="ReBrake is HandBrake 1.9.2 with an added lossless Remux mode (Ctrl+R). It is an unofficial build, not supported by the HandBrake Team. Licensed under the GNU GPL v2." />
                 <StackPanel Orientation="Horizontal" Grid.Row="1"  Margin="5,5,0,0">
                     <TextBlock Text="{x:Static Properties:Resources.AboutView_Website}" />
                     <TextBlock>           

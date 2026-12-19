@@ -186,10 +186,10 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 0211
     <value>您確定嗎？</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake 已經在編碼。</value>
+    <value>ReBrake 已經在編碼。</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>佇列中有目的地路徑相同的工作。請為此工作選擇另一個路徑。
@@ -359,12 +359,12 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 0211
     <value>未發現有效的來源或標題。</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake will not be able to encode the selected source as it did not find a valid source with titles to encode. This could be due to one of the following reasons:
+    <value>ReBrake will not be able to encode the selected source as it did not find a valid source with titles to encode. This could be due to one of the following reasons:
 
 - The duration of each source title is below the "Minimum Title Duration" threshold option in 'Preferences &gt; Advanced'. 
-- The source file is not a valid video file or is in a format that HandBrake does not support.
+- The source file is not a valid video file or is in a format that ReBrake does not support.
 - You may not have read access to the file or another application may have a lock on the file. 
-- The source may be copy protected or include DRM. Please note that HandBrake does not support the removal of copy protections.
+- The source may be copy protected or include DRM. Please note that ReBrake does not support the removal of copy protections.
 
 The Activity log may have further information.</value>
   </data>
@@ -687,7 +687,7 @@ Encoding 1 Job</value>
     <value>檔案可能已毀損或來自較舊的 HandBrake。</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake 已在編碼檔案。</value>
+    <value>ReBrake 已在編碼檔案。</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>請停止目前的編碼工作。若此問題持續發生，請重開 HandBrake。</value>
@@ -1135,7 +1135,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>清除久於 7 天前的紀錄檔</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>關於 HandBrake</value>
+    <value>關於 ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>進階</value>
@@ -1433,7 +1433,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>影像設定：</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>離開 HandBrake</value>
+    <value>離開 ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>重試所有工作</value>
@@ -1688,7 +1688,7 @@ Hint: File overwrite behaviour can be controlled in preferences. </value>
     <value>使用系統語言</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>關於 HandBrake</value>
+    <value>關於 ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Or drop a file, set of files or folder here ...</value>
@@ -2535,10 +2535,10 @@ You can drag/drop or enter the text above.</value>
 僅支援目前版本的佇列檔案。</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>HandBrake 編碼已完成！</value>
+    <value>ReBrake 編碼已完成！</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>HandBrake 佇列作業已完成！</value>
+    <value>ReBrake 佇列作業已完成！</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>這也會隱藏「當完成時」分頁的 Windows 工作列通知選項。若要使用，須再啟動此功能。</value>
@@ -2604,7 +2604,7 @@ You can drag/drop or enter the text above.</value>
     <value>Prefers the use of multiple media engines to speed up a single encode where supported. Disable to allow load balancing multiple parallel encodes across media engines.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>開啟 HandBrake</value>
+    <value>開啟 ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Hardware encoding support has been disabled as it is a common cause of start-up issues.
@@ -2614,13 +2614,13 @@ You can drag/drop or enter the text above.</value>
 Hardware encoding support can be re-enabled in preferences. </value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake 無法啟動。</value>
+    <value>ReBrake 無法啟動。</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Reset Safe Mode</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>請重新啟動 HandBrake。</value>
+    <value>請重新啟動 ReBrake。</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>匯出佇列統計資料 (CSV)</value>

@@ -1,16 +1,16 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows10.0.17763.0</TargetFramework>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
-    <PackageId>HandBrake</PackageId>
+    <PackageId>ReBrake</PackageId>
     <Authors>HandBrake Team</Authors>
     <Company>HandBrake Team</Company>
-    <Product>HandBrake</Product>
+    <Product>ReBrake</Product>
     <Copyright>Copyright © 2003-2024 HandBrake Team</Copyright>
-    <Description>HandBrake is an open-source, GPL-licensed, multiplatform,video transcoder.</Description>
+    <Description>ReBrake: HandBrake 1.9.2 with a lossless Remux mode. GPL-licensed.</Description>
     <PackageProjectUrl>https://handbrake.fr</PackageProjectUrl>
     <RepositoryUrl>https://github.com/HandBrake/HandBrake</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
@@ -18,9 +18,9 @@
     <Version>1.9.2</Version>
     <Platforms>AnyCPU</Platforms>
     <PlatformTarget>AnyCPU</PlatformTarget>
-    <ApplicationIcon>handbrakepineapple.ico</ApplicationIcon>
+    <ApplicationIcon>rebrake.ico</ApplicationIcon>
     <StartupObject />
-    <AssemblyName>HandBrake</AssemblyName>
+    <AssemblyName>ReBrake</AssemblyName>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <LangVersion>latest</LangVersion>
@@ -68,6 +68,8 @@
 
   <ItemGroup>
     <Resource Include="handbrakepineapple.ico" />
+    <Resource Include="rebrake.ico" />
+    <Resource Include="Views\Images\Remux.png" />
     <Resource Include="Views\Images\close64.png" />
     <Resource Include="Views\Images\close64_dark.png" />
     <Resource Include="Views\Images\Complete.png" />

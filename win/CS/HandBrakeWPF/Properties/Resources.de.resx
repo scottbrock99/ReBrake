@@ -198,10 +198,10 @@ Franklin Street, Fifth Floor, Boston, MA 02110-1301, USA.</value>
     <value>Sind Sie sicher?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake encodiert bereits.</value>
+    <value>ReBrake encodiert bereits.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>In der Warteschlange gibt es Aufgaben mit demselben Zielpfad. Bitte wählen Sie einen anderen Pfad für diese Aufgabe.
@@ -369,12 +369,12 @@ Beim Fortfahren gehen nicht-eingebrannte Untertitel verloren.</value>
     <value>Keine gültige Quelle oder Titel gefunden</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake ist nicht in der Lage, die ausgewählte Quelle zu kodieren, da es keine gültige Quelle mit zu kodierenden Titeln gefunden hat. Dies könnte an einem der folgenden Gründe liegen:
+    <value>ReBrake ist nicht in der Lage, die ausgewählte Quelle zu kodieren, da es keine gültige Quelle mit zu kodierenden Titeln gefunden hat. Dies könnte an einem der folgenden Gründe liegen:
 
 - Die Dauer der einzelnen Quellentitel liegt unter der Schwellenwertoption "Minimale Titeldauer" in "Einstellungen &gt; Erweitert". 
-- Die Quelldatei ist keine gültige Videodatei oder hat ein Format, das HandBrake nicht unterstützt.
+- Die Quelldatei ist keine gültige Videodatei oder hat ein Format, das ReBrake nicht unterstützt.
 - Sie haben möglicherweise keinen Lesezugriff auf die Datei oder eine andere Anwendung hat die Datei gesperrt. 
-- Die Quelle kann kopiergeschützt sein oder DRM enthalten. Bitte beachten Sie, dass HandBrake das Entfernen von Kopierschutzmechanismen nicht unterstützt.
+- Die Quelle kann kopiergeschützt sein oder DRM enthalten. Bitte beachten Sie, dass ReBrake das Entfernen von Kopierschutzmechanismen nicht unterstützt.
 
 Das Aktivitätsprotokoll kann weitere Informationen enthalten.</value>
   </data>
@@ -699,7 +699,7 @@ Soll fortgefahren werden?</value>
     <value>Die Datei ist möglicherweise beschädigt oder von einer älteren und inkompatiblen Version von HandBrake</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake encodiert bereits eine Datei.</value>
+    <value>ReBrake encodiert bereits eine Datei.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Bitte das momentane Encodieren stoppen. Falls das Problem anhält, bitte HandBrake neu starten.</value>
@@ -1146,7 +1146,7 @@ Hinweis: Das Verhalten beim Überschreiben von Dateien kann in den Einstellungen
     <value>Log-Dateien die älter als 7 Tage sind löschen </value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Über HandBrake</value>
+    <value>Über ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Erweitert</value>
@@ -1444,7 +1444,7 @@ Es werden VLC und MPC-HC unterstützt. Andere Media-Player können auch funktion
     <value>Bildparameter:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>HandBrake beenden</value>
+    <value>ReBrake beenden</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Alle Aufgaben wiederholen</value>
@@ -1699,7 +1699,7 @@ Es werden VLC und MPC-HC unterstützt. Andere Media-Player können auch funktion
     <value>Systemsprache verwenden</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Über HandBrake</value>
+    <value>Über ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Oder hier eine Datei, Dateien oder einen Ordner ablegen …</value>
@@ -2546,10 +2546,10 @@ Dies kann jederzeit in den Einstellungen unter General -&gt; Auf Updates prüfen
 Es werden nur Warteschlangen-Dateien der aktuellen Version unterstützt.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Die HandBrake-Encodierung ist fertig!</value>
+    <value>Die ReBrake-Encodierung ist fertig!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Die HandBrake-Warteschlange ist fertig!</value>
+    <value>Die ReBrake-Warteschlange ist fertig!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Dadurch werden auch die Optionen zum Anzeigen von Benachrichtigungen in der Windows-Taskleiste auf der Registerkarte 'Wenn fertig' deaktiviert. Aktivieren Sie diese wieder, wenn Sie diese Funktion wieder aktivieren möchten.</value>
@@ -2615,7 +2615,7 @@ Es werden nur Warteschlangen-Dateien der aktuellen Version unterstützt.</value>
     <value>Bevorzugt die Verwendung mehrerer Medien-Engines, um eine einzelne Kodierung zu beschleunigen, sofern unterstützt. Deaktivieren Sie diese Option, um einen Lastausgleich für mehrere parallele Kodierungen über verschiedene Medien-Engines hinweg zu ermöglichen.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>HandBrake öffnen</value>
+    <value>ReBrake öffnen</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Die Unterstützung der Hardware-Kodierung wurde deaktiviert, da sie eine häufige Ursache für Startprobleme ist.
@@ -2625,13 +2625,13 @@ Es werden nur Warteschlangen-Dateien der aktuellen Version unterstützt.</value>
 Die Unterstützung der Hardware-Kodierung kann in den Einstellungen wieder aktiviert werden. </value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake war nicht in der Lage zu starten.</value>
+    <value>ReBrake war nicht in der Lage zu starten.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Abgesicherter Modus zurücksetzen</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Bitte HandBrake neu starten.</value>
+    <value>Bitte ReBrake neu starten.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Statistik der Warteschlange exportieren (csv)</value>

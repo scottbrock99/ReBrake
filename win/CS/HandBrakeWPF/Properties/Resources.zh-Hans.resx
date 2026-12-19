@@ -190,10 +190,10 @@ GNU 通用公共许可证的条款重新发布它和/或修改它；
     <value>您确定吗？</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake 已在进行编码。</value>
+    <value>ReBrake 已在进行编码。</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>队列中有相同目标路径的任务。请为这项任务选择一个不同的路径。
@@ -689,7 +689,7 @@ Foreign Audio Preferred, else First：如果存在外语轨道，则会将其烧
     <value>文件可能损坏或是来自旧的不兼容版本的HandBrake</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake已经在编码文件中。</value>
+    <value>ReBrake已经在编码文件中。</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>请停止当前编码。如果问题依然存在，请重启HandBrake。</value>
@@ -1136,7 +1136,7 @@ Foreign Audio Preferred, else First：如果存在外语轨道，则会将其烧
     <value>清理7天前的日志文件</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>关于 HandBrake</value>
+    <value>关于 ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>高级</value>
@@ -1434,7 +1434,7 @@ Foreign Audio Preferred, else First：如果存在外语轨道，则会将其烧
     <value>图像设置：</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>退出HandBrake</value>
+    <value>退出ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>重试所有任务</value>
@@ -1689,7 +1689,7 @@ Foreign Audio Preferred, else First：如果存在外语轨道，则会将其烧
     <value>使用系统语言</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>关于 HandBrake</value>
+    <value>关于 ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>可以将一个文件、多个文件或文件夹拖放到此处......</value>
@@ -2536,10 +2536,10 @@ Foreign Audio Preferred, else First：如果存在外语轨道，则会将其烧
 只有当前版本的队列文件才被支持。</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>HandBrake 编码已完成！</value>
+    <value>ReBrake 编码已完成！</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>HandBrake 队列已完成！</value>
+    <value>ReBrake 队列已完成！</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>这也将禁用 "完成时" 标签上的显示窗口任务栏通知选项。如果你想重新激活这个功能，请重新启用这些选项。</value>
@@ -2605,7 +2605,7 @@ Foreign Audio Preferred, else First：如果存在外语轨道，则会将其烧
     <value>如果支持的话，优先使用多个媒体引擎来加速一个编码任务。禁用此选项会把多个平行编码任务平均分配到各媒体引擎。</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>打开 HandBrake</value>
+    <value>打开 ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>硬件编码支持已被禁用，因为这是启动问题的一个常见原因。
@@ -2615,13 +2615,13 @@ Foreign Audio Preferred, else First：如果存在外语轨道，则会将其烧
 硬件编码支持可以在首选项中重新启用。</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake 无法启动。</value>
+    <value>ReBrake 无法启动。</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>重启至安全模式</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>请重新启动 HandBrake。</value>
+    <value>请重新启动 ReBrake。</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>导出队列统计数据 (csv)</value>

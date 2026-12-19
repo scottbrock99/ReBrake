@@ -243,6 +243,10 @@ namespace HandBrakeWPF
         
         private static void CheckForUpdateCheckPermission(IUserSettingService userSettingService)
         {
+            // ReBrake: HandBrake's updater would replace this build with stock HandBrake, so it stays off.
+            userSettingService.SetUserSetting(UserSettingConstants.UpdateStatus, false);
+            return;
+
             if (Portable.IsPortable() && !Portable.IsUpdateCheckEnabled())
             {
                 return; // If Portable Mode has disabled it, don't bother the user. Just accept it's disabled. 

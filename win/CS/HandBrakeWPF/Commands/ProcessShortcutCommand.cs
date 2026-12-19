@@ -76,6 +76,12 @@ namespace HandBrakeWPF.Commands
                     mainViewModel.OpenQueueWindow();
                 }
 
+                // Open Remux Window (Ctrl+R) - ReBrake
+                if (gesture.Modifiers == ModifierKeys.Control && gesture.Key == Key.R)
+                {
+                    mainViewModel.OpenRemuxWindow();
+                }
+
                 // Add to Queue (Alt+A)
                 if (gesture.Modifiers == ModifierKeys.Alt && gesture.Key == Key.A)
                 {

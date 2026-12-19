@@ -137,7 +137,7 @@ namespace HandBrakeWPF.Utilities
         /// </returns>
         public static bool IsPidACurrentHandBrakeInstance(int id)
         {
-            List<int> ids = Process.GetProcessesByName("HandBrake").Select(process => process.Id).ToList();
+            List<int> ids = Process.GetProcessesByName(Process.GetCurrentProcess().ProcessName).Select(process => process.Id).ToList();
             return ids.Contains(id);
         }
     }

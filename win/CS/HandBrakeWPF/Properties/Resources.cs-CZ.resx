@@ -187,10 +187,10 @@ Kopii Obecné veřejné licence GNU jste měli obdržet spolu s tímto programem
     <value>Opravdu to chcete provést?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake již konvertuje.</value>
+    <value>ReBrake již konvertuje.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Ve frontě jsou úlohy se stejnou cilovou cestou. Prosím, vyberte jinou cílovou cestu pro tuto úlohu.
@@ -357,12 +357,12 @@ Pokud nezměníte nastavení vámi zvolených titulků, pak budou zachovány jen
     <value>Nebyl nalezen žádný přijatelný zdroj nebo titul.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake nebude moci konvertovat vybraný zdroj, jelikož nenašel platný zdroj s tituly. Může to být z důvodů:
+    <value>ReBrake nebude moci konvertovat vybraný zdroj, jelikož nenašel platný zdroj s tituly. Může to být z důvodů:
 
 - Délka jednotlivého zdroje s tituly je nižší, než "Minimální Délka Titulů" v nabídce 'Nastavení &gt; Pokročilé'.
-- Zdrojový soubor není platný video soubor nebo je ve formátu, který HandBrake nepodporuje.
+- Zdrojový soubor není platný video soubor nebo je ve formátu, který ReBrake nepodporuje.
 - Možná nemáte oprávnění ke čtení souboru nebo jiná aplikace používá stejný soubor.
-- Zdroj může být chráněný proti kopírování nebo obsahovat DRM. Vemte prosím na vědomí, že HandBrake nepodporuje odstranění ochrany proti kopírování.
+- Zdroj může být chráněný proti kopírování nebo obsahovat DRM. Vemte prosím na vědomí, že ReBrake nepodporuje odstranění ochrany proti kopírování.
 
 Protokol Aktivit může obsahovat více informací.</value>
   </data>
@@ -685,7 +685,7 @@ Chcete pokračovat?</value>
     <value>Soubor buď pochází ze starší nepodporované verze HandBrake nebo je poškozen.</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake již konvertuje soubor.</value>
+    <value>ReBrake již konvertuje soubor.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Prosím zastavte probíhající konverzi. Pokud problém přetrvá, restartujte prosím HandBrake.</value>
@@ -1132,7 +1132,7 @@ Nápověda: Přepis souborů si lze nastavit v nastavení.</value>
     <value>Smazat soubory protokolů starší než 7 dní</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>O HandBrake</value>
+    <value>O ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Pokročilé</value>
@@ -1430,7 +1430,7 @@ VLC a MPC-HC jsou podporovány. Ostatní přehrávače fungují možná také, a
     <value>Nastavení obrazu:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Ukončit HandBrake</value>
+    <value>Ukončit ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Resetovat všechny úlohy</value>
@@ -1685,7 +1685,7 @@ VLC a MPC-HC jsou podporovány. Ostatní přehrávače fungují možná také, a
     <value>Používat Jazyk Systému</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>O HandBrake</value>
+    <value>O ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Or drop a file, set of files or folder here ...</value>
@@ -2532,10 +2532,10 @@ You can change your choice at any time by changing the options in Preferences -&
 Only queue files from the current version are supported.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Your HandBrake encode is done!</value>
+    <value>Your ReBrake encode is done!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Your HandBrake queue is done!</value>
+    <value>Your ReBrake queue is done!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>This will also disable the show windows taskbar notifications options on the 'When Done' tab. Re-enable these if you want to re-activate this feature.</value>
@@ -2601,7 +2601,7 @@ Only queue files from the current version are supported.</value>
     <value>Prefers the use of multiple media engines to speed up a single encode where supported. Disable to allow load balancing multiple parallel encodes across media engines.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Open HandBrake</value>
+    <value>Open ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Hardware encoding support has been disabled as it is a common cause of start-up issues.
@@ -2611,13 +2611,13 @@ Only queue files from the current version are supported.</value>
 Hardware encoding support can be re-enabled in preferences. </value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake was unable to start.</value>
+    <value>ReBrake was unable to start.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Reset Safe Mode</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Please restart HandBrake.</value>
+    <value>Please restart ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Export Queue Statistics Data (csv)</value>

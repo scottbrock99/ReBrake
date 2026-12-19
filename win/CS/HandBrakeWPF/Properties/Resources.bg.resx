@@ -195,10 +195,10 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Сигурен ли сте?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake вече кодира.</value>
+    <value>ReBrake вече кодира.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Има задачи на опашката със същия изходен път. Моля, изберете различен път за тази задача.
@@ -366,12 +366,12 @@ Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.<
     <value>Не са открити валиден източник или заглавия.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake няма да може да кодира избрания източник, понеже не откри валиден източник със заглавия за кодиране. Това може да се дължи на една от следните причини:
+    <value>ReBrake няма да може да кодира избрания източник, понеже не откри валиден източник със заглавия за кодиране. Това може да се дължи на една от следните причини:
 
 - Продължителността на всяко заглавие на източника е под долната граница на "Минимална продължителност на заглавие" в "Предпочитания &gt; Разширени".
-- Файлът източник не е валиден видеофайл или е във формат, който не се поддържа от HandBrake.
+- Файлът източник не е валиден видеофайл или е във формат, който не се поддържа от ReBrake.
 - Може да нямате достъп за четене на файла или друго приложение може да заключва файла.
-- Източникът може да е копие, защитено или включващо DRM. HandBrake не поддържа премахването на защитите на копие.
+- Източникът може да е копие, защитено или включващо DRM. ReBrake не поддържа премахването на защитите на копие.
 
 В дневника на дейностите може да има допълнителна информация.</value>
   </data>
@@ -694,7 +694,7 @@ No encoded files will be deleted with this operation. </value>
     <value>Файлът може да е повреден или от по-стара несъвместима версия на HandBrake</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake вече кодира файл.</value>
+    <value>ReBrake вече кодира файл.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Моля, прекратете текущото кодиране. Ако проблемът продължи, рестартирайте HandBrake.</value>
@@ -1141,7 +1141,7 @@ No encoded files will be deleted with this operation. </value>
     <value>Изчисти файл-дневници по-стари от 7 дни</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>Относно HandBrake</value>
+    <value>Относно ReBrake</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Разширени</value>
@@ -1439,7 +1439,7 @@ VLC и MPC-HC се поддържат. Други плеъри може да р�
     <value>Настройки на картината:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>Изход от HandBrake</value>
+    <value>Изход от ReBrake</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Повторен опит на всички задачи</value>
@@ -1694,7 +1694,7 @@ VLC и MPC-HC се поддържат. Други плеъри може да р�
     <value>Използвай системния език</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>Относно HandBrake</value>
+    <value>Относно ReBrake</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Or drop a file, set of files or folder here ...</value>
@@ -2542,10 +2542,10 @@ You can drag/drop or enter the text above.</value>
 Поддържат се само файлове на опашката от настоящата версия.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>Вашето кодиране с HandBrake е завършено!</value>
+    <value>Вашето кодиране с ReBrake е завършено!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>Вашата опашка в HandBrake е завършена!</value>
+    <value>Вашата опашка в ReBrake е завършена!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Това ще спре и опциите за показване на известия в лентата на задачите на Windows в раздела "При завършване". Разрешете ги отново, ако искате пак да активирате това свойство.</value>
@@ -2611,7 +2611,7 @@ You can drag/drop or enter the text above.</value>
     <value>Предпочита употребата на множество енкодери, за да забърза едно кодиране, когато се поддържа. Изключи тази настройка, за да се позволи балансиране на натоварването между едновременни кодирания между различните енкодери.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Отвори HandBrake</value>
+    <value>Отвори ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Поддръжката за хардуерно кодиране беше спряна, защото често е причината при проблеми по време на стартиране.
@@ -2621,13 +2621,13 @@ You can drag/drop or enter the text above.</value>
 Поддръжката за хардуерно кодиране може да се пусне отново в настройки.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake не успя да стартира.</value>
+    <value>ReBrake не успя да стартира.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Рестартирай безопасен режим</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Моля, рестартирате HandBrake.</value>
+    <value>Моля, рестартирате ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Експортиране на статистики за опашката (csv)</value>

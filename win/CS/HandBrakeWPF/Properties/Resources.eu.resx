@@ -193,10 +193,10 @@ Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 0211
     <value>Ziur zaude?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake kodetzen ari da dagoeneko.</value>
+    <value>ReBrake kodetzen ari da dagoeneko.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Ilaran helmuga bide bera duten lanak daude. Mesedez, aukeratu beste bide bat lan honetarako.
@@ -365,12 +365,12 @@ Jarraitzen baduzu, erre gabeko azpitituluak galdu egingo dira.</value>
     <value>Ez da balio duen fitxategirik aurkitu.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake-ek ezingo du hautatutako fitxategia kodetu, ez baitu kodetzeko tituluak dituen iturri baliozkorik aurkitu. Hau arrazoi hauetako baten ondorioz izan daiteke:
+    <value>ReBrake-ek ezingo du hautatutako fitxategia kodetu, ez baitu kodetzeko tituluak dituen iturri baliozkorik aurkitu. Hau arrazoi hauetako baten ondorioz izan daiteke:
 
 - Fitxategiaren titulu bakoitzaren iraupena "Ezarpenak &gt; Aurreratua" atalean "Tituluen gutxieneko iraupena" aukeraren azpitik dago.
-- Fitxategia ez da baliozko bideo fitxategi bat edo HandBrake-ek onartzen ez duen formatu batean dago.
+- Fitxategia ez da baliozko bideo fitxategi bat edo ReBrake-ek onartzen ez duen formatu batean dago.
 - Baliteke fitxategia irakurtzeko sarbiderik ez izatea edo beste aplikazio batek fitxategia blokeatuta izatea.
-- Iturria kopietatik babestuta egon daiteke edo DRM darama. Kontuan izan HandBrake-ek ezin dituela kopien babesak kendu.
+- Iturria kopietatik babestuta egon daiteke edo DRM darama. Kontuan izan ReBrake-ek ezin dituela kopien babesak kendu.
 
 Aktibitateen erregistroak informazio gehiago izan dezake.</value>
   </data>
@@ -694,7 +694,7 @@ Jarraitu nahi duzu?</value>
     <value>Baliteke fitxategia hondatuta egotea edo HandBrake-ren bertsio zaharrago bateraezin batekoa izatea</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake fitxategi bat kodetzen ari da dagoeneko.</value>
+    <value>ReBrake fitxategi bat kodetzen ari da dagoeneko.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Mesedez, gelditu uneko kodetzea. Arazoak jarraitzen badu, mesedez berrabiarazi HandBrake.</value>
@@ -1141,7 +1141,7 @@ Aholkua: fitxategiak gainidazteko portaera hobespenetatik kontrola daiteke.</val
     <value>Garbitu 7 egun baino zaharragoak diren erregistro-fitxategiak</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>HandBrake-ri buruz</value>
+    <value>ReBrake-ri buruz</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Aurreratua</value>
@@ -1439,7 +1439,7 @@ VLC eta MPC-HC onartzen dira. Beste errepdroduktore batzuek ere egin dezakete, b
     <value>Irudiaren ezarpenak:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>HandBrake itxi</value>
+    <value>ReBrake itxi</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Saiatu berriro lan guztiak</value>
@@ -1694,7 +1694,7 @@ VLC eta MPC-HC onartzen dira. Beste errepdroduktore batzuek ere egin dezakete, b
     <value>Erabili sistemaren hizkuntza</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>HandBrake-ri buruz</value>
+    <value>ReBrake-ri buruz</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Edo arrastatu hona fitxategi, fitxategi-multzo edo karpeta bat ...</value>
@@ -2541,10 +2541,10 @@ Zure aukera edonoiz alda dezakezu hemen: Ezarpenak -&gt; Orokorra -&gt; Bilatu e
 Uneko bertsioko ilara fitxategiak soilik onartzen dira.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>HandBrake-ek kodetzea bukatu du!</value>
+    <value>ReBrake-ek kodetzea bukatu du!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>HandBrake-ek ilara bukatu du!</value>
+    <value>ReBrake-ek ilara bukatu du!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Honek desgaitu egingo du ataza-barrako jakinarazpenen aukerak ikustea 'Bukatzean' leihoan. Birgaitu eginbide hau berriro aktibatu nahi baduzu.</value>
@@ -2610,7 +2610,7 @@ Uneko bertsioko ilara fitxategiak soilik onartzen dira.</value>
     <value>Onartzen den kasuetan, kodetze bakarra bizkortzeko hainbat multimedia-motor erabiltzea hobesten du. Desgaitu karga orekatzeko aldi bereko hainbat kodetze multimedia-motorretan.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>Ireki HandBrake</value>
+    <value>Ireki ReBrake</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Hardwarearen kodetze euskarria desgaitu egin da, abiarazte arazoren batengatik izan daiteke.
@@ -2620,13 +2620,13 @@ Uneko bertsioko ilara fitxategiak soilik onartzen dira.</value>
 Hardwarearen kodetze euskarria berriro gaitu daiteke ezarpenetan.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake ezin izan da abiatu.</value>
+    <value>ReBrake ezin izan da abiatu.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Berrezarri modu segurua</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Mesedez, berrabiarazi HandBrake.</value>
+    <value>Mesedez, berrabiarazi ReBrake.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Esportatu ilararen estatistika datuak (csv)</value>

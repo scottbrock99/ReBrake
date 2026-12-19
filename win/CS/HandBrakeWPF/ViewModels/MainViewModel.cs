@@ -974,6 +974,66 @@ namespace HandBrakeWPF.ViewModels
             WindowHelper.ShowWindow<IQueueViewModel, QueueView>(this.windowManager);
         }
 
+        // ReBrake: quick Light / Dark / System theme switch (Tools > Theme).
+        public bool IsThemeLight => this.CurrentThemeMode == DarkThemeMode.Light;
+
+        public bool IsThemeDark => this.CurrentThemeMode == DarkThemeMode.Dark;
+
+        public bool IsThemeSystem => this.CurrentThemeMode == DarkThemeMode.System;
+
+        private DarkThemeMode CurrentThemeMode => (DarkThemeMode)this.userSettingService.GetUserSetting<int>(UserSettingConstants.DarkThemeMode);
+
+        public void SetThemeLight() => this.SwitchTheme(DarkThemeMode.Light);
+
+        public void SetThemeDark() => this.SwitchTheme(DarkThemeMode.Dark);
+
+        public void SetThemeSystem() => this.SwitchTheme(DarkThemeMode.System);
+
+        private void SwitchTheme(DarkThemeMode mode)
+        {
+            if (mode == this.CurrentThemeMode)
+            {
+                return;
+            }
+
+            this.userSettingService.SetUserSetting(UserSettingConstants.DarkThemeMode, (int)mode);
+            this.NotifyOfPropertyChange(() => this.IsThemeLight);
+            this.NotifyOfPropertyChange(() => this.IsThemeDark);
+            this.NotifyOfPropertyChange(() => this.IsThemeSystem);
+
+            if (this.IsEncoding)
+            {
+                MessageBox.Show("The new theme will be used the next time ReBrake starts.", "ReBrake", MessageBoxButton.OK, MessageBoxImage.Information);
+                return;
+            }
+
+            MessageBoxResult restart = MessageBox.Show("Restart ReBrake now to switch the theme?", "ReBrake", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            if (restart == MessageBoxResult.Yes && !string.IsNullOrEmpty(Environment.ProcessPath))
+            {
+                Process.Start(new ProcessStartInfo(Environment.ProcessPath) { UseShellExecute = true });
+                Application.Current.Shutdown();
+            }
+        }
+
+        private static RemuxViewModel remuxViewModel;
+
+        /// <summary>
+        /// ReBrake: opens the Remux (no re-encode) window. The queue survives closing the window.
+        /// The source loaded in the main window, if it is a single file, is added for convenience.
+        /// </summary>
+        public async void OpenRemuxWindow()
+        {
+            remuxViewModel ??= new RemuxViewModel();
+            this.windowManager.ShowWindow<RemuxView>(remuxViewModel);
+
+            string source = this.CurrentTask?.Source;
+            if (!remuxViewModel.IsRunning && !string.IsNullOrEmpty(source) && System.IO.File.Exists(source) && RemuxViewModel.IsVideoFile(source)
+                && !remuxViewModel.Items.Any(i => string.Equals(i.SourcePath, source, StringComparison.OrdinalIgnoreCase)))
+            {
+                await remuxViewModel.AddPathsAsync(new[] { source });
+            }
+        }
+
         public void OpenPreviewWindow()
         {
             if (!string.IsNullOrEmpty(this.CurrentTask.Source) && !this.StaticPreviewViewModel.IsOpen)

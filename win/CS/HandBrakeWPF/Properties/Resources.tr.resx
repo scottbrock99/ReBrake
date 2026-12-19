@@ -197,10 +197,10 @@ Kısmi Çeviri Düzenlemesi: Bulentbt5 </value>
     <value>Emin misiniz?</value>
   </data>
   <data name="HandBrake_Title" xml:space="preserve">
-    <value>HandBrake</value>
+    <value>ReBrake</value>
   </data>
   <data name="Main_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake zaten kodlama yapıyor.</value>
+    <value>ReBrake zaten kodlama yapıyor.</value>
   </data>
   <data name="Main_DuplicateDestinationOnQueue" xml:space="preserve">
     <value>Kuyrukta aynı hedef yola sahip işler var. Lütfen bu iş için farklı bir yol seçin.
@@ -369,12 +369,12 @@ Devam ederseniz, yanmayan alt yazılarınız kaybolur.</value>
     <value>Geçerli bir kaynak veya başlık bulunamadı.</value>
   </data>
   <data name="Main_ScanNoTitlesFoundMessage" xml:space="preserve">
-    <value>HandBrake, kodlanacak başlıklara sahip geçerli bir kaynak bulamadığı için seçilen kaynağı kodlayamaz. Bu, aşağıdaki nedenlerden biri olabilir:
+    <value>ReBrake, kodlanacak başlıklara sahip geçerli bir kaynak bulamadığı için seçilen kaynağı kodlayamaz. Bu, aşağıdaki nedenlerden biri olabilir:
 
 - Her kaynak başlığın süresi, 'Tercihler &gt; Gelişmiş' bölümündeki "Minimum Başlık Süresi" eşik seçeneğinin altındadır. 
-- Kaynak dosya geçerli bir video dosyası değil veya HandBrake'in desteklemediği bir biçimdedir.
+- Kaynak dosya geçerli bir video dosyası değil veya ReBrake'in desteklemediği bir biçimdedir.
 - Dosyaya okuma erişiminiz olmayabilir veya başka bir uygulamanın dosya üzerinde bir kilidi olabilir. 
-- Kaynak kopya korumalı olabilir veya DRM içerebilir. HandBrake'nin kopya korumalarının kaldırılmasını desteklemediğini lütfen unutmayın.
+- Kaynak kopya korumalı olabilir veya DRM içerebilir. ReBrake'nin kopya korumalarının kaldırılmasını desteklemediğini lütfen unutmayın.
 
 Etkinlik günlüğünde daha fazla bilgi bulabilirsiniz.</value>
   </data>
@@ -697,7 +697,7 @@ Devam etmek istiyor musunuz? </value>
     <value>Dosya bozulmuş veya HandBrake'nin daha eski bir uyumsuz sürümünden olabilir</value>
   </data>
   <data name="Queue_AlreadyEncoding" xml:space="preserve">
-    <value>HandBrake zaten bir dosyayı kodluyor.</value>
+    <value>ReBrake zaten bir dosyayı kodluyor.</value>
   </data>
   <data name="Queue_AlreadyEncodingSolution" xml:space="preserve">
     <value>Lütfen şu anki kodlamayı durdurun. Sorun devam ederse, lütfen HandBrake'yi yeniden başlatın.</value>
@@ -1144,7 +1144,7 @@ Devam etmek istiyor musunuz? </value>
     <value>7 günden daha eski olan Günlük dosyalarını temizle</value>
   </data>
   <data name="Options_About" xml:space="preserve">
-    <value>HandBrake Hakkında</value>
+    <value>ReBrake Hakkında</value>
   </data>
   <data name="Options_Advanced" xml:space="preserve">
     <value>Gelişmiş</value>
@@ -1442,7 +1442,7 @@ VLC ve MPC-HC desteklenmektedir. Diğer oynatıcılar da çalışabilir ancak do
     <value>Resim Ayarları:</value>
   </data>
   <data name="WhenDone_QuitHandBrake" xml:space="preserve">
-    <value>HandBrake'ten Çık</value>
+    <value>ReBrake'ten Çık</value>
   </data>
   <data name="QueueView_ResetAllJobs" xml:space="preserve">
     <value>Tüm Görevleri Yeniden Dene</value>
@@ -1697,7 +1697,7 @@ VLC ve MPC-HC desteklenmektedir. Diğer oynatıcılar da çalışabilir ancak do
     <value>Sistem Dilini Kullan</value>
   </data>
   <data name="SourceSelection_AboutHandBrake" xml:space="preserve">
-    <value>HandBrake Hakkında</value>
+    <value>ReBrake Hakkında</value>
   </data>
   <data name="SourceSelection_DropFileHere" xml:space="preserve">
     <value>Ya da buraya bir dosya, dosya kümesi veya klasör sürükleyip bırakın ...</value>
@@ -2544,10 +2544,10 @@ Tercihler -&gt; Genel -&gt; Güncellemeleri Kontrol Et bölümündeki seçenekle
 Yalnızca mevcut sürümdeki kuyruk dosyaları desteklenir.</value>
   </data>
   <data name="Notifications_EncodeDone" xml:space="preserve">
-    <value>HandBrake kodlamanız tamamlandı!</value>
+    <value>ReBrake kodlamanız tamamlandı!</value>
   </data>
   <data name="Notifications_QueueDone" xml:space="preserve">
-    <value>HandBrake görev sıranız tamamlandı!</value>
+    <value>ReBrake görev sıranız tamamlandı!</value>
   </data>
   <data name="OptionsView_NotificationRemovalSubText" xml:space="preserve">
     <value>Bu aynı zamanda 'Bittiğinde' sekmesindeki Windows görev çubuğu bildirimlerini göster seçeneklerini de devre dışı bırakacaktır. Bu özelliği yeniden etkinleştirmek istiyorsanız bunları yeniden etkinleştirin.</value>
@@ -2613,7 +2613,7 @@ Yalnızca mevcut sürümdeki kuyruk dosyaları desteklenir.</value>
     <value>Desteklendiğinde tek bir kodlamayı hızlandırmak için birden çok medya motorunun kullanımını tercih eder. Medya motorları arasında birden çok paralel kodlamanın yük dengelemesine izin vermek için devre dışı bırakın.</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
-    <value>HandBrake'i aç</value>
+    <value>ReBrake'i aç</value>
   </data>
   <data name="Startup_UnableToStartInfo" xml:space="preserve">
     <value>Başlatma sorunlarının yaygın bir nedeni olduğu için donanım kodlama desteği devre dışı bırakıldı.
@@ -2623,13 +2623,13 @@ Yalnızca mevcut sürümdeki kuyruk dosyaları desteklenir.</value>
 Donanım kodlama desteği tercihlerde yeniden etkinleştirilebilir.</value>
   </data>
   <data name="Startup_UnableToStart" xml:space="preserve">
-    <value>HandBrake başlatılamadı.</value>
+    <value>ReBrake başlatılamadı.</value>
   </data>
   <data name="OptionsView_ResetSafeMode" xml:space="preserve">
     <value>Güvenli Modu Sıfırla</value>
   </data>
   <data name="OptionsView_ResetSafeModeMessage" xml:space="preserve">
-    <value>Lütfen HandBrake'i yeniden başlatın.</value>
+    <value>Lütfen ReBrake'i yeniden başlatın.</value>
   </data>
   <data name="Debug_QueueDataExport" xml:space="preserve">
     <value>Sıra İstatistikleri Verilerini Dışa Aktar (csv)</value>

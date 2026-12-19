@@ -1,4 +1,4 @@
-// --------------------------------------------------------------------------------------------------------------------
+﻿// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="IMainViewModel.cs" company="HandBrake Project (http://handbrake.fr)">
 //   This file is part of the HandBrake source code - It may be used under the terms of the GNU General Public License.
 // </copyright>
@@ -47,6 +47,8 @@ namespace HandBrakeWPF.ViewModels.Interfaces
         /// Open the Queue Window.
         /// </summary>
         void OpenQueueWindow();
+
+        void OpenRemuxWindow();
 
         /// <summary>
         /// Add the current task to the queue.
