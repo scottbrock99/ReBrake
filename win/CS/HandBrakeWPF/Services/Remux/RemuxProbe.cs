@@ -16,6 +16,7 @@ namespace HandBrakeWPF.Services.Remux
     using System.Linq;
     using System.Text;
     using System.Text.Json;
+    using System.Threading;
     using System.Threading.Tasks;
 
     public static class RemuxProbe
@@ -246,12 +247,23 @@ namespace HandBrakeWPF.Services.Remux
             return v.ValueKind == JsonValueKind.String ? v.GetString() : v.ToString();
         }
 
-        private static async Task<string> RunProbeAsync(string ffprobePath, string file)
+        /// <summary>How long ffprobe may take to read one file before we give up.</summary>
+        public static TimeSpan ProbeTimeout { get; set; } = TimeSpan.FromSeconds(60);
+
+        private static Task<string> RunProbeAsync(string ffprobePath, string file)
+        {
+            // Run entirely off the UI thread: starting a process can block (antivirus scanning a new exe),
+            // and reading a file that isn't local yet (OneDrive, network share) can take a long time.
+            return Task.Run(() => RunProbeCoreAsync(ffprobePath, file));
+        }
+
+        private static async Task<string> RunProbeCoreAsync(string ffprobePath, string file)
         {
             ProcessStartInfo psi = new ProcessStartInfo(ffprobePath)
             {
                 UseShellExecute = false,
                 CreateNoWindow = true,
+                RedirectStandardInput = true,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
                 StandardOutputEncoding = Encoding.UTF8,
@@ -262,12 +274,34 @@ namespace HandBrakeWPF.Services.Remux
                 psi.ArgumentList.Add(a);
             }
 
+            RemuxLog.Write($"probe start: {file}");
+            Stopwatch clock = Stopwatch.StartNew();
             using Process p = Process.Start(psi) ?? throw new InvalidOperationException("Could not start ffprobe.");
+            p.StandardInput.Close(); // ffprobe never needs input; a closed stdin means it can never wait on it.
+
             Task<string> stdout = p.StandardOutput.ReadToEndAsync();
             Task<string> stderr = p.StandardError.ReadToEndAsync();
-            await p.WaitForExitAsync();
-            string output = await stdout;
-            string error = await stderr;
+
+            using (CancellationTokenSource timeout = new CancellationTokenSource(ProbeTimeout))
+            {
+                try
+                {
+                    await p.WaitForExitAsync(timeout.Token).ConfigureAwait(false);
+                }
+                catch (OperationCanceledException)
+                {
+                    try { p.Kill(true); } catch { /* already gone */ }
+                    RemuxLog.Write($"probe TIMEOUT after {clock.Elapsed.TotalSeconds:0}s: {file}");
+                    throw new TimeoutException(
+                        $"Reading {Path.GetFileName(file)} took longer than {ProbeTimeout.TotalSeconds:0} seconds, so it was skipped. " +
+                        "If the file is in OneDrive or on a network drive and isn't fully downloaded, or is still being copied, " +
+                        "try again once it's available.");
+                }
+            }
+
+            string output = await stdout.ConfigureAwait(false);
+            string error = await stderr.ConfigureAwait(false);
+            RemuxLog.Write($"probe done in {clock.Elapsed.TotalSeconds:0.0}s, exit {p.ExitCode}: {file}" + (string.IsNullOrWhiteSpace(error) ? string.Empty : " | " + error.Trim()));
 
             if (p.ExitCode != 0 || string.IsNullOrWhiteSpace(output))
             {

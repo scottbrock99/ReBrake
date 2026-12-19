@@ -70,6 +70,53 @@ namespace HandBrakeWPF.ViewModels
             this.OpenOutputCommand = new DelegateCommand(p => this.OpenOutput(p as RemuxItem ?? this.SelectedItem));
             this.StartCommand = new DelegateCommand(async _ => await this.StartAsync(), _ => !this.IsRunning && this.Items.Any(i => IsQueued(i.Status)));
             this.StopCommand = new DelegateCommand(_ => this.cancellation?.Cancel(), _ => this.IsRunning);
+
+            this.Items.CollectionChanged += (s, e) =>
+            {
+                this.OnPropertyChanged(nameof(this.HasItems));
+                this.OnPropertyChanged(nameof(this.PositionText));
+                this.OnPropertyChanged(nameof(this.StartButtonText));
+            };
+        }
+
+        private double overallProgress;
+
+        public bool HasItems => this.Items.Count > 0;
+
+        public string PositionText => this.Items.Count > 1 && this.SelectedItem != null
+            ? $"{this.Items.IndexOf(this.SelectedItem) + 1} of {this.Items.Count}"
+            : string.Empty;
+
+        public string StartButtonText => this.Items.Count > 1 ? $"▶  Remux All ({this.Items.Count})" : "▶  Start Remux";
+
+        public double OverallProgress { get => this.overallProgress; set { this.overallProgress = value; this.OnPropertyChanged(nameof(this.OverallProgress)); } }
+
+        /// <summary>
+        /// Makes the list match the file(s) opened in HandBrake's main window. Files already in the list keep their
+        /// track choices; files that are no longer open are dropped. Does nothing while a remux is running.
+        /// </summary>
+        public async Task SetSourcesAsync(IList<string> paths, string selectPath)
+        {
+            if (this.IsRunning)
+            {
+                return;
+            }
+
+            HashSet<string> wanted = new HashSet<string>(paths, StringComparer.OrdinalIgnoreCase);
+            foreach (RemuxItem stale in this.Items.Where(i => !wanted.Contains(i.SourcePath)).ToList())
+            {
+                this.Items.Remove(stale);
+            }
+
+            List<string> missing = paths.Where(p => !this.Items.Any(i => string.Equals(i.SourcePath, p, StringComparison.OrdinalIgnoreCase))).ToList();
+            if (missing.Count > 0)
+            {
+                await this.AddPathsAsync(missing);
+            }
+
+            RemuxItem select = this.Items.FirstOrDefault(i => string.Equals(i.SourcePath, selectPath, StringComparison.OrdinalIgnoreCase))
+                               ?? this.Items.FirstOrDefault();
+            this.SelectedItem = select;
         }
 
         public ObservableCollection<RemuxItem> Items { get; } = new ObservableCollection<RemuxItem>();
@@ -114,6 +161,7 @@ namespace HandBrakeWPF.ViewModels
                 this.selectedItem = value;
                 this.OnPropertyChanged(nameof(this.SelectedItem));
                 this.OnPropertyChanged(nameof(this.HasSelection));
+                this.OnPropertyChanged(nameof(this.PositionText));
                 CommandManager.InvalidateRequerySuggested();
             }
         }
@@ -252,7 +300,7 @@ namespace HandBrakeWPF.ViewModels
 
             if (FfprobePath == null)
             {
-                MessageBox.Show("ffprobe.exe was not found in the ReBrake 'ffmpeg' folder.", "ReBrake", MessageBoxButton.OK, MessageBoxImage.Error);
+                ShowMessage("ffprobe.exe was not found in the ReBrake 'ffmpeg' folder.", "ReBrake", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -289,6 +337,7 @@ namespace HandBrakeWPF.ViewModels
                 }
                 catch (Exception ex)
                 {
+                    RemuxLog.Write($"add failed: {file}: {ex}");
                     failures.Add($"{Path.GetFileName(file)}: {ex.Message}");
                 }
             }
@@ -296,7 +345,7 @@ namespace HandBrakeWPF.ViewModels
             this.StatusText = $"{this.Items.Count} file(s) in the queue." + (added == 0 && files.Count == 0 ? " No video files were found." : string.Empty);
             if (failures.Count > 0)
             {
-                MessageBox.Show("Some files couldn't be read:\n\n" + string.Join("\n", failures.Take(15)), "ReBrake", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ShowMessage("Some files couldn't be read:\n\n" + string.Join("\n", failures.Take(15)), "ReBrake", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
 
             CommandManager.InvalidateRequerySuggested();
@@ -328,8 +377,16 @@ namespace HandBrakeWPF.ViewModels
             item.RefreshSummary();
             if (failures.Count > 0)
             {
-                MessageBox.Show("Some subtitle files couldn't be read:\n\n" + string.Join("\n", failures), "ReBrake", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ShowMessage("Some subtitle files couldn't be read:\n\n" + string.Join("\n", failures), "ReBrake", MessageBoxButton.OK, MessageBoxImage.Warning);
             }
+        }
+
+        /// <summary>Message box owned by the active ReBrake window, so it can't open hidden behind it.</summary>
+        private static MessageBoxResult ShowMessage(string text, string caption, MessageBoxButton buttons, MessageBoxImage icon)
+        {
+            Window owner = Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsActive)
+                           ?? Application.Current?.Windows.OfType<Window>().FirstOrDefault(w => w.IsVisible);
+            return owner != null ? MessageBox.Show(owner, text, caption, buttons, icon) : MessageBox.Show(text, caption, buttons, icon);
         }
 
         public static bool IsVideoFile(string path) => VideoExtensions.Contains(Path.GetExtension(path).ToLowerInvariant());
@@ -596,7 +653,7 @@ namespace HandBrakeWPF.ViewModels
             string ffmpeg = FfmpegPath;
             if (ffmpeg == null)
             {
-                MessageBox.Show("ffmpeg.exe was not found in the ReBrake 'ffmpeg' folder.", "ReBrake", MessageBoxButton.OK, MessageBoxImage.Error);
+                ShowMessage("ffmpeg.exe was not found in the ReBrake 'ffmpeg' folder.", "ReBrake", MessageBoxButton.OK, MessageBoxImage.Error);
                 return;
             }
 
@@ -608,7 +665,7 @@ namespace HandBrakeWPF.ViewModels
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show($"Couldn't create the output folder:\n{ex.Message}", "ReBrake", MessageBoxButton.OK, MessageBoxImage.Error);
+                    ShowMessage($"Couldn't create the output folder:\n{ex.Message}", "ReBrake", MessageBoxButton.OK, MessageBoxImage.Error);
                     return;
                 }
             }
@@ -632,6 +689,7 @@ namespace HandBrakeWPF.ViewModels
             }
 
             this.cancellation = new CancellationTokenSource();
+            this.OverallProgress = 0;
             this.IsRunning = true;
             int done = 0, failed = 0;
 
@@ -647,6 +705,7 @@ namespace HandBrakeWPF.ViewModels
                     }
 
                     this.StatusText = $"Remuxing {n + 1} of {jobs.Count}: {item.FileName}";
+                    this.SelectedItem = item;
                     item.Status = RemuxStatus.Running;
 
                     RemuxPlan plan = RemuxCommandBuilder.Build(item, options);
@@ -667,7 +726,12 @@ namespace HandBrakeWPF.ViewModels
                     RemuxResult result;
                     try
                     {
-                        result = await RemuxRunner.RunAsync(ffmpeg, plan, item.Duration, new Progress<double>(p => item.Progress = p * 100), this.cancellation.Token);
+                        int index = n;
+                        result = await RemuxRunner.RunAsync(ffmpeg, plan, item.Duration, new Progress<double>(p =>
+                        {
+                            item.Progress = p * 100;
+                            this.OverallProgress = (index + p) / jobs.Count * 100;
+                        }), this.cancellation.Token);
                     }
                     catch (Exception ex)
                     {

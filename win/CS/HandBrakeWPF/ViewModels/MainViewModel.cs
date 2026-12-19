@@ -1046,19 +1046,37 @@ namespace HandBrakeWPF.ViewModels
         private static RemuxViewModel remuxViewModel;
 
         /// <summary>
-        /// ReBrake: opens the Remux (no re-encode) window. The queue survives closing the window.
-        /// The source loaded in the main window, if it is a single file, is added for convenience.
+        /// ReBrake: opens the Remux (no re-encode) window for whatever is open in the main window:
+        /// one file, or every video file of an opened folder. Track choices survive closing the window.
         /// </summary>
         public async void OpenRemuxWindow()
         {
             remuxViewModel ??= new RemuxViewModel();
             this.windowManager.ShowWindow<RemuxView>(remuxViewModel);
 
-            string source = this.CurrentTask?.Source;
-            if (!remuxViewModel.IsRunning && !string.IsNullOrEmpty(source) && System.IO.File.Exists(source) && RemuxViewModel.IsVideoFile(source)
-                && !remuxViewModel.Items.Any(i => string.Equals(i.SourcePath, source, StringComparison.OrdinalIgnoreCase)))
+            List<string> files = new List<string>();
+            if (this.ScannedSource?.Titles != null)
             {
-                await remuxViewModel.AddPathsAsync(new[] { source });
+                foreach (Title t in this.ScannedSource.Titles)
+                {
+                    string path = t.SourcePath;
+                    if (!string.IsNullOrEmpty(path) && System.IO.File.Exists(path) && RemuxViewModel.IsVideoFile(path)
+                        && !files.Contains(path, StringComparer.OrdinalIgnoreCase))
+                    {
+                        files.Add(path);
+                    }
+                }
+            }
+
+            string current = this.SelectedTitle?.SourcePath ?? this.CurrentTask?.Source;
+            if (files.Count == 0 && !string.IsNullOrEmpty(current) && System.IO.File.Exists(current) && RemuxViewModel.IsVideoFile(current))
+            {
+                files.Add(current);
+            }
+
+            if (files.Count > 0)
+            {
+                await remuxViewModel.SetSourcesAsync(files, current);
             }
         }
 

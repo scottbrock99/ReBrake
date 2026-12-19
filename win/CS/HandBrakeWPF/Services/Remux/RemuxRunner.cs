@@ -65,7 +65,11 @@ namespace HandBrakeWPF.Services.Remux
                 lock (log) log.AppendLine(e.Data);
             };
 
-            if (!p.Start())
+            RemuxLog.Write("remux start: " + log.ToString().Trim());
+
+            // Start off the UI thread: process start can stall while antivirus scans the exe.
+            bool started = await Task.Run(() => p.Start()).ConfigureAwait(true);
+            if (!started)
             {
                 throw new InvalidOperationException("Could not start FFmpeg.");
             }
@@ -80,10 +84,10 @@ namespace HandBrakeWPF.Services.Remux
                 try { p.Kill(true); } catch { /* already gone */ }
             }))
             {
-                await p.WaitForExitAsync(CancellationToken.None);
+                await p.WaitForExitAsync(CancellationToken.None).ConfigureAwait(true);
             }
 
-            p.WaitForExit(); // flush async readers
+            await Task.Run(() => p.WaitForExit()).ConfigureAwait(true); // flush async readers off the UI thread
 
             if (cancelled)
             {
@@ -101,6 +105,7 @@ namespace HandBrakeWPF.Services.Remux
                 progress?.Report(1.0);
             }
 
+            RemuxLog.Write($"remux {(ok ? "ok" : "FAILED (exit " + p.ExitCode + ")")}: {plan.OutputPath}" + (ok ? string.Empty : Environment.NewLine + log));
             return new RemuxResult { Success = ok, Log = log.ToString() };
         }
 
