@@ -17,6 +17,10 @@ on:
         description: 'Release the current version (no update check)'
         type: boolean
         default: false
+      test_build:
+        description: 'Test build only: build the installer from this branch and attach it to the run, publish nothing'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -58,6 +62,7 @@ jobs:
           LATEST_HB: ${{ steps.latest.outputs.hb }}
           LATEST_FF: ${{ steps.latest.outputs.ff }}
           RELEASE_CURRENT: ${{ github.event.inputs.release_current || 'false' }}
+          TEST_BUILD: ${{ github.event.inputs.test_build || 'false' }}
         run: |
           python3 - <<'EOF'
           import json, os
@@ -70,7 +75,9 @@ jobs:
           ma, mi, pa = parts(cur_rb)
           hb_changed = parts(new_hb) > parts(cur_hb)
           ff_changed = parts(new_ff) > parts(cur_ff)
-          if os.environ["RELEASE_CURRENT"] == "true":
+          if os.environ["TEST_BUILD"] == "true":
+              action, nv = "test", cur_rb
+          elif os.environ["RELEASE_CURRENT"] == "true":
               action, nv = "release", cur_rb
           elif hb_changed and parts(new_hb)[:2] != parts(cur_hb)[:2]:
               action, nv = "update", f"{ma}.{mi+1}.0"
@@ -174,7 +181,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.inputs.release_current == 'true' && github.ref_name || needs.check.outputs.tag }}
+          ref: ${{ (github.event.inputs.release_current == 'true' || github.event.inputs.test_build == 'true') && github.ref_name || needs.check.outputs.tag }}
 
       - name: Read versions
         id: v
@@ -246,7 +253,16 @@ jobs:
           Pop-Location
           if (-not (Test-Path "win/CS/ReBrake/installer/ReBrake-v$rb-Setup.exe")) { throw "installer missing" }
 
+      - name: Attach test installer to the run
+        if: github.event.inputs.test_build == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReBrake-v${{ steps.v.outputs.rebrake }}-Setup-TEST
+          path: win/CS/ReBrake/installer/ReBrake-v${{ steps.v.outputs.rebrake }}-Setup.exe
+          retention-days: 14
+
       - name: Publish GitHub release
+        if: github.event.inputs.test_build != 'true'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}

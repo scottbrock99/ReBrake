@@ -1,4 +1,4 @@
-// --------------------------------------------------------------------------------------------------------------------
+﻿// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="ReBrakeInfo.cs" company="HandBrake Project (http://handbrake.fr)">
 //   This file is part of the HandBrake source code - It may be used under the terms of the GNU General Public License.
 // </copyright>
@@ -23,7 +23,7 @@ namespace HandBrakeWPF.Services.ReBrake
     /// </summary>
     public static class ReBrakeInfo
     {
-        public const string Version = "1.1.1";
+        public const string Version = "1.1.2";
 
         /// <summary>HandBrake version this build is based on (HandBrake's own version number in the GUI project).</summary>
         public static string BasedOnHandBrake
@@ -42,6 +42,11 @@ namespace HandBrakeWPF.Services.ReBrake
         public static string LatestReleaseApi => $"https://api.github.com/repos/{Repository}/releases/latest";
 
         public static string DisplayVersion => $"ReBrake {Version} (based on HandBrake {BasedOnHandBrake})";
+
+        /// <summary>Description on the About page. The HandBrake version is filled in from the build, so it never goes stale.</summary>
+        public static string AboutDescription =>
+            $"ReBrake is HandBrake {BasedOnHandBrake} with an added lossless Remux mode (Ctrl+R). It is an unofficial build, not supported by the HandBrake Team. "
+            + $"Licensed under the GNU GPL v2. New versions: Help > Check for Updates, or github.com/{Repository}/releases.";
     }
 
     public class ReBrakeUpdateResult

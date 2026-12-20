@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
         xmlns:Properties="clr-namespace:HandBrakeWPF.Properties"
+        xmlns:ReBrake="clr-namespace:HandBrakeWPF.Services.ReBrake"
         TextOptions.TextFormattingMode="Display">
 
     <Grid>
@@ -36,16 +37,19 @@
                     <RowDefinition Height="*" />
                 </Grid.RowDefinitions>
 
-                <StackPanel Grid.Row="0"
-                            Margin="5,10,0,0"
-                            Orientation="Horizontal">
-                    <TextBlock Margin="0,0,0,10" FontSize="16" Text="{x:Static Properties:Resources.AboutView_Version}" />
-                    <TextBox Margin="0,0,0,10" BorderThickness="0" FontSize="16" IsReadOnly="True" VerticalAlignment="Bottom" Text="{Binding Version, Mode=OneWay}"
-                             MouseDoubleClick="AboutTextBox_OnMouseDoubleClick" x:Name="versionTextBox" />
+                <StackPanel Grid.Row="0" Margin="5,10,10,0">
+                    <Grid Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Margin="0,0,4,0" FontSize="16" VerticalAlignment="Top" Text="{x:Static Properties:Resources.AboutView_Version}" />
+                        <TextBox Grid.Column="1" BorderThickness="0" FontSize="16" IsReadOnly="True" TextWrapping="Wrap" VerticalAlignment="Top" HorizontalAlignment="Left"
+                                 Text="{Binding Version, Mode=OneWay}" MouseDoubleClick="AboutTextBox_OnMouseDoubleClick" x:Name="versionTextBox" />
+                    </Grid>
+                    <TextBlock TextWrapping="Wrap" FontWeight="SemiBold" Text="{x:Static ReBrake:ReBrakeInfo.AboutDescription}" />
                 </StackPanel>
 
-                <TextBlock Grid.Row="0" Margin="5,40,0,0" TextWrapping="Wrap" FontWeight="SemiBold"
-                           Text="ReBrake is HandBrake 1.9.2 with an added lossless Remux mode (Ctrl+R). It is an unofficial build, not supported by the HandBrake Team. Licensed under the GNU GPL v2. New versions: Help &gt; Check for Updates, or github.com/scottbrock99/ReBrake/releases." />
                 <StackPanel Orientation="Horizontal" Grid.Row="1"  Margin="5,5,0,0">
                     <TextBlock Text="{x:Static Properties:Resources.AboutView_Website}" />
                     <TextBlock>           
