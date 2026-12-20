@@ -261,6 +261,23 @@ jobs:
           path: win/CS/ReBrake/installer/ReBrake-v${{ steps.v.outputs.rebrake }}-Setup.exe
           retention-days: 14
 
+      - name: Put test installer in a private draft release
+        if: github.event.inputs.test_build == 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Draft releases are visible only to people with write access, and never count as "latest".
+          $rb = "${{ steps.v.outputs.rebrake }}"; $tag = "test-v$rb"
+          $exe = "win/CS/ReBrake/installer/ReBrake-v$rb-Setup-TEST.exe"
+          Copy-Item "win/CS/ReBrake/installer/ReBrake-v$rb-Setup.exe" $exe
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $exe --clobber
+          } else {
+            gh release create $tag $exe --draft --target $env:GITHUB_SHA --title "TEST ReBrake v$rb (not published)" --notes "Test build from branch ${{ github.ref_name }}. Draft: not public."
+          }
+
       - name: Publish GitHub release
         if: github.event.inputs.test_build != 'true'
         shell: pwsh
