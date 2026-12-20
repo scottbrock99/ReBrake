@@ -99,7 +99,34 @@ namespace HandBrakeWPF.Services.Remux
 
         public bool Include { get => this.include; set => this.Set(ref this.include, value); }
 
-        public string Language { get => this.language; set => this.Set(ref this.language, value); }
+        public string Language
+        {
+            get => this.language;
+            set
+            {
+                if (this.Set(ref this.language, value))
+                {
+                    this.OnPropertyChanged(nameof(this.LanguageChoices));
+                }
+            }
+        }
+
+        /// <summary>Language codes for the drop-down: the common list, plus this track's own code if it isn't in it.</summary>
+        public IReadOnlyList<string> LanguageChoices
+        {
+            get
+            {
+                IReadOnlyList<string> codes = RemuxLanguages.Codes;
+                if (string.IsNullOrWhiteSpace(this.language) || codes.Contains(this.language, StringComparer.OrdinalIgnoreCase))
+                {
+                    return codes;
+                }
+
+                List<string> list = new List<string> { this.language };
+                list.AddRange(codes);
+                return list;
+            }
+        }
 
         public string Title { get => this.title; set => this.Set(ref this.title, value); }
 

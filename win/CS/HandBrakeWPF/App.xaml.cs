@@ -267,7 +267,6 @@ namespace HandBrakeWPF
         {
             // ReBrake: log every UI error, and don't stack error dialogs when the same error repeats
             // (an error during layout re-fires as soon as a dialog lets the window redraw, which froze the app).
-            HandBrakeWPF.Services.Remux.RemuxLog.Write("UNHANDLED UI ERROR: " + e.Exception);
             string key = e.Exception.GetType().FullName + "|" + e.Exception.Message;
             DateTime now = DateTime.UtcNow;
             if (key == lastErrorKey && (now - lastErrorTime).TotalSeconds < 10)
@@ -281,6 +280,15 @@ namespace HandBrakeWPF
 
             lastErrorKey = key;
             lastErrorTime = now;
+            if (lastErrorRepeats == 0)
+            {
+                HandBrakeWPF.Services.Remux.RemuxLog.Write("UNHANDLED UI ERROR: " + e.Exception);
+            }
+            else if (lastErrorRepeats == 1 || lastErrorRepeats % 500 == 0)
+            {
+                HandBrakeWPF.Services.Remux.RemuxLog.Write($"(same UI error repeated {lastErrorRepeats} time(s); further repeats not logged individually)");
+            }
+
             if (lastErrorRepeats > 0)
             {
                 e.Handled = true;

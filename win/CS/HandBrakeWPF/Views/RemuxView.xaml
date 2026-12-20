@@ -241,9 +241,8 @@
                                                 <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /><ColumnDefinition Width="100" /><ColumnDefinition Width="170" /><ColumnDefinition Width="64" /></Grid.ColumnDefinitions>
                                                 <CheckBox Style="{StaticResource CellCheck}" IsChecked="{Binding Include, UpdateSourceTrigger=PropertyChanged}" ToolTip="Keep this track" />
                                                 <TextBlock Grid.Column="1" Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" ToolTip="{Binding DisplayName}" />
-                                                <ComboBox Grid.Column="2" IsEditable="True" Margin="0,2,6,2"
-                                                          ItemsSource="{Binding DataContext.LanguageCodes, RelativeSource={RelativeSource AncestorType=Window}}"
-                                                          Text="{Binding Language, UpdateSourceTrigger=LostFocus}" ToolTip="ISO 639-2 code, e.g. eng, spa, fre, jpn" />
+                                                <ComboBox Grid.Column="2" Margin="0,2,6,2" ItemsSource="{Binding LanguageChoices}" SelectedItem="{Binding Language}"
+                                                          ToolTip="Language code (ISO 639-2), e.g. eng, spa, fre, jpn" />
                                                 <TextBox Grid.Column="3" Margin="0,2,6,2" Text="{Binding Title, UpdateSourceTrigger=LostFocus}" />
                                                 <CheckBox Grid.Column="4" Style="{StaticResource CellCheck}" IsChecked="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}" ToolTip="Player picks this track automatically" />
                                             </Grid>
@@ -277,9 +276,8 @@
                                                 <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /><ColumnDefinition Width="100" /><ColumnDefinition Width="150" /><ColumnDefinition Width="64" /><ColumnDefinition Width="60" /><ColumnDefinition Width="34" /></Grid.ColumnDefinitions>
                                                 <CheckBox Style="{StaticResource CellCheck}" IsChecked="{Binding Include, UpdateSourceTrigger=PropertyChanged}" ToolTip="Keep this track" />
                                                 <TextBlock Grid.Column="1" Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" ToolTip="{Binding DisplayName}" />
-                                                <ComboBox Grid.Column="2" IsEditable="True" Margin="0,2,6,2"
-                                                          ItemsSource="{Binding DataContext.LanguageCodes, RelativeSource={RelativeSource AncestorType=Window}}"
-                                                          Text="{Binding Language, UpdateSourceTrigger=LostFocus}" ToolTip="ISO 639-2 code, e.g. eng, spa, fre, jpn" />
+                                                <ComboBox Grid.Column="2" Margin="0,2,6,2" ItemsSource="{Binding LanguageChoices}" SelectedItem="{Binding Language}"
+                                                          ToolTip="Language code (ISO 639-2), e.g. eng, spa, fre, jpn" />
                                                 <TextBox Grid.Column="3" Margin="0,2,6,2" Text="{Binding Title, UpdateSourceTrigger=LostFocus}" />
                                                 <CheckBox Grid.Column="4" Style="{StaticResource CellCheck}" IsChecked="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}" ToolTip="Player picks this track automatically" />
                                                 <CheckBox Grid.Column="5" Style="{StaticResource CellCheck}" IsChecked="{Binding IsForced, UpdateSourceTrigger=PropertyChanged}" ToolTip="Forced subtitles (foreign-language parts only)" />
