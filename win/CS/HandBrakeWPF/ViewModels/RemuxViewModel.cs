@@ -56,6 +56,7 @@ namespace HandBrakeWPF.ViewModels
         public RemuxViewModel()
         {
             this.Title = "ReBrake - Remux";
+            HandBrakeWPF.Helpers.UiFreezeWatchdog.Start(Application.Current.Dispatcher);
 
             this.AddFilesCommand = new DelegateCommand(_ => this.AddFiles(), _ => !this.IsRunning);
             this.AddFolderCommand = new DelegateCommand(_ => this.AddFolder(), _ => !this.IsRunning);

@@ -230,6 +230,7 @@ namespace HandBrakeWPF
         /// </param>
         private void CurrentDomain_UnhandledException(object sender, UnhandledExceptionEventArgs e)
         {
+            HandBrakeWPF.Services.Remux.RemuxLog.Write("UNHANDLED ERROR: " + e.ExceptionObject);
             ThreadHelper.OnUIThread(
                 () => 
             {
@@ -257,9 +258,35 @@ namespace HandBrakeWPF
         /// <param name="e">
         /// The DispatcherUnhandledExceptionEventArgs.
         /// </param>
+        private static string lastErrorKey;
+        private static DateTime lastErrorTime;
+        private static int lastErrorRepeats;
+
         private void Dispatcher_UnhandledException(
             object sender, System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
         {
+            // ReBrake: log every UI error, and don't stack error dialogs when the same error repeats
+            // (an error during layout re-fires as soon as a dialog lets the window redraw, which froze the app).
+            HandBrakeWPF.Services.Remux.RemuxLog.Write("UNHANDLED UI ERROR: " + e.Exception);
+            string key = e.Exception.GetType().FullName + "|" + e.Exception.Message;
+            DateTime now = DateTime.UtcNow;
+            if (key == lastErrorKey && (now - lastErrorTime).TotalSeconds < 10)
+            {
+                lastErrorRepeats++;
+            }
+            else
+            {
+                lastErrorRepeats = 0;
+            }
+
+            lastErrorKey = key;
+            lastErrorTime = now;
+            if (lastErrorRepeats > 0)
+            {
+                e.Handled = true;
+                return;
+            }
+
             if (e.Exception.GetType() == typeof(FileNotFoundException))
             {
                 GeneralApplicationException exception = new GeneralApplicationException("A file appears to be missing.", "Try re-installing Microsoft .NET 10 Desktop Runtime", e.Exception);

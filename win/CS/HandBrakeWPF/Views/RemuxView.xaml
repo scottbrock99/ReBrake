@@ -15,8 +15,6 @@
         TextOptions.TextFormattingMode="Display">
 
     <Window.Resources>
-        <!-- Column headers can't see the grid's data; they bind through this proxy instead. -->
-        <Helpers:BindingProxy x:Key="Proxy" Data="{Binding}" />
         <Converters:BooleanToVisibilityConverter x:Key="boolToVisConverter" />
 
         <Style x:Key="ToolButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
@@ -31,44 +29,23 @@
             <Setter Property="Margin" Value="0,10,0,4" />
         </Style>
 
-        <Style TargetType="DataGrid" BasedOn="{StaticResource {x:Type DataGrid}}">
-            <Setter Property="AutoGenerateColumns" Value="False" />
-            <Setter Property="CanUserAddRows" Value="False" />
-            <Setter Property="CanUserDeleteRows" Value="False" />
-            <Setter Property="CanUserReorderColumns" Value="False" />
-            <Setter Property="CanUserResizeRows" Value="False" />
-            <Setter Property="HeadersVisibility" Value="Column" />
-            <Setter Property="SelectionMode" Value="Single" />
-            <Setter Property="GridLinesVisibility" Value="Horizontal" />
-            <Setter Property="RowHeaderWidth" Value="0" />
-            <Setter Property="MaxHeight" Value="190" />
-            <Setter Property="Background" Value="Transparent" />
-            <Setter Property="RowBackground" Value="Transparent" />
+        <!-- Track lists: plain rows (no DataGrid) so layout stays simple and fast. -->
+        <Style x:Key="TrackListBorder" TargetType="Border">
             <Setter Property="BorderBrush" Value="#888888" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="3" />
+            <Setter Property="Padding" Value="6,2" />
         </Style>
-
-        <!-- Shared column templates -->
-        <DataTemplate x:Key="IncludeCell">
-            <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center"
-                      IsChecked="{Binding Include, UpdateSourceTrigger=PropertyChanged}" ToolTip="Keep this track" />
-        </DataTemplate>
-        <DataTemplate x:Key="DefaultCell">
-            <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center"
-                      IsChecked="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}" ToolTip="Player picks this track automatically" />
-        </DataTemplate>
-        <DataTemplate x:Key="ForcedCell">
-            <CheckBox HorizontalAlignment="Center" VerticalAlignment="Center"
-                      IsChecked="{Binding IsForced, UpdateSourceTrigger=PropertyChanged}" ToolTip="Forced subtitles (foreign-language parts only)" />
-        </DataTemplate>
-        <DataTemplate x:Key="LanguageCell">
-            <ComboBox IsEditable="True" MinWidth="70"
-                      ItemsSource="{Binding DataContext.LanguageCodes, RelativeSource={RelativeSource AncestorType=Window}}"
-                      Text="{Binding Language, UpdateSourceTrigger=LostFocus}"
-                      ToolTip="ISO 639-2 code, e.g. eng, spa, fre, jpn" />
-        </DataTemplate>
-        <DataTemplate x:Key="TitleCell">
-            <TextBox Text="{Binding Title, UpdateSourceTrigger=LostFocus}" MinWidth="120" BorderThickness="0" Background="Transparent" VerticalAlignment="Center" />
-        </DataTemplate>
+        <Style x:Key="HeaderText" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Opacity" Value="0.8" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style x:Key="CellCheck" TargetType="CheckBox" BasedOn="{StaticResource {x:Type CheckBox}}">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Margin" Value="0" />
+        </Style>
     </Window.Resources>
 
     <DockPanel Margin="10">
@@ -224,62 +201,98 @@
                         </Border>
 
                         <TextBlock Text="Video" Style="{StaticResource SectionHeader}" />
-                        <DataGrid ItemsSource="{Binding VideoTracks}">
-                            <DataGrid.Columns>
-                                <DataGridTemplateColumn Header="Keep" CellTemplate="{StaticResource IncludeCell}" Width="50" />
-                                <DataGridTextColumn Header="Track" Binding="{Binding DisplayName}" IsReadOnly="True" Width="*" />
-                            </DataGrid.Columns>
-                        </DataGrid>
+                        <Border Style="{StaticResource TrackListBorder}">
+                            <StackPanel>
+                                <Grid Margin="0,4,0,4">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                    <TextBlock Text="Keep" Style="{StaticResource HeaderText}" />
+                                    <TextBlock Grid.Column="1" Text="Track" Style="{StaticResource HeaderText}" />
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding VideoTracks}" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid MinHeight="28">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+                                                <CheckBox Style="{StaticResource CellCheck}" IsChecked="{Binding Include, UpdateSourceTrigger=PropertyChanged}" ToolTip="Keep this track" />
+                                                <TextBlock Grid.Column="1" Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" ToolTip="{Binding DisplayName}" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
 
                         <TextBlock Text="Audio" Style="{StaticResource SectionHeader}" />
-                        <DataGrid ItemsSource="{Binding AudioTracks}">
-                            <DataGrid.Columns>
-                                <DataGridTemplateColumn CellTemplate="{StaticResource IncludeCell}" Width="100">
-                                    <DataGridTemplateColumn.Header>
-                                        <CheckBox IsChecked="{Binding Data.SelectedItem.AllAudioIncluded, Source={StaticResource Proxy}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                  Content="{Binding Data.SelectedItem.AllAudioLabel, Source={StaticResource Proxy}, FallbackValue='Select all'}"
-                                                  ToolTip="Tick or untick every track in this list" />
-                                    </DataGridTemplateColumn.Header>
-                                </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="Track" Binding="{Binding DisplayName}" IsReadOnly="True" Width="*" />
-                                <DataGridTemplateColumn Header="Language" CellTemplate="{StaticResource LanguageCell}" Width="90" />
-                                <DataGridTemplateColumn Header="Title" CellTemplate="{StaticResource TitleCell}" Width="170" />
-                                <DataGridTemplateColumn Header="Default" CellTemplate="{StaticResource DefaultCell}" Width="60" />
-                            </DataGrid.Columns>
-                        </DataGrid>
+                        <Border Style="{StaticResource TrackListBorder}">
+                            <StackPanel>
+                                <Grid Margin="0,4,0,4">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /><ColumnDefinition Width="100" /><ColumnDefinition Width="170" /><ColumnDefinition Width="64" /></Grid.ColumnDefinitions>
+                                    <CheckBox Style="{StaticResource CellCheck}" IsChecked="{Binding AllAudioIncluded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                              Content="{Binding AllAudioLabel}" ToolTip="Tick or untick every track in this list" />
+                                    <TextBlock Grid.Column="1" Text="Track" Style="{StaticResource HeaderText}" />
+                                    <TextBlock Grid.Column="2" Text="Language" Style="{StaticResource HeaderText}" />
+                                    <TextBlock Grid.Column="3" Text="Title" Style="{StaticResource HeaderText}" />
+                                    <TextBlock Grid.Column="4" Text="Default" Style="{StaticResource HeaderText}" />
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding AudioTracks}" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid MinHeight="28">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /><ColumnDefinition Width="100" /><ColumnDefinition Width="170" /><ColumnDefinition Width="64" /></Grid.ColumnDefinitions>
+                                                <CheckBox Style="{StaticResource CellCheck}" IsChecked="{Binding Include, UpdateSourceTrigger=PropertyChanged}" ToolTip="Keep this track" />
+                                                <TextBlock Grid.Column="1" Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" ToolTip="{Binding DisplayName}" />
+                                                <ComboBox Grid.Column="2" IsEditable="True" Margin="0,2,6,2"
+                                                          ItemsSource="{Binding DataContext.LanguageCodes, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                          Text="{Binding Language, UpdateSourceTrigger=LostFocus}" ToolTip="ISO 639-2 code, e.g. eng, spa, fre, jpn" />
+                                                <TextBox Grid.Column="3" Margin="0,2,6,2" Text="{Binding Title, UpdateSourceTrigger=LostFocus}" />
+                                                <CheckBox Grid.Column="4" Style="{StaticResource CellCheck}" IsChecked="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}" ToolTip="Player picks this track automatically" />
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
 
                         <DockPanel Margin="0,10,0,4">
                             <TextBlock Text="Subtitles" Style="{StaticResource SectionHeader}" Margin="0" VerticalAlignment="Center" />
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                <Button Content="Add Subtitle File…" Padding="10,2" Command="{Binding DataContext.AddSubtitleCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
-                            </StackPanel>
+                            <Button DockPanel.Dock="Right" HorizontalAlignment="Right" Content="Add Subtitle File…" Padding="10,2"
+                                    Command="{Binding DataContext.AddSubtitleCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
                         </DockPanel>
-                        <DataGrid ItemsSource="{Binding SubtitleTracks}" SelectedItem="{Binding DataContext.SelectedSubtitle, RelativeSource={RelativeSource AncestorType=Window}}">
-                            <DataGrid.Columns>
-                                <DataGridTemplateColumn CellTemplate="{StaticResource IncludeCell}" Width="100">
-                                    <DataGridTemplateColumn.Header>
-                                        <CheckBox IsChecked="{Binding Data.SelectedItem.AllSubtitlesIncluded, Source={StaticResource Proxy}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                  Content="{Binding Data.SelectedItem.AllSubtitlesLabel, Source={StaticResource Proxy}, FallbackValue='Select all'}"
-                                                  ToolTip="Tick or untick every track in this list" />
-                                    </DataGridTemplateColumn.Header>
-                                </DataGridTemplateColumn>
-                                <DataGridTextColumn Header="Track" Binding="{Binding DisplayName}" IsReadOnly="True" Width="*" />
-                                <DataGridTemplateColumn Header="Language" CellTemplate="{StaticResource LanguageCell}" Width="90" />
-                                <DataGridTemplateColumn Header="Title" CellTemplate="{StaticResource TitleCell}" Width="150" />
-                                <DataGridTemplateColumn Header="Default" CellTemplate="{StaticResource DefaultCell}" Width="60" />
-                                <DataGridTemplateColumn Header="Forced" CellTemplate="{StaticResource ForcedCell}" Width="56" />
-                                <DataGridTemplateColumn Width="34">
-                                    <DataGridTemplateColumn.CellTemplate>
+                        <Border Style="{StaticResource TrackListBorder}">
+                            <StackPanel>
+                                <Grid Margin="0,4,0,4">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /><ColumnDefinition Width="100" /><ColumnDefinition Width="150" /><ColumnDefinition Width="64" /><ColumnDefinition Width="60" /><ColumnDefinition Width="34" /></Grid.ColumnDefinitions>
+                                    <CheckBox Style="{StaticResource CellCheck}" IsChecked="{Binding AllSubtitlesIncluded, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                              Content="{Binding AllSubtitlesLabel}" ToolTip="Tick or untick every track in this list" />
+                                    <TextBlock Grid.Column="1" Text="Track" Style="{StaticResource HeaderText}" />
+                                    <TextBlock Grid.Column="2" Text="Language" Style="{StaticResource HeaderText}" />
+                                    <TextBlock Grid.Column="3" Text="Title" Style="{StaticResource HeaderText}" />
+                                    <TextBlock Grid.Column="4" Text="Default" Style="{StaticResource HeaderText}" />
+                                    <TextBlock Grid.Column="5" Text="Forced" Style="{StaticResource HeaderText}" />
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding SubtitleTracks}" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <Button Content="✕" Padding="4,0" ToolTip="Remove this subtitle file"
-                                                    Visibility="{Binding IsExternal, Converter={StaticResource boolToVisConverter}}"
-                                                    Command="{Binding DataContext.RemoveSubtitleCommand, RelativeSource={RelativeSource AncestorType=Window}}"
-                                                    CommandParameter="{Binding}" />
+                                            <Grid MinHeight="28">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="110" /><ColumnDefinition Width="*" /><ColumnDefinition Width="100" /><ColumnDefinition Width="150" /><ColumnDefinition Width="64" /><ColumnDefinition Width="60" /><ColumnDefinition Width="34" /></Grid.ColumnDefinitions>
+                                                <CheckBox Style="{StaticResource CellCheck}" IsChecked="{Binding Include, UpdateSourceTrigger=PropertyChanged}" ToolTip="Keep this track" />
+                                                <TextBlock Grid.Column="1" Text="{Binding DisplayName}" TextTrimming="CharacterEllipsis" Margin="0,0,8,0" ToolTip="{Binding DisplayName}" />
+                                                <ComboBox Grid.Column="2" IsEditable="True" Margin="0,2,6,2"
+                                                          ItemsSource="{Binding DataContext.LanguageCodes, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                          Text="{Binding Language, UpdateSourceTrigger=LostFocus}" ToolTip="ISO 639-2 code, e.g. eng, spa, fre, jpn" />
+                                                <TextBox Grid.Column="3" Margin="0,2,6,2" Text="{Binding Title, UpdateSourceTrigger=LostFocus}" />
+                                                <CheckBox Grid.Column="4" Style="{StaticResource CellCheck}" IsChecked="{Binding IsDefault, UpdateSourceTrigger=PropertyChanged}" ToolTip="Player picks this track automatically" />
+                                                <CheckBox Grid.Column="5" Style="{StaticResource CellCheck}" IsChecked="{Binding IsForced, UpdateSourceTrigger=PropertyChanged}" ToolTip="Forced subtitles (foreign-language parts only)" />
+                                                <Button Grid.Column="6" Content="✕" Padding="4,0" MinHeight="0" ToolTip="Remove this subtitle file"
+                                                        Visibility="{Binding IsExternal, Converter={StaticResource boolToVisConverter}}"
+                                                        Command="{Binding DataContext.RemoveSubtitleCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                        CommandParameter="{Binding}" />
+                                            </Grid>
                                         </DataTemplate>
-                                    </DataGridTemplateColumn.CellTemplate>
-                                </DataGridTemplateColumn>
-                            </DataGrid.Columns>
-                        </DataGrid>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
                         <TextBlock Margin="0,4,0,0" Opacity="0.65" FontSize="11" TextWrapping="Wrap"
                                    Text="Only the subtitles inside the video are listed. To add one from a file, use Add Subtitle File… or drop .srt, .ass, .sup or .idx files on this window." />
                     </StackPanel>
