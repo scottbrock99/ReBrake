@@ -47,7 +47,8 @@ VIAddVersionKey "CompanyName" "${PUBLISHER}"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Welcome to ${APPNAME} Setup"
 !define MUI_WELCOMEPAGE_TEXT "ReBrake is HandBrake ${HBVERSION} with an added lossless Remux mode.$\r$\n$\r$\nIt is an unofficial build, not made or supported by the HandBrake Team. It installs separately and won't touch an existing HandBrake installation.$\r$\n$\r$\nClick Next to continue."
-!define MUI_FINISHPAGE_RUN "$INSTDIR\ReBrake.exe"
+!define MUI_FINISHPAGE_RUN
+!define MUI_FINISHPAGE_RUN_FUNCTION StartReBrake
 !define MUI_FINISHPAGE_RUN_TEXT "Start ReBrake"
 !define MUI_FINISHPAGE_SHOWREADME "$INSTDIR\README.txt"
 !define MUI_FINISHPAGE_SHOWREADME_TEXT "Show the ReBrake readme"
@@ -76,6 +77,12 @@ FunctionEnd
 
 Function un.onInit
   SetRegView 64
+FunctionEnd
+
+Function StartReBrake
+  ; Start through Explorer so ReBrake runs as the normal user. Started directly it would inherit the installer's
+  ; administrator rights, and Windows then blocks dragging files into it.
+  Exec '"$WINDIR\explorer.exe" "$INSTDIR\ReBrake.exe"'
 FunctionEnd
 
 Function CloseRunningApp

@@ -1025,6 +1025,14 @@ namespace HandBrakeWPF.ViewModels
             }
 
             this.userSettingService.SetUserSetting(UserSettingConstants.DarkThemeMode, (int)mode);
+
+            // The Preferences page keeps its own copy of every setting and saves them all when the app closes,
+            // which would put the old theme back.
+            if (IoCHelper.Get<IOptionsViewModel>() is OptionsViewModel options)
+            {
+                options.AppThemeMode = mode;
+            }
+
             this.NotifyOfPropertyChange(() => this.IsThemeLight);
             this.NotifyOfPropertyChange(() => this.IsThemeDark);
             this.NotifyOfPropertyChange(() => this.IsThemeSystem);
@@ -1038,7 +1046,8 @@ namespace HandBrakeWPF.ViewModels
             MessageBoxResult restart = MessageBox.Show("Restart ReBrake now to switch the theme?", "ReBrake", MessageBoxButton.YesNo, MessageBoxImage.Question);
             if (restart == MessageBoxResult.Yes && !string.IsNullOrEmpty(Environment.ProcessPath))
             {
-                Process.Start(new ProcessStartInfo(Environment.ProcessPath) { UseShellExecute = true });
+                // Start the new copy only once this one has finished saving its settings.
+                Application.Current.Exit += (_, _) => Process.Start(new ProcessStartInfo(Environment.ProcessPath) { UseShellExecute = true });
                 Application.Current.Shutdown();
             }
         }
