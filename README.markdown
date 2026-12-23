@@ -2,7 +2,7 @@
 
 # ReBrake
 
-**ReBrake** is an unofficial Windows build of [HandBrake](https://handbrake.fr) that adds a lossless **Remux** mode. It can re-encode, like HandBrake, or remux.
+**ReBrake** is a free video converter and remuxer for Windows. It's an unofficial build of [HandBrake](https://handbrake.fr) that adds a lossless **Remux** mode, so you can convert MKV to MP4 without re-encoding, or re-encode as you would in HandBrake.
 
 > ReBrake is not made, endorsed or supported by the HandBrake Team. Please don't ask them for help with it. Everything that comes from HandBrake belongs to its authors, and you can get the original at [handbrake.fr](https://handbrake.fr).
 
@@ -13,6 +13,24 @@ Get the installer from the [**Releases**](../../releases) page (Windows 10/11, 6
 The installer isn't code-signed, so Windows may show **"Windows protected your PC"**. Click **More info → Run anyway**.
 
 ReBrake installs separately from HandBrake and keeps its own settings in `%AppData%\ReBrake`, so both can be installed side by side.
+
+## How to convert MKV to MP4 without re-encoding
+
+1. Press **Ctrl+R**, or click the Remux button on the toolbar.
+2. Add your files or a whole folder, or drag them in.
+3. Choose MP4 as the container, and untick any audio or subtitle tracks you don't want.
+4. Start the queue. The video is copied as it is, so there's no quality loss.
+
+## ReBrake or HandBrake?
+
+| | HandBrake | ReBrake |
+|---|---|---|
+| Re-encode video (H.264, HEVC, AV1 and more) | Yes | Yes |
+| Change the container without re-encoding (remux) | No | Yes |
+| Made and supported by the HandBrake Team | Yes | No |
+| Platforms | Windows, macOS, Linux | Windows |
+
+If you only need to re-encode, use the original [HandBrake](https://handbrake.fr).
 
 ## What's added
 
