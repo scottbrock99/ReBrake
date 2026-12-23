@@ -111,15 +111,16 @@ jobs:
           git remote add upstream https://github.com/HandBrake/HandBrake.git
           git fetch --no-tags --depth=1 upstream "refs/tags/$OLD_HB:refs/tags/$OLD_HB" "refs/tags/$NEW_HB:refs/tags/$NEW_HB"
 
-          # ReBrake's changes = everything that differs from the old HandBrake release (automation folder excluded).
-          git diff --binary "$OLD_HB" HEAD -- . ':(exclude).github' > /tmp/rebrake.patch
+          # ReBrake's changes = everything that differs from the old HandBrake release (automation folder and README excluded).
+          git diff --binary "$OLD_HB" HEAD -- . ':(exclude).github' ':(exclude)README.markdown' > /tmp/rebrake.patch
           echo "ReBrake patch: $(wc -l < /tmp/rebrake.patch) lines"
 
-          # Build the new tree in a scratch index: new HandBrake release + this repo's .github + ReBrake's changes.
+          # Build the new tree in a scratch index: new HandBrake release + this repo's .github and README + ReBrake's changes.
           export GIT_INDEX_FILE="$RUNNER_TEMP/update.idx"
           git read-tree "$NEW_HB"
-          git rm -r -q --cached --ignore-unmatch .github
-          git ls-tree -r HEAD .github | git update-index --index-info
+          # -f: the scratch index never matches HEAD, and git rm refuses to unstage such files without it.
+          git rm -r -f -q --cached --ignore-unmatch .github README.markdown
+          git ls-tree -r HEAD .github README.markdown | git update-index --index-info
           if ! git apply --3way --cached /tmp/rebrake.patch 2> /tmp/apply.err; then
             cat /tmp/apply.err
             grep -oE "patch to '[^']+' with conflicts|patch failed: [^:]+" /tmp/apply.err | sed -E "s/patch to '([^']+)' with conflicts/\1/; s/patch failed: //" | sort -u > /tmp/conflicts.txt
