@@ -21,6 +21,8 @@ ReBrake installs separately from HandBrake and keeps its own settings in `%AppDa
 3. Choose MP4 as the container, and untick any audio or subtitle tracks you don't want.
 4. Start the queue. The video is copied as it is, so there's no quality loss.
 
+![ReBrake's Remux window with three MKV files in the queue and the audio and subtitle tracks to keep](graphics/rebrake/remux-window.png)
+
 ## ReBrake or HandBrake?
 
 | | HandBrake | ReBrake |
