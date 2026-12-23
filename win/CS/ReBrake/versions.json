@@ -1,5 +1,5 @@
 {
-  "rebrake": "1.1.2",
-  "handbrake": "1.11.2",
+  "rebrake": "1.2.0",
+  "handbrake": "1.12.0",
   "ffmpeg": "9.1"
 }
