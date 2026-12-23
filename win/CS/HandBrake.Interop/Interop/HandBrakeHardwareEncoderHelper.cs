@@ -21,8 +21,6 @@ namespace HandBrake.Interop.Interop
         private static bool? isNvencH265Available;
         private static bool? isNVDecAvailable;
 
-        private static bool? isVcnH264Available;
-
         private static int? qsvHardwareGeneration;
         private static bool? isQsvAvailable;
 
@@ -77,23 +75,6 @@ namespace HandBrake.Interop.Interop
                     isQsvAvailable = HBFunctions.hb_qsv_available() > 0 && QsvHardwareGeneration >= 5; // 5 == Skylake
                     
                     return isQsvAvailable.Value; 
-                }
-                catch (Exception)
-                {
-                    // Silent failure. Typically this means the dll hasn't been built with --enable-qsv
-                    return false;
-                }
-            }
-        }
-
-        public static bool IsQsvHyperEncodeAvailable
-        {
-            get
-            {
-                try
-                {
-                    return false; // This feature has been deprecated by Intel.
-                    // return IsQsvAvailable && QsvHyperEncode > 0;
                 }
                 catch (Exception)
                 {
@@ -163,24 +144,6 @@ namespace HandBrake.Interop.Interop
             }
         }
 
-        public static int QsvHyperEncode
-        {
-            get
-            {
-                try
-                {
-                    int adapter_index = HBFunctions.hb_qsv_get_adapter_index();
-                    return HBFunctions.hb_qsv_hyper_encode_available(adapter_index);
-                }
-                catch (Exception exc)
-                {
-                    // Silent failure. -1 means unsupported.
-                    Debug.WriteLine(exc);
-                    return -1;
-                }
-            }
-        }
-
         public static bool IsQsvAvailableH26510bit
         {
             get
@@ -229,6 +192,38 @@ namespace HandBrake.Interop.Interop
             }
         }
 
+        public static bool IsQsvAvailableVP9
+        {
+            get
+            {
+                try
+                {
+                    return (HBFunctions.hb_qsv_available() & NativeConstants.HB_VCODEC_FFMPEG_QSV_VP9) > 0;
+                }
+                catch (Exception)
+                {
+                    // Silent failure. Typically this means the dll hasn't been built with --enable-qsv
+                    return false;
+                }
+            }
+        }
+
+        public static bool IsQsvAvailableVP910bit
+        {
+            get
+            {
+                try
+                {
+                    return (HBFunctions.hb_qsv_available() & NativeConstants.HB_VCODEC_FFMPEG_QSV_VP9_10BIT) > 0;
+                }
+                catch (Exception)
+                {
+                    // Silent failure. Typically this means the dll hasn't been built with --enable-qsv
+                    return false;
+                }
+            }
+        }
+
         /* DirectX Support */
 
         public static bool IsDirectXAvailable
@@ -261,14 +256,7 @@ namespace HandBrake.Interop.Interop
             {
                 try
                 {
-                    if (isVcnH264Available != null)
-                    {
-                        return isVcnH264Available.Value;
-                    }
-
-                    isVcnH264Available = HBFunctions.hb_vce_h264_available() > 0;
-
-                    return isVcnH264Available.Value;
+                    return HBFunctions.hb_vce_h264_available() > 0;
                 }
                 catch (Exception)
                 {
@@ -289,6 +277,38 @@ namespace HandBrake.Interop.Interop
                 catch (Exception)
                 {
                     // Silent failure. Typically this means the dll hasn't been built with --enable-qsv
+                    return false;
+                }
+            }
+        }
+
+        public static bool IsVceAV1Available
+        {
+            get
+            {
+                try
+                {
+                    return HBFunctions.hb_vce_av1_available() > 0;
+                }
+                catch (Exception)
+                {
+                    // Silent failure. Typically this means the dll hasn't been built with --enable-vce
+                    return false;
+                }
+            }
+        }
+
+        public static bool IsAMFDecAvailable
+        {
+            get
+            {
+                try
+                {
+                    return HBFunctions.hb_check_amfdec_available() > 0;
+                }
+                catch (Exception)
+                {
+                    // Silent failure. Typically this means the dll hasn't been built with --enable-amfdec
                     return false;
                 }
             }

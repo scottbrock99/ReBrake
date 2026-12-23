@@ -40,6 +40,19 @@ namespace HandBrake.Interop.Interop
             }
         }
 
+        public static List<string> GetMetadataKeys(int mux)
+        {
+            List<string> keys = new List<string>();
+            int index = 0;
+            IntPtr key;
+            while ((key = HBFunctions.hb_metadata_key_get_next(mux, ref index)) != IntPtr.Zero)
+            {
+                keys.Add(InteropUtilities.ToStringFromUtf8Ptr(key));
+            }
+
+            return keys;
+        }
+
         /// <summary>
         /// Gets a list of supported audio encoders.
         /// </summary>
@@ -582,7 +595,13 @@ namespace HandBrake.Interop.Interop
                 layoutptr = InteropUtilities.ToUtf8PtrFromString(layout);
             }
             int defaultMixdown = HBFunctions.hb_mixdown_get_default_s((uint)encoder.Id, layoutptr);
-            return Mixdowns.Single(m => m.Id == defaultMixdown);
+            var result = Mixdowns.SingleOrDefault(m => m.Id == defaultMixdown);
+            if (result == null)
+            {
+                throw new Exception($"No default mixdown found for encoder {encoder.ShortName} and layout {layout}. defaultMixdown: {defaultMixdown}, Mixdown count: {Mixdowns.Count}");
+            }
+
+            return result;
         }
 
         /// <summary>

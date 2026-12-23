@@ -112,7 +112,7 @@ typedef enum {
 } hb_stream_type_t;
 
 #define MAX_PS_PROBE_SIZE (32*1024*1024)
-#define kMaxNumberPMTStreams 32
+#define MAX_PAT_PROGRAM_ENTRIES 42
 
 typedef struct
 {
@@ -233,7 +233,7 @@ struct hb_stream_s
     {
         unsigned short program_number;
         unsigned short program_map_PID;
-    } pat_info[kMaxNumberPMTStreams];
+    } pat_info[MAX_PAT_PROGRAM_ENTRIES];
     int     ts_number_pat_entries;
 
     struct
@@ -843,7 +843,7 @@ hb_stream_open(hb_handle_t *h, const char *path, hb_title_t *title, int scan)
         return NULL;
     }
 
-    hb_stream_t *d = calloc( sizeof( hb_stream_t ), 1 );
+    hb_stream_t *d = calloc( 1, sizeof( hb_stream_t ) );
     if ( d == NULL )
     {
         fclose( f );
@@ -951,7 +951,7 @@ hb_stream_t * hb_bd_stream_open( hb_handle_t *h, hb_title_t *title )
 {
     int ii;
 
-    hb_stream_t *d = calloc( sizeof( hb_stream_t ), 1 );
+    hb_stream_t *d = calloc( 1, sizeof( hb_stream_t ) );
     if ( d == NULL )
     {
         hb_error( "hb_bd_stream_open: can't allocate space for stream state" );
@@ -1067,8 +1067,8 @@ hb_title_t * hb_stream_title_scan(hb_stream_t *stream, hb_title_t * title)
     title->type = HB_STREAM_TYPE;
 
     // Copy part of the stream path to the title name
-    char * name = stream->path;
-    char * sep  = hb_strr_dir_sep(stream->path);
+    const char * name = stream->path;
+    const char * sep  = hb_strr_dir_sep(stream->path);
     if (sep)
         name = sep + 1;
     title->name = strdup(name);
@@ -1118,7 +1118,7 @@ hb_title_t * hb_stream_title_scan(hb_stream_t *stream, hb_title_t * title)
 
     // One Chapter
     hb_chapter_t * chapter;
-    chapter = calloc( sizeof( hb_chapter_t ), 1 );
+    chapter = calloc( 1, sizeof( hb_chapter_t ) );
     hb_chapter_set_title( chapter, "Chapter 1" );
     chapter->index = 1;
     chapter->duration = title->duration;
@@ -1457,7 +1457,7 @@ static const uint8_t *hb_ts_stream_getPEStype(hb_stream_t *stream, uint32_t pid,
 
             case 0x30: // adaptation
                 adapt_len = buf[4] + 1;
-                if (adapt_len > 184)
+                if (adapt_len + 4 /* TS header */ + 3 /* PES start code */ > stream->packetsize)
                 {
                     hb_log("hb_ts_stream_getPEStype: invalid adaptation field length %d for PID 0x%x", buf[4], pid);
                     continue;
@@ -1574,6 +1574,11 @@ static struct pts_pos hb_sample_pts(hb_stream_t *stream, uint64_t fpos)
             return pp;
         }
         const uint8_t *pes = buf + 4 + adapt_len;
+        if (adapt_len + 4 /* TS header */ + 9 /* PES header prefix */ + 5 /* PTS fields */ > stream->packetsize)
+        {
+            hb_log("hb_sample_pts: video packet too short for PTS near %"PRIu64, fpos);
+            return pp;
+        }
         if ( ( pes[7] >> 7 ) != 1 )
         {
             hb_log("hb_sample_pts: no PTS in video packet near %"PRIu64, fpos);
@@ -1985,7 +1990,7 @@ static void pes_add_subtitle_to_title(
             return;
     }
 
-    hb_subtitle_t *subtitle = calloc( sizeof( hb_subtitle_t ), 1 );
+    hb_subtitle_t *subtitle = calloc( 1, sizeof( hb_subtitle_t ) );
     iso639_lang_t * lang;
 
     subtitle->track        = idx;
@@ -2158,7 +2163,7 @@ static void pes_add_audio_to_title(
             return;
     }
 
-    hb_audio_t *audio = calloc( sizeof( hb_audio_t ), 1 );
+    hb_audio_t *audio = calloc( 1, sizeof( hb_audio_t ) );
 
     audio->id = id;
     audio->config.in.reg_desc = stream->reg_desc;
@@ -2648,6 +2653,8 @@ static void decode_element_descriptors(
     {
         uint8_t tag = bits_get(bb, 8);
         uint8_t len = bits_get(bb, 8);
+        if (bits_bytes_left(bb) < len)
+            break;
         switch ( tag )
         {
             case 5:    // Registration descriptor
@@ -2745,6 +2752,19 @@ int decode_program_map(hb_stream_t* stream)
     bits_get(&bb, 4);
     unsigned int section_length = bits_get(&bb, 12);
 
+    // Section length must accommodate the sum of
+    // fixed fields + one elementary stream + CRC
+    if (section_length < 18)
+    {
+        return 0;
+    }
+
+    // Bytes read plus section length must not exceed buffer size
+    if (3 + section_length > stream->pmt_info.tablepos)
+    {
+        return 0;
+    }
+
     bits_get(&bb, 16); // program number
     bits_get(&bb, 2);
     bits_get(&bb, 5);  // version_number
@@ -2755,6 +2775,13 @@ int decode_program_map(hb_stream_t* stream)
     stream->pmt_info.PCR_PID = bits_get(&bb, 13);
     bits_get(&bb, 4);
     int program_info_length = bits_get(&bb, 12);
+
+    // Program info length must not exceed remaining section bytes
+    if (program_info_length > (int)(section_length) - 13)
+    {
+        return 0;
+    }
+
     int i;
     for (i = 0; i < program_info_length - 2; )
     {
@@ -2790,11 +2817,24 @@ int decode_program_map(hb_stream_t* stream)
     int ii = 0;
     while (!done_reading_stream_types)
     {
+        // Ensure we do not read past the available bytes remaining
+        if (bits_bytes_left(&bb) < 5 /* stream header */ + 4 /* read-ahead */)
+        {
+            break;
+        }
+
         unsigned char stream_type = bits_get(&bb, 8);
         bits_get(&bb, 3);
         unsigned int elementary_PID = bits_get(&bb, 13);
         bits_get(&bb, 4);
         unsigned int info_len = bits_get(&bb, 12);
+
+        // Stream info length must not exceed remaining section bytes
+        if ((int)(info_len) > (int)(section_length) - cur_pos - 5 /* stream header */ - 4 /* CRC */)
+        {
+            info_len = 0; // ignore truncated descriptor list
+        }
+
         // Defined audio stream types are 0x81 for AC-3/A52 audio
         // and 0x03 for mpeg audio. But content producers seem to
         // use other values (0x04 and 0x06 have both been observed)
@@ -2818,7 +2858,7 @@ int decode_program_map(hb_stream_t* stream)
 
         cur_pos += 5 /* stream header */ + info_len;
 
-        if (cur_pos >= section_length - 4 /* stop before the CRC */)
+        if (cur_pos >= (int)(section_length) - 4 /* stop before the CRC */)
             done_reading_stream_types = 1;
         ii++;
     }
@@ -2837,7 +2877,7 @@ static int build_program_map(const uint8_t *buf, hb_stream_t *stream)
             adapt_len = 184;
     else if (adaption == 0x3)
             adapt_len = buf[4] + 1;
-    if (adapt_len > 184)
+    if (adapt_len >= 184)
             return 0;
 
     // Get payload start indicator
@@ -2867,6 +2907,15 @@ static int build_program_map(const uint8_t *buf, hb_stream_t *stream)
     if (stream->pmt_info.reading && (amount_to_copy > 0))
     {
             stream->pmt_info.tablebuf = realloc(stream->pmt_info.tablebuf, stream->pmt_info.tablepos + amount_to_copy);
+            if (stream->pmt_info.tablebuf == NULL)
+            {
+                hb_log("build_program_map - Failed to allocate memory for program map table buffer");
+                free(stream->pmt_info.tablebuf);
+                stream->pmt_info.tablebuf = NULL;
+                stream->pmt_info.tablepos = 0;
+                stream->pmt_info.reading = 0;
+                return 0;
+            }
 
             memcpy(stream->pmt_info.tablebuf + stream->pmt_info.tablepos, buf + 4 + adapt_len + pointer_len, amount_to_copy);
             stream->pmt_info.tablepos += amount_to_copy;
@@ -2913,20 +2962,27 @@ static int decode_PAT(const uint8_t *buf, hb_stream_t *stream)
             adapt_len = 184;
     else if (adaption == 0x3)
             adapt_len = buf[4] + 1;
-    if (adapt_len > 184)
+    if (adapt_len >= 184)
             return 0;
 
-    // Get pointer length
-    int pointer_len = buf[4 + adapt_len] + 1;
-
     // Get payload start indicator
+    int pointer_len = 0;
     int start;
     start = (buf[1] & 0x40) != 0;
-
     if (start)
+    {
+            pointer_len = buf[4 + adapt_len] + 1;
+            if (pointer_len > 184 - adapt_len)
+            {
+                hb_log("decode_PAT - Bad pointer length (> payload)");
+                return 0;
+            }
             reading = 1;
+    }
 
     // Add the payload for this packet to the current buffer
+    // Single-packet PAT sections only; sections larger than a single TS packet
+    // are truncated at MAX_PAT_PROGRAM_ENTRIES entries
     if (reading && (184 - adapt_len) > 0)
     {
             if (tablepos + 184 - adapt_len - pointer_len > 1024)
@@ -2940,36 +2996,53 @@ static int decode_PAT(const uint8_t *buf, hb_stream_t *stream)
 
     if (start && reading)
     {
-            memcpy(tablebuf + tablepos, buf + 4 + adapt_len + 1, pointer_len - 1);
-
+            // Buffer must accommodate the sum of fixed fields + read-ahead
+            if (tablepos < 8 /* fixed fields */ + 4 /* read-ahead */)
+            {
+                hb_log("decode_PAT - Buffer too small for program section");
+                return 0;
+            }
 
             unsigned int pos = 0;
-            //while (pos < tablepos)
-            {
                     bitbuf_t bb;
                     bits_init(&bb, tablebuf + pos, tablepos - pos, 0);
 
                     unsigned char section_id    = bits_get(&bb, 8);
                     bits_get(&bb, 4);
                     unsigned int section_len    = bits_get(&bb, 12);
+                    if (section_len < 5 /* header */ + 4 /* CRC */)
+                    {
+                        hb_log("decode_PAT - Bad program section length (too short)");
+                        return 0;
+                    }
+                    if (3 + section_len > tablepos)
+                    {
+                        hb_log("decode_PAT - Bad program section length (exceeds buffer)");
+                        return 0;
+                    }
                     bits_get(&bb, 16); // transport_id
                     bits_get(&bb, 2);
                     bits_get(&bb, 5);  // version_num
                     bits_get(&bb, 1);  // current_next
                     bits_get(&bb, 8);  // section_num
                     bits_get(&bb, 8);  // last_section
+                    int pat_data_len = (int)(section_len) - 5 /* header */ - 4 /* CRC */;
 
                     switch (section_id)
                     {
                       case 0x00:
                         {
                           // Program Association Section
-                          section_len -= 5;    // Already read transport stream ID, version num, section num, and last section num
-                          section_len -= 4;   // Ignore the CRC
                           int curr_pos = 0;
                           stream->ts_number_pat_entries = 0;
-                          while ((curr_pos < section_len) && (stream->ts_number_pat_entries < kMaxNumberPMTStreams))
+                          while ((curr_pos < pat_data_len) && (stream->ts_number_pat_entries < MAX_PAT_PROGRAM_ENTRIES))
                           {
+                            // Ensure we do not read past the available bytes remaining
+                            if (bits_bytes_left(&bb) < 4 /* entry */ + 4 /* read-ahead */)
+                            {
+                                break;
+                            }
+
                             unsigned int pkt_program_num = bits_get(&bb, 16);
                             stream->pat_info[stream->ts_number_pat_entries].program_number = pkt_program_num;
 
@@ -2997,11 +3070,6 @@ static int decode_PAT(const uint8_t *buf, hb_stream_t *stream)
                                     break;
                             }
                     }
-
-//                    pos += 3 + section_len;
-            }
-
-//            tablepos = 0;
     }
     return 1;
 }
@@ -3072,13 +3140,13 @@ static int parse_pes_header(
         int hdr_len = pes_info->header_len = bits_get(bb, 8);
         pes_info->header_len += bb->pos >> 3;
 
-        bitbuf_t bb_hdr;
-        bits_clone(&bb_hdr, bb, hdr_len);
-
-        if ( bits_bytes_left(&bb_hdr) < hdr_len )
+        if ( bits_bytes_left(bb) < hdr_len )
         {
             return 0;
         }
+
+        bitbuf_t bb_hdr;
+        bits_clone(&bb_hdr, bb, hdr_len);
 
         int expect = (!!has_pts) * 5 + (has_pts & 0x01) * 5 + has_escr * 6 +
                      has_esrate * 3 + has_dsm + has_copy_info + has_crc * 2 +
@@ -3689,8 +3757,23 @@ static int update_ps_streams( hb_stream_t * stream, int stream_id, int stream_id
                 // to the end of the list.  we want to keep it for
                 // debug and informational purposes.
                 int jj = new_pes( stream );
-                memcpy( &stream->pes.list[jj], &stream->pes.list[ii],
-                        sizeof( hb_pes_stream_t ) );
+                hb_pes_stream_t *src = &stream->pes.list[ii];
+                hb_pes_stream_t *dst = &stream->pes.list[jj];
+
+                memcpy(dst, src, sizeof(hb_pes_stream_t));
+                if (src->extradata != NULL && src->extradata_size > 0)
+                {
+                    dst->extradata = malloc(src->extradata_size);
+                    if (dst->extradata != NULL)
+                    {
+                        memcpy(dst->extradata, src->extradata, src->extradata_size);
+                    }
+                    else
+                    {
+                        dst->extradata = NULL;
+                        dst->extradata_size = 0;
+                    }
+                }
                 break;
             }
         }
@@ -3701,8 +3784,23 @@ static int update_ps_streams( hb_stream_t * stream, int stream_id, int stream_id
         ii = new_pes( stream );
         if ( same_stream >= 0 )
         {
-            memcpy( &stream->pes.list[ii], &stream->pes.list[same_stream],
-                    sizeof( hb_pes_stream_t ) );
+            hb_pes_stream_t *src = &stream->pes.list[same_stream];
+            hb_pes_stream_t *dst = &stream->pes.list[ii];
+
+            memcpy(dst, src, sizeof(hb_pes_stream_t));
+            if (src->extradata != NULL && src->extradata_size > 0)
+            {
+                dst->extradata = malloc(src->extradata_size);
+                if (dst->extradata != NULL)
+                {
+                    memcpy(dst->extradata, src->extradata, src->extradata_size);
+                }
+                else
+                {
+                    dst->extradata = NULL;
+                    dst->extradata_size = 0;
+                }
+            }
         }
         else
         {
@@ -3775,6 +3873,8 @@ static int update_ts_streams( hb_stream_t * stream, int pid, int stream_id_ext, 
             int jj = new_pid( stream );
             memcpy( &stream->ts.list[jj], &stream->ts.list[ii],
                     sizeof( hb_ts_stream_t ) );
+            // Move ownership with copy to avoid later double free
+            stream->ts.list[ii].buf = NULL;
             break;
         }
     }
@@ -5124,7 +5224,7 @@ hb_buffer_t * hb_ts_decode_pkt( hb_stream_t *stream, const uint8_t * pkt,
                 if ((pes[7] >> 6) != 0)
                 {
                     // if we have a dts use it otherwise use the pts
-                    // We simulate a psuedo-PCR here by sampling a timestamp
+                    // We simulate a pseudo-PCR here by sampling a timestamp
                     // about every 600ms.
                     int64_t timestamp;
                     timestamp = pes_timestamp(pes + (pes[7] & 0x40 ? 14 : 9));
@@ -5830,6 +5930,12 @@ static void add_ffmpeg_subtitle( hb_title_t *title, hb_stream_t *stream, int id 
             subtitle->config.dest = PASSTHRUSUB;
             subtitle->codec       = WORK_DECAVSUB;
             subtitle->codec_param = codecpar->codec_id;
+            if (codecpar->extradata == NULL)
+            {
+                hb_log("add_ffmpeg_subtitle: invalid SSASUB extradata");
+                free(subtitle);
+                return;
+            }
             break;
         case AV_CODEC_ID_HDMV_PGS_SUBTITLE:
             subtitle->format      = PICTURESUB;
@@ -6039,8 +6145,8 @@ static hb_title_t *ffmpeg_title_scan( hb_stream_t *stream, hb_title_t *title )
     title->type = HB_FF_STREAM_TYPE;
 
     // Copy part of the stream path to the title name
-    char * name = stream->path;
-    char * sep = hb_strr_dir_sep(stream->path);
+    const char * name = stream->path;
+    const char * sep = hb_strr_dir_sep(stream->path);
     if (sep)
         name = sep + 1;
     title->name = strdup(name);
@@ -6145,9 +6251,36 @@ static hb_title_t *ffmpeg_title_scan( hb_stream_t *stream, hb_title_t *title )
                         title->dovi = hb_dovi_ff_to_hb(*dovi);
                         break;
                     }
+                    case AV_PKT_DATA_STEREO3D:
+                    {
+                        AVStereo3D *stereo = (AVStereo3D *)sd.data;
+                        title->stereo_3d = hb_stereo_3d_ff_to_hb(*stereo);
+                        break;
+                    }
+                    case AV_PKT_DATA_SPHERICAL:
+                    {
+                        AVSphericalMapping *spherical_mapping = (AVSphericalMapping *)sd.data;
+                        title->spherical_mapping = hb_spherical_ff_to_hb(*spherical_mapping);
+                        break;
+                    }
                     default:
                         break;
                 }
+            }
+
+            if (codecpar->codec_id == AV_CODEC_ID_H264 &&
+                hb_h264_extradata_has_mvc(codecpar->extradata,
+                                          codecpar->extradata_size))
+            {
+                title->multiview = HB_MULTIVIEW_MVC;
+            }
+
+            // MV-HEVC (e.g. Apple spatial video), the demuxer flags streams
+            // with an 'lhvC' layered HEVC configuration as multilayer
+            if (codecpar->codec_id == AV_CODEC_ID_HEVC &&
+                (st->disposition & AV_DISPOSITION_MULTILAYER))
+            {
+                title->multiview = HB_MULTIVIEW_MVHEVC;
             }
 
             title->video_codec        = WORK_DECAVCODECV;
@@ -6213,7 +6346,7 @@ static hb_title_t *ffmpeg_title_scan( hb_stream_t *stream, hb_title_t *title )
                 // beginning, we need to an additional entry
                 if (i == 0 && ic->nb_chapters > 1 && m->start != 0)
                 {
-                    hb_chapter_t *chapter = calloc(sizeof(hb_chapter_t), 1);
+                    hb_chapter_t *chapter = calloc(1, sizeof(hb_chapter_t));
                     chapter->index = nb_chapters++;
 
                     chapter->duration = ic->chapters[0]->start * 90000 *
@@ -6234,7 +6367,7 @@ static hb_title_t *ffmpeg_title_scan( hb_stream_t *stream, hb_title_t *title )
                 hb_chapter_t      * chapter;
                 int64_t             end;
 
-                chapter = calloc(sizeof(hb_chapter_t), 1);
+                chapter = calloc(1, sizeof(hb_chapter_t));
                 chapter->index = nb_chapters++;
 
                 /* AVChapter.end is not guaranteed to be set.
@@ -6319,7 +6452,7 @@ static hb_title_t *ffmpeg_title_scan( hb_stream_t *stream, hb_title_t *title )
     {
         // Need at least one chapter
         hb_chapter_t * chapter;
-        chapter = calloc( sizeof( hb_chapter_t ), 1 );
+        chapter = calloc( 1, sizeof( hb_chapter_t ) );
         chapter->index = 1;
         chapter->duration = title->duration;
         chapter->hours = title->hours;

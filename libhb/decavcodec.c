@@ -41,11 +41,7 @@
 
 #include "handbrake/handbrake.h"
 #include "handbrake/hbffmpeg.h"
-#include "handbrake/hbavfilter.h"
 #include "libavcodec/bsf.h"
-#include "libavfilter/avfilter.h"
-#include "libavfilter/buffersrc.h"
-#include "libavfilter/buffersink.h"
 #include "libavutil/hwcontext.h"
 #include "handbrake/hwaccel.h"
 #include "handbrake/lang.h"
@@ -99,16 +95,6 @@ struct reordered_data_s
 #define REORDERED_HASH_SZ   (2 << 7)
 #define REORDERED_HASH_MASK (REORDERED_HASH_SZ - 1)
 
-struct video_filters_s
-{
-    hb_avfilter_graph_t * graph;
-
-    int                   width;
-    int                   height;
-    int                   color_range;
-    int                   pix_fmt;
-};
-
 struct hb_work_private_s
 {
     hb_job_t             * job;
@@ -137,7 +123,6 @@ struct hb_work_private_s
     int64_t                sequence;
     int                    last_scr_sequence;
     int                    last_chapter;
-    struct video_filters_s video_filters;
 
     hb_audio_t           * audio;
     hb_audio_resample_t  * resample;
@@ -189,7 +174,7 @@ static int downmix_required(const AVChannelLayout *target_layout_mask, const AVC
     return av_channel_layout_compare(input_layout_mask, target_layout_mask);
 }
 
-static uint64_t ac3_downmix_mask(int hb_mixdown, int normalized, const AVChannelLayout *input_layout, const char **dmix_mode)
+static uint64_t ac3_downmix_mask(int hb_mixdown, int normalized, const AVChannelLayout *input_layout)
 {
     /*
      * ac3/eac3 bitstreams contain mix levels for center, surround and LFE channels.
@@ -228,12 +213,11 @@ static uint64_t ac3_downmix_mask(int hb_mixdown, int normalized, const AVChannel
             if (downmix_required(&mask_layout, input_layout))
             {
                 /*
-                 * We also set the existing decoder option "dmix_mode" to 2 (AC3_DMIXMOD_LORO)
-                 * which is currently ignored by the decoder but should (theoretically) ensure
-                 * we always get a regular Lo/Ro downmix, if the decoder were to ever gain the
-                 * ability to do a Dolby/PLII downmix in the future.
+                 * The decoder always uses the regular Lo/Ro mix levels for its
+                 * downmix. Its "dmix_mode" option only exports the preferred
+                 * downmix mode signaled in the bitstream; it is read-only and
+                 * setting it makes avcodec_open2() fail.
                  */
-                *dmix_mode = "2";
                 av_channel_layout_uninit(&mask_layout);
                 return mask;
             }
@@ -251,7 +235,7 @@ static uint64_t dca_downmix_mask(int hb_mixdown, int normalized, const AVChannel
      * For DTS-HD MA, doing a decoder downmix vs. an hb_audio_resample
      * downmix can result in significant differences e.g. in terms of
      * output bitrate using 24-bit FLAC. Letting the decoder decode
-     * the full bistream at least ensures decoding is lossless, at
+     * the full bitstream at least ensures decoding is lossless, at
      * the expense of losing custom downmix coefficients that may
      * exist in the bitstream. So, no decoder downmix for DTS.
      *
@@ -431,19 +415,18 @@ static int decavcodecaInit( hb_work_object_t * w, hb_job_t * job )
          * Some codecs (e.g. truehd) contain embedded downmixes for multiple layouts.
          * Others (e.g. ac3/eac3, dca) contain embedded downmix coefficients instead.
          *
-         * When applicable, configure corresponding decoder to peform the required downmix.
+         * When applicable, configure corresponding decoder to perform the required downmix.
          */
         char mixname[256];
         char *downmix = NULL;
         uint64_t downmix_mask = 0;
-        const char *dmix_mode = NULL;
         switch (w->codec_param)
         {
             case AV_CODEC_ID_AC3:
             case AV_CODEC_ID_EAC3:
                 downmix_mask = ac3_downmix_mask(w->audio->config.out.mixdown,
                                                 w->audio->config.out.normalize_mix_level,
-                                                w->audio->config.in.ch_layout, &dmix_mode);
+                                                w->audio->config.in.ch_layout);
                 break;
 
             case AV_CODEC_ID_DTS:
@@ -464,10 +447,6 @@ static int decavcodecaInit( hb_work_object_t * w, hb_job_t * job )
         if (downmix_mask)
         {
             downmix = channel_layout_name_from_mask(downmix_mask, mixname, sizeof(mixname));
-        }
-        if (dmix_mode)
-        {
-            av_dict_set(&av_opts, "dmix_mode", dmix_mode, 0);
         }
         if (downmix)
         {
@@ -552,11 +531,6 @@ static int decavcodecaInit( hb_work_object_t * w, hb_job_t * job )
  ***********************************************************************
  *
  **********************************************************************/
-static void close_video_filters(hb_work_private_t *pv)
-{
-    hb_avfilter_graph_close(&pv->video_filters.graph);
-}
-
 static void closePrivData( hb_work_private_t ** ppv )
 {
     hb_work_private_t * pv = *ppv;
@@ -572,7 +546,6 @@ static void closePrivData( hb_work_private_t ** ppv )
         }
         av_frame_free(&pv->frame);
         av_frame_free(&pv->hw_frame);
-        close_video_filters(pv);
         if ( pv->parser )
         {
             av_parser_close(pv->parser);
@@ -1145,10 +1118,8 @@ static hb_buffer_t * cc_fill_buffer(hb_work_private_t *pv, uint8_t *cc, int size
     return buf;
 }
 
-// copy one video frame into an HB buf. If the frame isn't in our color space
-// or at least one of its dimensions is odd, use sws_scale to convert/rescale it.
-// Otherwise just copy the bits.
-static hb_buffer_t *copy_frame( hb_work_private_t *pv )
+// Wrap one video frame into an HB buf
+static hb_buffer_t *wrap_frame(hb_work_private_t *pv)
 {
     reordered_data_t * reordered = NULL;
     hb_buffer_t      * out;
@@ -1235,7 +1206,7 @@ static hb_buffer_t *copy_frame( hb_work_private_t *pv )
                 iso639_lang_t * lang;
                 hb_audio_t    * audio;
 
-                subtitle        = calloc(sizeof( hb_subtitle_t ), 1);
+                subtitle        = calloc(1, sizeof( hb_subtitle_t ));
                 subtitle->track = hb_list_count(pv->title->list_subtitle);
                 subtitle->id           = HB_SUBTITLE_EMBEDDED_CC_TAG;
                 subtitle->format       = TEXTSUB;
@@ -1303,7 +1274,7 @@ static hb_buffer_t *copy_frame( hb_work_private_t *pv )
         }
 
         // Check for Dolby Vision and store the first RPU found
-        // eventually to attach to the the initial black buffer
+        // eventually to attach to the initial black buffer
         if (pv->title->initial_rpu == NULL)
         {
             int type = AV_FRAME_DATA_DOVI_RPU_BUFFER;
@@ -1347,274 +1318,6 @@ static hb_buffer_t *copy_frame( hb_work_private_t *pv )
     return out;
 }
 
-int reinit_video_filters(hb_work_private_t * pv)
-{
-    int                orig_width;
-    int                orig_height;
-    hb_value_array_t * filters;
-    hb_dict_t        * settings;
-    hb_filter_init_t   filter_init;
-    enum AVPixelFormat pix_fmt;
-    enum AVColorRange  color_range;
-
-    if (!pv->job)
-    {
-        // HandBrake's preview pipeline uses yuv420 color.  This means all
-        // dimensions must be even.  So we must adjust the dimensions
-        // of incoming video if not even.
-        orig_width = pv->context->width & ~1;
-        orig_height = pv->context->height & ~1;
-        pix_fmt = AV_PIX_FMT_YUV420P;
-        color_range = AVCOL_RANGE_MPEG;
-    }
-    else
-    {
-        if (pv->job->hw_pix_fmt == AV_PIX_FMT_VIDEOTOOLBOX)
-        {
-            // Filtering is done in a separate filter
-            return 0;
-        }
-
-        if (pv->title->rotation == HB_ROTATION_90 ||
-            pv->title->rotation == HB_ROTATION_270)
-        {
-            orig_width = pv->job->title->geometry.height;
-            orig_height = pv->job->title->geometry.width;
-        }
-        else
-        {
-            orig_width = pv->job->title->geometry.width;
-            orig_height = pv->job->title->geometry.height;
-        }
-        pix_fmt = pv->job->hw_pix_fmt != AV_PIX_FMT_NONE ? pv->job->hw_pix_fmt : pv->job->input_pix_fmt;
-        color_range = pv->job->color_range;
-    }
-
-    if (pix_fmt            == pv->frame->format  &&
-        orig_width         == pv->frame->width   &&
-        orig_height        == pv->frame->height  &&
-        color_range        == pv->frame->color_range &&
-        HB_ROTATION_0      == pv->title->rotation)
-    {
-        // No filtering required.
-        close_video_filters(pv);
-        return 0;
-    }
-
-    if (pv->video_filters.graph       != NULL              &&
-        pv->video_filters.width       == pv->frame->width  &&
-        pv->video_filters.height      == pv->frame->height &&
-        pv->video_filters.color_range == pv->frame->color_range &&
-        pv->video_filters.pix_fmt     == pv->frame->format)
-    {
-        // Current filter settings are good
-        return 0;
-    }
-
-    pv->video_filters.width       = pv->frame->width;
-    pv->video_filters.height      = pv->frame->height;
-    pv->video_filters.color_range = pv->frame->color_range;
-    pv->video_filters.pix_fmt     = pv->frame->format;
-
-    // New filter required, create filter graph
-    close_video_filters(pv);
-
-    int clock_min, clock_max, clock;
-    hb_rational_t vrate;
-
-    hb_video_framerate_get_limits(&clock_min, &clock_max, &clock);
-    vrate.num = clock;
-    vrate.den = pv->duration * (clock / 90000.);
-
-    filters = hb_value_array_init();
-    if (pix_fmt            != pv->frame->format ||
-        orig_width         != pv->frame->width  ||
-        orig_height        != pv->frame->height ||
-        color_range        != pv->frame->color_range)
-    {
-        settings = hb_dict_init();
-#if HB_PROJECT_FEATURE_QSV && (defined( _WIN32 ) || defined( __MINGW32__ ))
-        if (pv->frame->hw_frames_ctx && pv->job->hw_pix_fmt == AV_PIX_FMT_QSV)
-        {
-            hb_dict_set(settings, "w", hb_value_int(orig_width));
-            hb_dict_set(settings, "h", hb_value_int(orig_height));
-            hb_dict_set(settings, "format", hb_value_string(av_get_pix_fmt_name(pv->job->input_pix_fmt)));
-            hb_dict_set_string(settings, "out_range", ((color_range == AVCOL_RANGE_JPEG) ? "full" : "limited"));
-            hb_avfilter_append_dict(filters, "vpp_qsv", settings);
-        }
-        else
-#endif
-        if (pv->frame->hw_frames_ctx && pv->job->hw_pix_fmt == AV_PIX_FMT_CUDA)
-        {
-            if (color_range != pv->frame->color_range)
-            {
-                hb_dict_set_int(settings, "range", color_range);
-                hb_avfilter_append_dict(filters, "colorspace_cuda", settings);
-                settings = hb_dict_init();
-            }
-            hb_dict_set(settings, "w", hb_value_int(orig_width));
-            hb_dict_set(settings, "h", hb_value_int(orig_height));
-            hb_dict_set(settings, "interp_algo", hb_value_string("lanczos"));
-            hb_dict_set(settings, "format", hb_value_string(av_get_pix_fmt_name(pv->job->input_pix_fmt)));
-            hb_avfilter_append_dict(filters, "scale_cuda", settings);
-        }
-        else if (pv->frame->hw_frames_ctx && pv->job->hw_pix_fmt == AV_PIX_FMT_D3D11)
-        {
-            hb_dict_set(settings, "width", hb_value_int(orig_width));
-            hb_dict_set(settings, "height", hb_value_int(orig_height));
-            hb_dict_set(settings, "format", hb_value_string(av_get_pix_fmt_name(pv->job->input_pix_fmt)));
-            hb_avfilter_append_dict(filters, "scale_d3d11", settings);
-        }
-        else if (hb_av_can_use_zscale(pv->frame->format,
-                                      pv->frame->width, pv->frame->height,
-                                      orig_width, orig_height))
-        {
-            hb_dict_set(settings, "w", hb_value_int(orig_width));
-            hb_dict_set(settings, "h", hb_value_int(orig_height));
-            hb_dict_set_string(settings, "filter", "lanczos");
-            hb_dict_set_string(settings, "range", av_color_range_name(color_range));
-            hb_avfilter_append_dict(filters, "zscale", settings);
-
-            settings = hb_dict_init();
-            hb_dict_set(settings, "pix_fmts", hb_value_string(av_get_pix_fmt_name(pix_fmt)));
-            hb_avfilter_append_dict(filters, "format", settings);
-        }
-        // Fallback to swscale, zscale requires a mod 2 width and height
-        else
-        {
-            hb_dict_set(settings, "w", hb_value_int(orig_width));
-            hb_dict_set(settings, "h", hb_value_int(orig_height));
-            hb_dict_set(settings, "flags", hb_value_string("lanczos+accurate_rnd"));
-            hb_dict_set_int(settings, "in_range", pv->frame->color_range);
-            hb_dict_set_int(settings, "out_range", color_range);
-            hb_avfilter_append_dict(filters, "scale", settings);
-
-            settings = hb_dict_init();
-            hb_dict_set(settings, "pix_fmts", hb_value_string(av_get_pix_fmt_name(pix_fmt)));
-            hb_avfilter_append_dict(filters, "format", settings);
-        }
-    }
-    if (pv->title->rotation != HB_ROTATION_0)
-    {
-#if HB_PROJECT_FEATURE_QSV
-        if (pv->frame->hw_frames_ctx && pv->job->hw_pix_fmt == AV_PIX_FMT_QSV)
-        {
-            switch (pv->title->rotation)
-            {
-                case HB_ROTATION_90:
-                {
-                    settings = hb_dict_init();
-                    hb_dict_set(settings, "transpose", hb_value_string("clock"));
-                    hb_avfilter_append_dict(filters, "vpp_qsv", settings);
-                    hb_log("Auto-Rotating video 90 degrees");
-                    break;
-                }
-                case HB_ROTATION_180:
-                    settings = hb_dict_init();
-                    hb_dict_set(settings, "transpose", hb_value_string("reversal"));
-                    hb_avfilter_append_dict(filters, "vpp_qsv", settings);
-                    hb_log("Auto-Rotating video 180 degrees");
-                    break;
-                case HB_ROTATION_270:
-                {
-                    settings = hb_dict_init();
-                    hb_dict_set(settings, "transpose", hb_value_string("cclock"));
-                    hb_avfilter_append_dict(filters, "vpp_qsv", settings);
-                    hb_log("Auto-Rotating video 270 degrees");
-                    break;
-                }
-                default:
-                    hb_log("reinit_video_filters: Unknown rotation, failed");
-            }
-        }
-        else
-#endif
-        {
-            switch (pv->title->rotation)
-            {
-                case HB_ROTATION_90:
-                    settings = hb_dict_init();
-                    hb_dict_set(settings, "dir", hb_value_string("cclock"));
-                    hb_avfilter_append_dict(filters, "transpose", settings);
-                    hb_log("Auto-Rotating video 90 degrees");
-                    break;
-                case HB_ROTATION_180:
-                    hb_avfilter_append_dict(filters, "hflip", hb_value_null());
-                    hb_avfilter_append_dict(filters, "vflip", hb_value_null());
-                    hb_log("Auto-Rotating video 180 degrees");
-                    break;
-                case HB_ROTATION_270:
-                    settings = hb_dict_init();
-                    hb_dict_set(settings, "dir", hb_value_string("clock"));
-                    hb_avfilter_append_dict(filters, "transpose", settings);
-                    hb_log("Auto-Rotating video 270 degrees");
-                    break;
-                default:
-                    hb_log("reinit_video_filters: Unknown rotation, failed");
-            }
-
-            const AVPixFmtDescriptor *desc = av_pix_fmt_desc_get(pix_fmt);
-            if (desc->log2_chroma_w != desc->log2_chroma_h)
-            {
-                settings = hb_dict_init();
-                hb_dict_set(settings, "pix_fmts", hb_value_string(av_get_pix_fmt_name(pix_fmt)));
-                hb_avfilter_append_dict(filters, "format", settings);
-            }
-        }
-    }
-
-    enum AVPixelFormat sw_pix_fmt = pv->frame->format;
-    enum AVPixelFormat hw_pix_fmt = AV_PIX_FMT_NONE;
-    enum AVColorSpace color_matrix = pv->frame->colorspace;
-
-    if (!pv->job)
-    {
-        // Sanitize the color_matrix when decoding preview images
-        hb_rational_t par = {pv->frame->sample_aspect_ratio.num, pv->frame->sample_aspect_ratio.den};
-        hb_geometry_t geo = {pv->frame->width, pv->frame->height, par};
-        color_matrix = hb_get_color_matrix(pv->frame->colorspace, geo);
-    }
-
-    AVHWFramesContext *frames_ctx = NULL;
-    if (pv->frame->hw_frames_ctx)
-    {
-        frames_ctx = (AVHWFramesContext *)pv->frame->hw_frames_ctx->data;
-        sw_pix_fmt = frames_ctx->sw_format;
-        hw_pix_fmt = frames_ctx->format;
-    }
-
-    memset((void*)&filter_init, 0, sizeof(filter_init));
-
-    filter_init.job               = pv->job;
-    filter_init.pix_fmt           = sw_pix_fmt;
-    filter_init.hw_pix_fmt        = hw_pix_fmt;
-    filter_init.geometry.width    = pv->frame->width;
-    filter_init.geometry.height   = pv->frame->height;
-    filter_init.geometry.par.num  = pv->frame->sample_aspect_ratio.num;
-    filter_init.geometry.par.den  = pv->frame->sample_aspect_ratio.den;
-    filter_init.color_matrix      = color_matrix;
-    filter_init.color_range       = pv->frame->color_range;
-    filter_init.time_base.num     = 1;
-    filter_init.time_base.den     = 1;
-    filter_init.vrate.num         = vrate.num;
-    filter_init.vrate.den         = vrate.den;
-
-    pv->video_filters.graph = hb_avfilter_graph_init(filters, &filter_init);
-    hb_value_free(&filters);
-    if (pv->video_filters.graph == NULL)
-    {
-        hb_error("reinit_video_filters: failed to create filter graph");
-        goto fail;
-    }
-
-    return 0;
-
-fail:
-    close_video_filters(pv);
-
-    return 1;
-}
-
 static void sanitize_deprecated_pix_fmts(AVFrame *frame)
 {
     switch (frame->format)
@@ -1641,46 +1344,6 @@ static void sanitize_deprecated_pix_fmts(AVFrame *frame)
             break;
         default:
             break;
-    }
-}
-
-static void filter_video(hb_work_private_t *pv)
-{
-    // Make sure every frame is tagged
-    if (pv->job)
-    {
-        pv->frame->color_primaries = pv->title->color_prim;
-        pv->frame->color_trc       = pv->title->color_transfer;
-        pv->frame->colorspace      = pv->title->color_matrix;
-        pv->frame->color_range     = pv->title->color_range;
-    }
-
-    // J pixel formats are mostly deprecated, however
-    // they are still set by decoders, breaking some filters
-    sanitize_deprecated_pix_fmts(pv->frame);
-
-    reinit_video_filters(pv);
-    if (pv->video_filters.graph != NULL)
-    {
-        int result;
-
-        hb_avfilter_add_frame(pv->video_filters.graph, pv->frame);
-        result = hb_avfilter_get_frame(pv->video_filters.graph, pv->frame);
-        while (result >= 0)
-        {
-            hb_buffer_t * buf = copy_frame(pv);
-            hb_buffer_list_append(&pv->list, buf);
-            av_frame_unref(pv->frame);
-            ++pv->nframes;
-            result = hb_avfilter_get_frame(pv->video_filters.graph, pv->frame);
-        }
-    }
-    else
-    {
-        hb_buffer_t * buf = copy_frame(pv);
-        hb_buffer_list_append(&pv->list, buf);
-        av_frame_unref(pv->frame);
-        ++pv->nframes;
     }
 }
 
@@ -1786,7 +1449,7 @@ static int decodeFrame( hb_work_private_t * pv, packet_info_t * packet_info )
             }
             else
             {
-                // HWAccel falled back to the software decoder
+                // HWAccel fell back to the software decoder
                 av_frame_ref(pv->frame, pv->hw_frame);
                 av_frame_unref(pv->hw_frame);
                 if (ret < 0)
@@ -1798,7 +1461,37 @@ static int decodeFrame( hb_work_private_t * pv, packet_info_t * packet_info )
 
         // recompute the frame/field duration, because sometimes it changes
         compute_frame_duration( pv );
-        filter_video(pv);
+
+        // Make sure every frame is tagged
+        if (pv->job)
+        {
+            pv->frame->color_primaries = pv->title->color_prim;
+            pv->frame->color_trc       = pv->title->color_transfer;
+            pv->frame->colorspace      = pv->title->color_matrix;
+        }
+
+        // FIXME: AVCOL_SPC_IPT_C2 is not well supported
+        // by filter graph link negotiation yet
+        if (pv->frame->colorspace == AVCOL_SPC_IPT_C2)
+        {
+            pv->frame->color_primaries = AVCOL_PRI_UNSPECIFIED;
+            pv->frame->color_trc       = AVCOL_TRC_UNSPECIFIED;
+            pv->frame->colorspace      = AVCOL_SPC_UNSPECIFIED;
+        }
+
+        if (pv->frame->color_range == AVCOL_RANGE_UNSPECIFIED)
+        {
+            pv->frame->color_range = AVCOL_RANGE_MPEG;
+        }
+
+        // J pixel formats are mostly deprecated, however
+        // they are still set by some decoders, breaking some filters
+        sanitize_deprecated_pix_fmts(pv->frame);
+
+        hb_buffer_t *buf = wrap_frame(pv);
+        hb_buffer_list_append(&pv->list, buf);
+        av_frame_unref(pv->frame);
+        ++pv->nframes;
     } while (ret >= 0);
 
     if ( global_verbosity_level <= 1 )
@@ -1885,7 +1578,7 @@ static int decavcodecvInit( hb_work_object_t * w, hb_job_t * job )
         {
             if (job && job->hw_pix_fmt != AV_PIX_FMT_NONE)
             {
-                hb_hwaccel_hwframes_ctx_init(pv->context, job->input_pix_fmt, job->hw_pix_fmt);
+                pv->context->extra_hw_frames = HB_QSV_FFMPEG_EXTRA_HW_FRAMES;
             }
             if (pv->context->codec_id == AV_CODEC_ID_HEVC)
             {
@@ -1898,6 +1591,16 @@ static int decavcodecvInit( hb_work_object_t * w, hb_job_t * job )
         if (w->hw_accel && w->hw_accel->type == AV_HWDEVICE_TYPE_D3D11VA)
         {
            pv->context->extra_hw_frames = 30;
+        }
+#endif
+
+#if HB_PROJECT_FEATURE_AMFDEC
+        if (w->hw_accel && w->hw_accel->type == AV_HWDEVICE_TYPE_AMF)
+        {
+            if (job && job->hw_pix_fmt != AV_PIX_FMT_NONE)
+            {
+                hb_hwaccel_hwframes_ctx_init(pv->context, job->input_pix_fmt, job->hw_pix_fmt);
+            }
         }
 #endif
 
@@ -2329,29 +2032,28 @@ static void compute_frame_duration( hb_work_private_t *pv )
         }
         else
         {
-            AVRational *tb = NULL;
             // We don't have a frame count or duration so try to use the
             // far less reliable avg_frame_rate info in the stream.
             if (st->avg_frame_rate.den && st->avg_frame_rate.num)
             {
-                tb = &(st->avg_frame_rate);
+                duration = (double)st->avg_frame_rate.den /
+                           (double)st->avg_frame_rate.num;
             }
             // Try r_frame_rate, which is usually set for cfr streams
             else if (st->r_frame_rate.num && st->r_frame_rate.den)
             {
-                tb = &(st->r_frame_rate);
+                duration = (double)st->r_frame_rate.den /
+                           (double)st->r_frame_rate.num;
             }
             // Because the time bases are so screwed up, we only take values
             // in a restricted range.
             else if (st->time_base.num * max_fps > st->time_base.den &&
                      st->time_base.den > st->time_base.num * min_fps)
             {
-                tb = &(st->time_base);
-            }
-
-            if (tb != NULL)
-            {
-                duration = (double)tb->den / (double)tb->num;
+                // The time base is in seconds per tick, not a frame rate,
+                // so it is already the frame duration
+                duration = (double)st->time_base.num /
+                           (double)st->time_base.den;
             }
         }
     }
@@ -2447,6 +2149,15 @@ static int decavcodecvInfo( hb_work_object_t *w, hb_work_info_t *info )
     if (hwaccel != NULL)
     {
         info->video_decode_support |= hwaccel->id;
+    }
+
+    // Check for stand-alone hardware decoders
+    // that don't set an hardware pixel format
+    if (w->hw_accel &&
+        (w->hw_accel->id == HB_DECODE_AMFDEC ||
+         w->hw_accel->id == HB_DECODE_QSV))
+    {
+        info->video_decode_support |= w->hw_accel->id;
     }
 
     return 1;
@@ -2648,11 +2359,17 @@ static void decodeAudio(hb_work_private_t *pv, packet_info_t * packet_info)
                 else
                 {
                     int size = pv->drop_samples * sample_size;
-                    double drop_duration = pv->drop_samples * 90000L /
-                                           pv->audio->config.out.samplerate;
+                    // The samples are at the decoder output sample rate
+                    // (the input sample rate), samplerate conversion
+                    // to the output sample rate happens later in sync.
+                    double drop_duration = pv->drop_samples * 90000. /
+                                           pv->resample->out.sample_rate;
                     memmove(out->data, out->data + size, out->size - size);
                     out->size -= size;
-                    pts += drop_duration;
+                    if (pts != AV_NOPTS_VALUE)
+                    {
+                        pts += drop_duration;
+                    }
                     duration -= drop_duration;
                     pv->drop_samples = 0;
                 }
@@ -2677,7 +2394,8 @@ static void decodeAudio(hb_work_private_t *pv, packet_info_t * packet_info)
             }
             if (pv->next_pts != (int64_t)AV_NOPTS_VALUE)
             {
-                pv->next_pts += pv->duration;
+                // duration excludes the samples dropped above
+                pv->next_pts += duration;
                 out->s.stop  = pv->next_pts;
             }
             hb_buffer_list_append(&pv->list, out);

@@ -117,6 +117,18 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="CoverArtPreviewView_SaveAs" xml:space="preserve">
+    <value>Salvează imaginea ca...</value>
+  </data>
+  <data name="CoverArtPreviewView_SaveError" xml:space="preserve">
+    <value>Nu s-a putut salva ilustrația de pe coperta albumului: {0}</value>
+  </data>
+  <data name="CoverArtPreviewView_SaveUnavailable" xml:space="preserve">
+    <value>Ilustrația originală a albumului nu mai e disponibilă pentru a fi salvată.</value>
+  </data>
+  <data name="CoverArtPreviewView_ScaledTitle" xml:space="preserve">
+    <value>{0} (Scara: {1}%)</value>
+  </data>
   <data name="Video_EncoderExtraArgs" xml:space="preserve">
     <value>Lista completă a parametrilor codorului: 
 {0}</value>
@@ -745,9 +757,6 @@ Sugestie: Comportamentul de suprascriere a fișierelor poate fi controlat în pr
   <data name="AddPresetView_SavePictureSize" xml:space="preserve">
     <value>Dimensiuni:</value>
   </data>
-  <data name="AudioDefaultView_Behaviours" xml:space="preserve">
-    <value>Selecția pistei sursă</value>
-  </data>
   <data name="AudioView_AllowPassThruOf" xml:space="preserve">
     <value>Permite operația de trecere prin a:</value>
   </data>
@@ -851,13 +860,13 @@ Sugestie: Comportamentul de suprascriere a fișierelor poate fi controlat în pr
     <value>Decomb</value>
   </data>
   <data name="FiltersView_Deinterlace" xml:space="preserve">
-    <value>Deinterlațare:</value>
+    <value>Dezîntrețesere:</value>
   </data>
   <data name="FiltersView_DeinterlacePreset" xml:space="preserve">
     <value>Presetare:</value>
   </data>
   <data name="FiltersView_DeinterlacePresetAuto" xml:space="preserve">
-    <value>Presetare pentru deinterlațare</value>
+    <value>Presetare pentru dezîntrețesere</value>
   </data>
   <data name="FiltersView_Denoise" xml:space="preserve">
     <value>Redu zgomotul:</value>
@@ -881,7 +890,7 @@ Sugestie: Comportamentul de suprascriere a fișierelor poate fi controlat în pr
     <value>Tonuri de gri</value>
   </data>
   <data name="FiltersView_InterlaceDetection" xml:space="preserve">
-    <value>Detectarea intercalării:</value>
+    <value>Detectarea întrețeserii:</value>
   </data>
   <data name="FiltersView_Preset" xml:space="preserve">
     <value>Presetare:</value>
@@ -898,8 +907,8 @@ Sugestie: Comportamentul de suprascriere a fișierelor poate fi controlat în pr
   <data name="FiltersView_SharpenTuneAuto" xml:space="preserve">
     <value>Claritatea tonului</value>
   </data>
-  <data name="FiltersView_Tune" xml:space="preserve">
-    <value>Tonul:</value>
+  <data name="FilterView_Tune" xml:space="preserve">
+    <value>Optimizare</value>
   </data>
   <data name="Generic_Add" xml:space="preserve">
     <value>Adaugă</value>
@@ -914,7 +923,7 @@ Sugestie: Comportamentul de suprascriere a fișierelor poate fi controlat în pr
     <value>Închide</value>
   </data>
   <data name="Generic_CopyToClipboard" xml:space="preserve">
-    <value>Copiază în clipboard</value>
+    <value>Copiază</value>
   </data>
   <data name="Generic_MoveLeft" xml:space="preserve">
     <value>Mută în stânga</value>
@@ -926,7 +935,7 @@ Sugestie: Comportamentul de suprascriere a fișierelor poate fi controlat în pr
     <value>Salvare</value>
   </data>
   <data name="LogView_CopyClipboard" xml:space="preserve">
-    <value>Copiază în clipboard</value>
+    <value>Copiază</value>
   </data>
   <data name="LogView_EncodeLog" xml:space="preserve">
     <value>Jurnalul de codări</value>
@@ -1274,7 +1283,7 @@ Sugestie: Comportamentul de suprascriere a fișierelor poate fi controlat în pr
     <value>Actualizări</value>
   </data>
   <data name="Options_UserInterface" xml:space="preserve">
-    <value>Interfața utilizatorului</value>
+    <value>Interfață de utilizator</value>
   </data>
   <data name="Options_Version" xml:space="preserve">
     <value>Versiunea:</value>
@@ -1358,6 +1367,15 @@ VLC și MPC-HC sunt acceptate. Alte playere pot funcționa, dar nu sunt validate
   <data name="QueueSelectionView_ChooseTitles" xml:space="preserve">
     <value>Alege titlurile:</value>
   </data>
+  <data name="QueueSelectionView_MaxDuration" xml:space="preserve">
+    <value>Durata maximă:</value>
+  </data>
+  <data name="QueueSelectionView_MinDuration" xml:space="preserve">
+    <value>Durata minimă:</value>
+  </data>
+  <data name="QueueSelectionView_TitleCountDisplay" xml:space="preserve">
+    <value>(Se afișează {0} din {1})</value>
+  </data>
   <data name="QueueSelectionView_Title" xml:space="preserve">
     <value>Adaugă în coadă</value>
   </data>
@@ -1387,6 +1405,18 @@ VLC și MPC-HC sunt acceptate. Alte playere pot funcționa, dar nu sunt validate
   </data>
   <data name="QueueView_Destination" xml:space="preserve">
     <value>Destinația:</value>
+  </data>
+  <data name="QueueView_Status" xml:space="preserve">
+    <value>Starea:</value>
+  </data>
+  <data name="QueueView_PointToPointTo" xml:space="preserve">
+    <value>la</value>
+  </data>
+  <data name="QueueView_JobStats" xml:space="preserve">
+    <value>Sarcină</value>
+  </data>
+  <data name="QueueView_ContentStats" xml:space="preserve">
+    <value>Conținut</value>
   </data>
   <data name="WhenDone_DoNothing" xml:space="preserve">
     <value>Nu face nimic</value>
@@ -1497,7 +1527,7 @@ VLC și MPC-HC sunt acceptate. Alte playere pot funcționa, dar nu sunt validate
     <value>Limbile disponibile:</value>
   </data>
   <data name="Shared_ChooseLanguages" xml:space="preserve">
-    <value>Alege limbile:</value>
+    <value>Selectează limba:</value>
   </data>
   <data name="Shared_ChosenLanguages" xml:space="preserve">
     <value>Limbile selectate:</value>
@@ -1701,7 +1731,7 @@ VLC și MPC-HC sunt acceptate. Alte playere pot funcționa, dar nu sunt validate
     <value>Sau plasează un fișier, un set de fișiere sau un folder (un dosar) aici ...</value>
   </data>
   <data name="SourceSelection_Help" xml:space="preserve">
-    <value>Ajutor</value>
+    <value>Ghid de utilizare</value>
   </data>
   <data name="Preferences" xml:space="preserve">
     <value>Preferințe</value>
@@ -1743,7 +1773,7 @@ VLC și MPC-HC sunt acceptate. Alte playere pot funcționa, dar nu sunt validate
     <value>_Fișier</value>
   </data>
   <data name="MainView_HandBrakeDocs" xml:space="preserve">
-    <value>Documentație pentru _HandBrake (HTTPS)</value>
+    <value>Ghid de utilizare pentru _HandBrake (Online)</value>
   </data>
   <data name="MainView_HelpMenu" xml:space="preserve">
     <value>_Ajutor</value>
@@ -1876,7 +1906,7 @@ Poți glisa/elibera sau introduce textul de mai sus.</value>
     <value>Suprascrie fișierul</value>
   </data>
   <data name="Options_UIBehaviour" xml:space="preserve">
-    <value>Comportamentul interfeței utilizatorului</value>
+    <value>Comportamentul interfeței de utilizator</value>
   </data>
   <data name="OptionsView_FileOverwriteBehaviour" xml:space="preserve">
     <value>Comportamentul suprascrierii fișierului:</value>
@@ -2335,6 +2365,12 @@ Te rugăm să alegi o altă presetare.</value>
   <data name="StaticPreviewView_ShowPictureSettingsAdjustment" xml:space="preserve">
     <value>Afișează comenzile de ajustare a decupării.</value>
   </data>
+  <data name="StaticPreviewView_ShowCropBoundaries" xml:space="preserve">
+    <value>Afișează limitele decupării</value>
+  </data>
+  <data name="StaticPreviewView_ErrorUnableToGenerateImage" xml:space="preserve">
+    <value>Eroare: Nu s-a putut genera imaginea</value>
+  </data>
   <data name="DarkTheme_dark" xml:space="preserve">
     <value>Folosește tema întunecată</value>
   </data>
@@ -2346,6 +2382,15 @@ Te rugăm să alegi o altă presetare.</value>
   </data>
   <data name="OptionsView_DarkThemeMode" xml:space="preserve">
     <value>Tema:</value>
+  </data>
+  <data name="OptionsView_ThemeImageType" xml:space="preserve">
+    <value>Iconițe:</value>
+  </data>
+  <data name="ThemeImageType_Theme" xml:space="preserve">
+    <value>Potrivește tema</value>
+  </data>
+  <data name="ThemeImageType_Colour" xml:space="preserve">
+    <value>Culoare</value>
   </data>
   <data name="OptionsView_RequiresRestart" xml:space="preserve">
     <value>(Necesită repornire)</value>
@@ -2589,7 +2634,7 @@ Sunt acceptate doar fișierele de coadă din versiunea curentă.</value>
     <value>Numai text</value>
   </data>
   <data name="RightToLeft_WholeInterface" xml:space="preserve">
-    <value>Întreaga interfață a utilizatorului</value>
+    <value>Întreaga interfață de utilizator</value>
   </data>
   <data name="SourceSelection_NightlyUpdate" xml:space="preserve">
     <value>Versiunea de dezvoltare actuală pe care o utilizați se învechește. Poate vrei să o actualizezi!</value>
@@ -2598,13 +2643,7 @@ Sunt acceptate doar fișierele de coadă din versiunea curentă.</value>
     <value>Descarcă prin Github</value>
   </data>
   <data name="MainView_NightlyBuildsUpdate" xml:space="preserve">
-    <value>Descarcă versiunile de dezvoltare (HTTPS)</value>
-  </data>
-  <data name="OptionsView_EnableQuicksyncHyperEncode" xml:space="preserve">
-    <value>Activează codorul QuickSync Deep Link Hyper Encode</value>
-  </data>
-  <data name="OptionsView_HyperEncodeDescription" xml:space="preserve">
-    <value>Preferă utilizarea mai multor motoare media pentru a accelera o singură codare, acolo unde este acceptată. Dezactiveaz-o pentru a se permite echilibrarea încărcării a mai multor codări paralele între motoarele media.</value>
+    <value>Descarcă versiuni de dezvoltare (online)</value>
   </data>
   <data name="MainView_OpenHandBrake" xml:space="preserve">
     <value>Deschide HandBrake</value>
@@ -2668,6 +2707,9 @@ Acest lucru se poate datora limitărilor containerului de fișiere selectat. Con
   <data name="OptionsView_EnableNvDecSupport" xml:space="preserve">
     <value>Se preferă utilizarea Nvidia NVDec pentru decodarea video atunci când se utilizează codorul NVEnc și hardware-ul este disponibil pentru utilizare.</value>
   </data>
+  <data name="OptionsView_EnableAmfDecSupport" xml:space="preserve">
+    <value>Preferă utilizarea AMF AMFDec pentru decodarea video atunci când folosești codificatorul AMFEnc și hardware-ul este disponibil pentru utilizare.</value>
+  </data>
   <data name="Options_Hardware" xml:space="preserve">
     <value>Asistență hardware</value>
   </data>
@@ -2719,9 +2761,6 @@ Alternativ, bifează caseta de selectare „Utilizează un player extern” de m
   <data name="QueueStats_ShortOutputStats" xml:space="preserve">
     <value>Ieșire: {0}, avg (media) {1} fps/(de) fps-uri</value>
   </data>
-  <data name="PresetPane_Desc" xml:space="preserve">
-    <value>Descrierea presetării:</value>
-  </data>
   <data name="PresetPane_HidePresetDesc" xml:space="preserve">
     <value>Ascunde descrierea presetării</value>
   </data>
@@ -2760,6 +2799,12 @@ Pentru a permite mai multe codări simultane, activează „Izolarea proceselor�
   </data>
   <data name="PresetPane_MoveToBottom" xml:space="preserve">
     <value>Mută dedesubt</value>
+  </data>
+  <data name="PresetPane_Search" xml:space="preserve">
+    <value>Căutare ...</value>
+  </data>
+  <data name="PresetPane_ClearSearch" xml:space="preserve">
+    <value>Golește căutarea</value>
   </data>
   <data name="PresetPane_MoveToTop" xml:space="preserve">
     <value>Mută deasupra</value>
@@ -2825,7 +2870,7 @@ Pentru a permite mai multe codări simultane, activează „Izolarea proceselor�
     <value>Limitele de interval:</value>
   </data>
   <data name="QueueSelectionView_RangeLimitsDesc" xml:space="preserve">
-    <value>Limitează lungimea titlurilor adăugate în coadă.</value>
+    <value>Aplică următoarele limite atunci când adaugi titluri în coadă.</value>
   </data>
   <data name="QueueSelectionView_RangeLimitsEnable" xml:space="preserve">
     <value>Activează limitele de interval</value>
@@ -2944,6 +2989,36 @@ Pentru a permite mai multe codări simultane, activează „Izolarea proceselor�
   <data name="MetaData_Add" xml:space="preserve">
     <value>Adaugă un rând</value>
   </data>
+  <data name="MetaData_Field" xml:space="preserve">
+    <value>Câmp de metadate</value>
+  </data>
+  <data name="MetaData_ClearAddedFields" xml:space="preserve">
+    <value>Șterge câmpurile adăugate</value>
+  </data>
+  <data name="MetaData_Reset" xml:space="preserve">
+    <value>Resetează metadatele</value>
+  </data>
+  <data name="MetaData_ResetPrompt" xml:space="preserve">
+    <value>Resetezi metadatele pentru titlul selectat? Toate modificările aduse metadatelor vor fi pierdute.</value>
+  </data>
+  <data name="MetaData_Export" xml:space="preserve">
+    <value>Exportă metadatele...</value>
+  </data>
+  <data name="MetaData_OverwritePrompt" xml:space="preserve">
+    <value>Fișierul „{0}” există deja. Vrei să îl suprascrii?</value>
+  </data>
+  <data name="MetaData_ImportSkippedTags" xml:space="preserve">
+    <value>Următoarele etichete nu au fost importate, deoarece nu sunt acceptate pentru acest format de ieșire: {0}{1}</value>
+  </data>
+  <data name="MetaData_ImportFailed" xml:space="preserve">
+    <value>Nu s-au putut importa metadatele: {0}</value>
+  </data>
+  <data name="MetaData_ExportFailed" xml:space="preserve">
+    <value>Nu s-au putut exporta metadatele: {0}</value>
+  </data>
+  <data name="MetaData_InvalidTxtLine" xml:space="preserve">
+    <value>Metadate text sunt invalide pe linia {0}. Se așteaptă formatul cheie=valoare.</value>
+  </data>
   <data name="MainView_DebugMenu" xml:space="preserve">
     <value>Meniul de depanare</value>
   </data>
@@ -2957,7 +3032,7 @@ Pentru a permite mai multe codări simultane, activează „Izolarea proceselor�
     <value>Adaugă în coadă - Redu calitatea</value>
   </data>
   <data name="LogView_ChooseLogFile" xml:space="preserve">
-    <value>Alege fișierul de jurnal:</value>
+    <value>Fișierul de jurnal:</value>
   </data>
   <data name="LogView_AutoScrolling" xml:space="preserve">
     <value>Derulare automată</value>
@@ -2993,7 +3068,7 @@ Pentru a permite mai multe codări simultane, activează „Izolarea proceselor�
     <value>Autonumire:</value>
   </data>
   <data name="AudioDefaultsView_PassthruTrackNames" xml:space="preserve">
-    <value>Numele pistelor trece prin</value>
+    <value>Păstrează denumirile pistelor din sursă</value>
   </data>
   <data name="SubtitlesDefaultsView_PassthruTrackName" xml:space="preserve">
     <value>Numele pistelor trece prin</value>
@@ -3042,5 +3117,161 @@ Dorești să continui?</value>
   </data>
   <data name="VideoView_SameAsSource" xml:space="preserve">
     <value>Aceeași ca sursa</value>
+  </data>
+  <data name="FilterView_Filter" xml:space="preserve">
+    <value>Filtru</value>
+  </data>
+  <data name="FilterView_Preset" xml:space="preserve">
+    <value>Presetare</value>
+  </data>
+  <data name="FilterView_Custom" xml:space="preserve">
+    <value>Personalizat</value>
+  </data>
+  <data name="AVFilterView_PresetTooltip" xml:space="preserve">
+    <value>Presetări pentru acest filtru.</value>
+  </data>
+  <data name="AVFilterView_TuneTooltip" xml:space="preserve">
+    <value>Optimizări pentru acest filtru.</value>
+  </data>
+  <data name="AVFilterView_CustomOptionsTooltip" xml:space="preserve">
+    <value>Opțiuni personalizate pentru acest filtru.</value>
+  </data>
+  <data name="Filter_Category_Deinterlace" xml:space="preserve">
+    <value>Dezîntrețesere</value>
+  </data>
+  <data name="Filter_Category_Denoise" xml:space="preserve">
+    <value>Reducerea zgomotului</value>
+  </data>
+  <data name="Filter_Category_Sharpen" xml:space="preserve">
+    <value>Claritate</value>
+  </data>
+  <data name="Filter_detelecine" xml:space="preserve">
+    <value>Detectează</value>
+  </data>
+  <data name="Filter_combdetect" xml:space="preserve">
+    <value>Detectează efectul de pieptene</value>
+  </data>
+  <data name="Filter_decomb" xml:space="preserve">
+    <value>Decomb</value>
+  </data>
+  <data name="Filter_yadif" xml:space="preserve">
+    <value>Yadif</value>
+  </data>
+  <data name="Filter_bwdif" xml:space="preserve">
+    <value>Bwdif</value>
+  </data>
+  <data name="Filter_deblock" xml:space="preserve">
+    <value>Deblochează</value>
+  </data>
+  <data name="Filter_bm3d" xml:space="preserve">
+    <value>BM3D</value>
+  </data>
+  <data name="Filter_nlmeans" xml:space="preserve">
+    <value>NLMeans</value>
+  </data>
+  <data name="Filter_hqdn3d" xml:space="preserve">
+    <value>HQDN3D</value>
+  </data>
+  <data name="Filter_chromasmooth" xml:space="preserve">
+    <value>Netezire cromatică</value>
+  </data>
+  <data name="Filter_lapsharp" xml:space="preserve">
+    <value>Lapsharp</value>
+  </data>
+  <data name="Filter_unsharp" xml:space="preserve">
+    <value>Mască de clarificare (Unsharp)</value>
+  </data>
+  <data name="Filter_grayscale" xml:space="preserve">
+    <value>Tonuri de gri</value>
+  </data>
+  <data name="Filter_colourspace" xml:space="preserve">
+    <value>Spațiul de culori</value>
+  </data>
+  <data name="FiltersView_Tune" xml:space="preserve">
+    <value>Ton</value>
+  </data>
+  <data name="FilterView_AddFilter" xml:space="preserve">
+    <value>Adaugă un filtru</value>
+  </data>
+  <data name="Filter_deband" xml:space="preserve">
+    <value>Elimină benzile de culoare</value>
+  </data>
+  <data name="Filter_agate" xml:space="preserve">
+    <value>Poartă de zgomot (Noise Gate)</value>
+  </data>
+  <data name="Filter_compressor" xml:space="preserve">
+    <value>Compresor</value>
+  </data>
+  <data name="AudioAdvancedView_Title" xml:space="preserve">
+    <value>Setări pentru piste</value>
+  </data>
+  <data name="Filter_adeclick" xml:space="preserve">
+    <value>Elimină pocnetele (Deparazitează impulsurile)</value>
+  </data>
+  <data name="Filter_adeclip" xml:space="preserve">
+    <value>Corectează distorsiunile</value>
+  </data>
+  <data name="Filter_afftdn" xml:space="preserve">
+    <value>Reducător de zgomot pentru FFT</value>
+  </data>
+  <data name="Filter_anlmdn" xml:space="preserve">
+    <value>Reducător de zgomot pentru NLMeans</value>
+  </data>
+  <data name="Filter_acompressor" xml:space="preserve">
+    <value>Compresor</value>
+  </data>
+  <data name="Filter_alimiter" xml:space="preserve">
+    <value>Limitator</value>
+  </data>
+  <data name="Filter_dialoguenhance" xml:space="preserve">
+    <value>Îmbunătățirea dialogului</value>
+  </data>
+  <data name="Filter_crossfeed" xml:space="preserve">
+    <value>Alimentare încrucișată pentru căști</value>
+  </data>
+  <data name="Filter_stereowiden" xml:space="preserve">
+    <value>Lărgirea câmpului stereo</value>
+  </data>
+  <data name="Filter_loudnorm" xml:space="preserve">
+    <value>Normalizează sonoritatea</value>
+  </data>
+  <data name="LogView_ClearCompletedLogs" xml:space="preserve">
+    <value>Golire finalizată</value>
+  </data>
+  <data name="LogView_LogFiles" xml:space="preserve">
+    <value>Fișiere de jurnal:</value>
+  </data>
+  <data name="LogView_LogDirectorySize" xml:space="preserve">
+    <value>Dimensiunea directorului jurnalelor:</value>
+  </data>
+  <data name="AudioDefaultView_TrackSelectionTab" xml:space="preserve">
+    <value>Selecția pistei</value>
+  </data>
+  <data name="AudioDefaultView_ExplanationSubTitle" xml:space="preserve">
+    <value>Atunci când o sursă este încărcată, aceste setări determină ce piste audio sunt adăugate automat și modul în care acestea sunt configurate pentru ieșire.</value>
+  </data>
+  <data name="SubtitleDefaultView_ExplanationSubTitle" xml:space="preserve">
+    <value>Atunci când o sursă este încărcată, aceste setări determină ce fluxuri de subtitrări sunt adăugate automat și modul în care acestea sunt configurate pentru ieșire.</value>
+  </data>
+  <data name="AudioDefaultView_TrackNamingTab" xml:space="preserve">
+    <value>Denumirea pieselor</value>
+  </data>
+  <data name="AudioDefaultView_PassthruBehaviourTab" xml:space="preserve">
+    <value>Comportamentul de redare directă (passthru)</value>
+  </data>
+  <data name="AudioDefaultView_AutoNamingTooltip" xml:space="preserve">
+    <value>Generează automat un nume pentru pista de ieșire, pe baza setărilor de ieșire.</value>
+  </data>
+  <data name="AudioDefaultView_OtherwiseFallbackHelp" xml:space="preserve">
+    <value>Dacă pista sursă nu corespunde codecurilor de mai sus:</value>
+  </data>
+  <data name="AudioView_OtherwiseFallbackHelp" xml:space="preserve">
+    <value>În caz contrar, dacă pista sursă nu corespunde codec-ului (codec-urilor) de mai sus:</value>
+  </data>
+  <data name="LogView_Search" xml:space="preserve">
+    <value>Căutare ...</value>
+  </data>
+  <data name="MetaData_Import" xml:space="preserve">
+    <value>Importă metadate..</value>
   </data>
 </root>

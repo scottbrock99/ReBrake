@@ -42,6 +42,9 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <time.h>
+#ifdef __GLIBC__
+#include <malloc.h>
+#endif
 
 #if defined( __FreeBSD__ ) || defined(__OpenBSD__)
 #include <sys/socket.h>
@@ -423,8 +426,6 @@ static GhbBinding widget_bindings[] =
     {"PictureDetelecine", "active-id", "custom10", "PictureDetelecineCustom", "visible"},
     {"PictureColorspacePreset", "active-id", "custom11", "PictureColorspaceCustom", "visible"},
     {"VideoEncoder", "active-id", "svt_av1|svt_av1_10bit|x264|x264_10bit", "x264FastDecode", "visible"},
-    {"VideoEncoder", "active-id", "svt_av1|svt_av1_10bit|x264|x264_10bit|x265|x265_10bit|x265_12bit|x265_16bit|mpeg4|mpeg2|VP8|VP9|VP9_10bit|qsv_av1|qsv_av1_10bit|qsv_h264|qsv_h265|qsv_h265_10bit", "VideoOptionExtraWindow", "visible"},
-    {"VideoEncoder", "active-id", "svt_av1|svt_av1_10bit|x264|x264_10bit|x265|x265_10bit|x265_12bit|x265_16bit|mpeg4|mpeg2|VP8|VP9|VP9_10bit|qsv_av1|qsv_av1_10bit|qsv_h264|qsv_h265|qsv_h265_10bit", "VideoOptionExtraLabel", "visible"},
     {"auto_name", "active", NULL, "autoname_box", "sensitive"},
     {"CustomTmpEnable", "active", NULL, "CustomTmpDir", "sensitive"},
     {"PresetCategory", "active-id", "new", "PresetCategoryName", "visible"},
@@ -1177,19 +1178,17 @@ update_title_duration(signal_user_data_t *ud)
     gint hh, mm, ss;
     gint64 duration;
     gchar *text;
-    GtkWidget *widget;
     int title_id, titleindex;
     const hb_title_t *title;
 
     title_id = ghb_dict_get_int(ud->settings, "title");
     title = ghb_lookup_title(title_id, &titleindex);
-    widget = ghb_builder_widget("title_duration");
 
     duration = title_range_get_duration(ud->settings, title);
     ghb_break_duration(duration, &hh, &mm, &ss);
 
     text = g_strdup_printf("%02d:%02d:%02d", hh, mm, ss);
-    gtk_label_set_text(GTK_LABEL(widget), text);
+    gtk_label_set_text(GTK_LABEL(ghb_builder_widget("title_duration_inline")), text);
     g_free(text);
 }
 
@@ -3352,7 +3351,6 @@ set_has_chapter_markers (gboolean markers, signal_user_data_t *ud)
         ghb_set_destination(ud);
     GtkWidget *widget = ghb_builder_widget("ChapterMarkers");
     gtk_widget_set_sensitive(widget, markers);
-    update_title_duration(ud);
 
     markers &= ghb_dict_get_int(ud->settings, "ChapterMarkers");
     ghb_dict_set_bool(dest, "ChapterMarkers", markers);
@@ -3498,6 +3496,7 @@ ptop_update_bg (int side_changed, double new_val, gpointer data)
 
     if (ghb_settings_combo_int(ud->settings, "PtoPType") == 0)
         set_has_chapter_markers (end_int > start_int, ud);
+    update_title_duration(ud);
 }
 
 G_MODULE_EXPORT void
@@ -4751,6 +4750,11 @@ ghb_backend_events(signal_user_data_t *ud)
         ghb_queue_progress_set_fraction(ud, index, 1.0);
 
         ghb_clear_queue_state(GHB_STATE_WORKDONE);
+
+#ifdef __GLIBC__
+        malloc_trim(0);
+#endif
+
         if (ud->job_activity_log)
             g_io_channel_unref(ud->job_activity_log);
         ud->job_activity_log = NULL;
@@ -5298,6 +5302,50 @@ ui_language_changed_cb (GtkWidget *widget, gpointer data)
 {
     pref_changed_cb(widget, ghb_ud());
     prefs_require_restart = TRUE;
+}
+
+void
+ghb_check_custom_temp_dir(const char *directory)
+{
+    const char *message;
+
+    if (directory == NULL || directory[0] == '\0')
+        return;
+
+    if (!g_file_test(directory, G_FILE_TEST_IS_DIR))
+    {
+        message = _("“%s” is not a valid directory.\n\n"
+                    "Open Preferences to select another directory, or choose Reset and Quit "
+                    "to use the default temporary directory on the next launch.");
+    }
+    else if (g_access(directory, R_OK|W_OK) != 0)
+    {
+        message = _("“%s” is not a writable directory.\n\n"
+                    "Open Preferences to select another directory, or choose Reset and Quit "
+                    "to use the default temporary directory on the next launch.");
+    }
+    else
+    {
+        return;
+    }
+
+    if (ghb_question_dialog_run(NULL, GHB_ACTION_SUGGESTED,
+            _("_Open Preferences"), _("_Reset and Quit"),
+            _("Custom Temporary Directory Unavailable"), message, directory))
+    {
+        g_action_group_activate_action(G_ACTION_GROUP(g_application_get_default()),
+                                       "preferences", NULL);
+        gtk_stack_set_visible_child(GTK_STACK(ghb_builder_widget("prefs_stack")),
+                                   ghb_builder_widget("vbox1"));
+    }
+    else
+    {
+        gtk_check_button_set_active(
+            GTK_CHECK_BUTTON(ghb_builder_widget("CustomTmpEnable")), FALSE);
+        ghb_prefs_store();
+        g_action_group_activate_action(G_ACTION_GROUP(g_application_get_default()),
+                                       "quit", NULL);
+    }
 }
 
 G_MODULE_EXPORT void

@@ -1276,7 +1276,10 @@ namespace HandBrakeWPF.ViewModels
                 return new AddQueueError(Resources.Subtitles_WebmSubtitleIncompatibilityHeader, Resources.Main_PleaseFixSubtitleSettings, MessageBoxButton.OK, MessageBoxImage.Error);
             }
 
-            QueueTask task = new QueueTask(new EncodeTask(this.CurrentTask), this.SelectedTitle.SourcePath, this.SelectedPreset, this.IsModifiedPreset, this.selectedTitle);
+            AudioBehaviours audioBehaviours = new AudioBehaviours(this.AudioViewModel.AudioBehaviours);
+            SubtitleBehaviours subtitleBehaviours = new SubtitleBehaviours(this.SubtitleViewModel.SubtitleBehaviours);
+
+            QueueTask task = new QueueTask(new EncodeTask(this.CurrentTask), this.SelectedTitle.SourcePath, this.SelectedPreset, this.IsModifiedPreset, this.selectedTitle, audioBehaviours, subtitleBehaviours);
 
             if (!this.queueProcessor.CheckForDestinationPathDuplicates(task.Task.Destination))
             {
@@ -2265,7 +2268,9 @@ namespace HandBrakeWPF.ViewModels
                 this.PictureSettingsViewModel.UpdateTask(this.CurrentTask);
                 this.VideoViewModel.UpdateTask(this.CurrentTask);
                 this.FiltersViewModel.UpdateTask(this.CurrentTask);
+                this.AudioViewModel.SetAudioBehaviours(this.queueEditTask?.AudioBehaviours);
                 this.AudioViewModel.UpdateTask(this.CurrentTask);
+                this.SubtitleViewModel.SetSubtitleBehaviours(this.queueEditTask?.SubtitleBehaviours);
                 this.SubtitleViewModel.UpdateTask(this.CurrentTask);
                 this.ChaptersViewModel.UpdateTask(this.CurrentTask);
                 this.MetaDataViewModel.UpdateTask(this.CurrentTask);
@@ -2455,17 +2460,24 @@ namespace HandBrakeWPF.ViewModels
             {
                 case PointToPointMode.Chapters:
                     output = this.SelectedTitle.CalculateDuration(this.SelectedStartPoint, this.SelectedEndPoint);
-                    return string.Format("{0:00}:{1:00}:{2:00}", output.Hours, output.Minutes, output.Seconds);
+                    return FormatDuration(output);
                 case PointToPointMode.Seconds:
                     output = TimeSpan.FromSeconds(startEndDuration);
-                    return string.Format("{0:00}:{1:00}:{2:00}", output.Hours, output.Minutes, output.Seconds);
+                    return FormatDuration(output);
                 case PointToPointMode.Frames:
                     startEndDuration = startEndDuration / selectedTitle.Fps;
                     output = TimeSpan.FromSeconds(Math.Round(startEndDuration, 2));
-                    return string.Format("{0:00}:{1:00}:{2:00}", output.Hours, output.Minutes, output.Seconds);
+                    return FormatDuration(output);
             }
 
             return "--:--:--";
+        }
+
+        private static string FormatDuration(TimeSpan ts)
+        {
+            return ts.Days > 0
+                ? string.Format("{0}:{1:00}:{2:00}:{3:00}", ts.Days, ts.Hours, ts.Minutes, ts.Seconds)
+                : string.Format("{0:00}:{1:00}:{2:00}", ts.Hours, ts.Minutes, ts.Seconds);
         }
 
         private void HandleUpdateCheckResults(UpdateCheckInformation information)
@@ -2514,8 +2526,6 @@ namespace HandBrakeWPF.ViewModels
 
         private void ScanCompleted(object sender, ScanCompletedEventArgs e)
         {
-            this.ShowStatusWindow = false;
-
             if (e.ScannedSource != null && !e.Cancelled)
             {
                 this.ScannedSource = new Source(e.ScannedSource);
@@ -2527,6 +2537,8 @@ namespace HandBrakeWPF.ViewModels
 
             ThreadHelper.OnUIThread(() =>
             {
+                this.ShowStatusWindow = false;
+
                 if (e.Successful && this.ScannedSource != null)
                 {
                     this.NotifyOfPropertyChange(() => this.ScannedSource);
@@ -2741,6 +2753,7 @@ namespace HandBrakeWPF.ViewModels
             this.VideoViewModel.RefreshTask();
             this.AudioViewModel.RefreshTask(this.CurrentTask.OutputFormat);
             this.SubtitleViewModel.RefreshTask();
+            this.MetaDataViewModel.RefreshMetadataKeys();
         }
     }
 }

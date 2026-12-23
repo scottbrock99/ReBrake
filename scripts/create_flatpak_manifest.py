@@ -74,9 +74,21 @@ class FlatpakManifest:
             self.manifest["runtime-version"] = runtime
 
         if "nvenc" in features:
-            self.extensions += ['org.freedesktop.Sdk.Extension.llvm21'];
-            self.build_path += ['/usr/lib/sdk/llvm21/bin'];
-            self.ld_path    += ['/usr/lib/sdk/llvm21/lib'];
+            self.extensions += ['org.freedesktop.Sdk.Extension.llvm22'];
+            self.build_path += ['/usr/lib/sdk/llvm22/bin'];
+            self.ld_path    += ['/usr/lib/sdk/llvm22/lib'];
+
+        if "vce" in features:
+            self.manifest.setdefault("add-extensions", OrderedDict())["org.freedesktop.Platform.amd.amf"] = OrderedDict([
+               ("directory", "lib/amf"),
+               ("version", "26.08"),
+               ("add-ld-path", "lib"),
+               ("autodelete", False),
+               ("no-autodownload", True),
+               ("download-if", "have-kernel-module-amdgpu"),
+               ("autoprune-unless", "have-kernel-module-amdgpu"),
+            ])
+            self.hbmodule.setdefault("post-install", []).append("install -d /app/lib/amf")
 
         if "libdovi" in features:
             self.extensions += ['org.freedesktop.Sdk.Extension.rust-stable'];
@@ -214,4 +226,3 @@ if __name__ == "__main__":
             json.dump(manifest.manifest, fp, ensure_ascii=False, indent=4)
     else:
         print(json.dumps(manifest.manifest, ensure_ascii=False, indent=4))
-
