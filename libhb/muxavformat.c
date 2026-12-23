@@ -154,6 +154,29 @@ static const char * lookup_meta_mux_key(int meta_mux, const char * hb_key)
     return NULL;
 }
 
+const char * hb_metadata_key_get_next(int mux, int *index)
+{
+    int meta_mux;
+    switch (mux)
+    {
+        case HB_MUX_AV_MP4:  meta_mux = META_MUX_MP4; break;
+        case HB_MUX_AV_MOV:  meta_mux = META_MUX_MOV; break;
+        case HB_MUX_AV_MKV:  meta_mux = META_MUX_MKV; break;
+        case HB_MUX_AV_WEBM: meta_mux = META_MUX_WEBM; break;
+        default: return NULL;
+    }
+
+    while (metadata_keys[*index][META_HB] != NULL)
+    {
+        int current = (*index)++;
+        if (metadata_keys[current][meta_mux] != NULL)
+        {
+            return metadata_keys[current][META_HB];
+        }
+    }
+    return NULL;
+}
+
 const char * hb_lookup_meta_key(const char * mux_key)
 {
     int ii, jj;
@@ -233,7 +256,7 @@ static int set_extradata(hb_data_t *extradata, uint8_t **priv_data, int *priv_si
         // So allocate extra bytes
         *priv_size = extradata->size;
         *priv_data = av_mallocz(extradata->size + AV_INPUT_BUFFER_PADDING_SIZE);
-        if (priv_data == NULL)
+        if (*priv_data == NULL)
         {
             hb_error("extradata: malloc failure");
             return 1;
@@ -389,6 +412,8 @@ static int avformatInit( hb_mux_object_t * m )
         case HB_VCODEC_VT_H264:
         case HB_VCODEC_FFMPEG_VCE_H264:
         case HB_VCODEC_FFMPEG_NVENC_H264:
+        case HB_VCODEC_FFMPEG_NVENC_H264_10BIT:
+        case HB_VCODEC_FFMPEG_VAAPI_H264:
         case HB_VCODEC_FFMPEG_QSV_H264:
         case HB_VCODEC_FFMPEG_MF_H264:
             track->st->codecpar->codec_id = AV_CODEC_ID_H264;
@@ -411,11 +436,15 @@ static int avformatInit( hb_mux_object_t * m )
             break;
 
         case HB_VCODEC_FFMPEG_VP8:
+        case HB_VCODEC_FFMPEG_VAAPI_VP8:
             track->st->codecpar->codec_id = AV_CODEC_ID_VP8;
             break;
 
         case HB_VCODEC_FFMPEG_VP9:
         case HB_VCODEC_FFMPEG_VP9_10BIT:
+        case HB_VCODEC_FFMPEG_VAAPI_VP9:
+        case HB_VCODEC_FFMPEG_QSV_VP9:
+        case HB_VCODEC_FFMPEG_QSV_VP9_10BIT:
             track->st->codecpar->codec_id = AV_CODEC_ID_VP9;
             break;
 
@@ -426,6 +455,7 @@ static int avformatInit( hb_mux_object_t * m )
         case HB_VCODEC_FFMPEG_VCE_AV1:
         case HB_VCODEC_FFMPEG_VCE_AV1_10BIT:
         case HB_VCODEC_FFMPEG_MF_AV1:
+        case HB_VCODEC_FFMPEG_VAAPI_AV1:
             track->st->codecpar->codec_id = AV_CODEC_ID_AV1;
             break;
 
@@ -477,6 +507,7 @@ static int avformatInit( hb_mux_object_t * m )
         case HB_VCODEC_FFMPEG_QSV_H265:
         case HB_VCODEC_FFMPEG_QSV_H265_10BIT:
         case HB_VCODEC_FFMPEG_MF_H265:
+        case HB_VCODEC_FFMPEG_VAAPI_H265:
             track->st->codecpar->codec_id  = AV_CODEC_ID_HEVC;
             if ((job->mux & HB_MUX_MASK_ISOBFF_FAMILY) && job->inline_parameter_sets)
             {
@@ -628,6 +659,34 @@ static int avformatInit( hb_mux_object_t * m )
         m->oc->strict_std_compliance = FF_COMPLIANCE_UNOFFICIAL;
     }
 
+    if (job->spherical_mapping.projection > HB_SPHERICAL_UNSET)
+    {
+        AVSphericalMapping spherical_mapping = hb_spherical_hb_to_ff(job->spherical_mapping);
+
+        uint8_t *spherical_data = av_malloc(sizeof(AVSphericalMapping));
+        memcpy(spherical_data, &spherical_mapping, sizeof(AVSphericalMapping));
+
+        av_packet_side_data_add(&track->st->codecpar->coded_side_data,
+                                &track->st->codecpar->nb_coded_side_data,
+                                AV_PKT_DATA_SPHERICAL,
+                                spherical_data,
+                                sizeof(AVSphericalMapping), 0);
+    }
+
+    if (job->stereo_3d.type > HB_STEREO3D_UNSET && job->stereo_3d.type < HB_STEREO3D_UNSPEC)
+    {
+        AVStereo3D stereo = hb_stereo_3d_hb_to_ff(job->stereo_3d);
+
+        uint8_t *stereo_data = av_malloc(sizeof(AVStereo3D));
+        memcpy(stereo_data, &stereo, sizeof(AVStereo3D));
+
+        av_packet_side_data_add(&track->st->codecpar->coded_side_data,
+                                &track->st->codecpar->nb_coded_side_data,
+                                AV_PKT_DATA_STEREO3D,
+                                stereo_data,
+                                sizeof(AVStereo3D), 0);
+    }
+
     hb_rational_t vrate = job->vrate;
     hb_rational_t clock_vrate = { clock, av_rescale(vrate.den, clock, vrate.num)};
     int standard_rate = 0;
@@ -653,7 +712,7 @@ static int avformatInit( hb_mux_object_t * m )
     if ((job->mux & HB_MUX_MASK_ISOBFF_FAMILY) && standard_rate &&
         job->cfr == 1 && vrate.den * 90000L % vrate.num)
     {
-        // Set the the correct video time base to avoid
+        // Set the correct video time base to avoid
         // timestamps jitter when using NTSC framerates
         track->st->time_base.num = vrate.den;
         track->st->time_base.den = vrate.num;
@@ -838,16 +897,7 @@ static int avformatInit( hb_mux_object_t * m )
             av_dict_set(&track->st->metadata, "language", lang, 0);
         }
         track->st->codecpar->sample_rate = audio->config.out.samplerate;
-        if (audio->config.out.codec & HB_ACODEC_PASS_FLAG)
-        {
-            av_channel_layout_copy(&track->st->codecpar->ch_layout, audio->config.in.ch_layout);
-        }
-        else
-        {
-            AVChannelLayout ch_layout = {0};
-            av_channel_layout_from_mask(&ch_layout, hb_ff_mixdown_xlat(audio->config.out.mixdown, NULL));
-            track->st->codecpar->ch_layout = ch_layout;
-        }
+        av_channel_layout_copy(&track->st->codecpar->ch_layout, audio->config.out.ch_layout);
 
         // Set audio track title
         const char *name = audio->config.out.name;
@@ -1067,10 +1117,6 @@ static int avformatInit( hb_mux_object_t * m )
         if (ii == subtitle_default)
         {
             track->st->disposition |= AV_DISPOSITION_DEFAULT;
-        }
-        if (subtitle->config.default_track)
-        {
-            track->st->disposition |= AV_DISPOSITION_FORCED;
         }
 
         lang = lookup_lang_code(job->mux, subtitle->iso639_2 );
@@ -1741,7 +1787,7 @@ static int avformatEnd(hb_mux_object_t *m)
 
 hb_mux_object_t * hb_mux_avformat_init( hb_job_t * job )
 {
-    hb_mux_object_t * m = calloc( sizeof( hb_mux_object_t ), 1 );
+    hb_mux_object_t * m = calloc( 1, sizeof( hb_mux_object_t ) );
     m->init      = avformatInit;
     m->mux       = avformatMux;
     m->end       = avformatEnd;

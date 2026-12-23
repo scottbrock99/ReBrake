@@ -16,7 +16,7 @@
  *     chromaR_strength : chromaR_origin_tune : chromaR_patch_size : chromaR_range : chromaR_frames : chromaR_prefilter
  *
  * Defaults:
- *     8:1:7:3:2:0 for each channel (equivalent to 8:1:7:3:2:0:8:1:7:3:2:0:8:1:7:3:2:0)
+ *     6:1:7:3:2:0 for each channel (equivalent to 6:1:7:3:2:0:6:1:7:3:2:0:6:1:7:3:2:0)
  *
  * Parameters cascade, e.g. 6:0.8:7:3:3:0:4:1 sets:
  *     strength 6, origin tune 0.8 for luma
@@ -84,8 +84,13 @@
 #define NLMEANS_SORT(a,b) { if (a > b) NLMEANS_SWAP(a, b); }
 #define NLMEANS_SWAP(a,b) { a = (a ^ b); b = (a ^ b); a = (b ^ a); }
 
-#define NLMEANS_FRAMES_MAX  32
-#define NLMEANS_EXPSIZE     128
+#define NLMEANS_STRENGTH_MAX 63
+#define NLMEANS_PATCH_SIZE_MAX 15
+#define NLMEANS_RANGE_MAX 63
+#define NLMEANS_FRAMES_MAX 16
+
+#define NLMEANS_WEIGHT_TABLE_SIZE 4096
+#define NLMEANS_WEIGHT_TABLE_MIN  0.0005
 
 typedef struct
 {
@@ -120,6 +125,8 @@ typedef struct
     taskset_thread_arg_t arg;
     hb_filter_private_t *pv;
     hb_buffer_t *out;
+    hb_mem_t pixelsum;
+    hb_mem_t integral;
 } nlmeans_thread_arg_t;
 
 struct hb_filter_private_s
@@ -129,16 +136,16 @@ struct hb_filter_private_s
     int max_value;
 
     double strength[3];    // averaging weight decay, larger produces smoother output
-    double origin_tune[3]; // weight tuning for origin patch, 0.00..1.00
+    double origin_tune[3]; // weight tuning for origin patch, 0.01..1.00
     int    patch_size[3];  // pixel context region width  (must be odd)
     int    range[3];       // spatial search window width (must be odd)
     int    nframes[3];     // temporal search depth in frames
     int    prefilter[3];   // prefilter mode, can improve weight analysis
     int    threads;        // number of frame threads to use, 0 == auto
 
-    float  exptable[3][NLMEANS_EXPSIZE];
-    float  weight_fact_table[3];
-    int    diff_max[3];
+    float  weight_table[3][NLMEANS_WEIGHT_TABLE_SIZE];
+    float  weight_table_index_factor[3];
+    uint64_t weight_table_diff2_max[3];
 
     NLMeansFunctions functions;
 
@@ -153,6 +160,8 @@ struct hb_filter_private_s
                                 const int w, const int s, const int h);
     void (*nlmeans_plane)(NLMeansFunctions *functions,
                                     Frame *frame,
+                                    int slot,
+                                    int frame_pool_size,
                                     int prefilter,
                                     int plane,
                                     int nframes,
@@ -160,17 +169,22 @@ struct hb_filter_private_s
                                     int dst_w,
                                     int dst_s,
                                     int dst_h,
-                                    double h_param,
                                     double origin_tune,
                                     int n,
                                     int r,
-                              const float *exptable,
-                              const float  weight_fact_table,
-                              const int    diff_max);
+                              const float *weight_table,
+                              const float  weight_table_index_factor,
+                              const uint64_t weight_table_diff2_max,
+                                    hb_mem_t *pixelsum,
+                                    hb_mem_t *integral);
+
+    hb_mem_t pixelsum;
+    hb_mem_t integral;
 
     Frame      *frame;
-    int         next_frame;
-    int         max_frames;
+    int         frame_pool_size;   // total slots in the frame buffer pool
+    int         frame_pool_head;   // slot index of the oldest buffered frame
+    int         frame_pool_count;  // number of frames currently buffered
 
     taskset_t   taskset;
     nlmeans_thread_arg_t ** thread_data;
@@ -204,6 +218,7 @@ hb_filter_object_t hb_filter_nlmeans =
     .id                = HB_FILTER_NLMEANS,
     .enforce_order     = 1,
     .name              = "Denoise (nlmeans)",
+    .short_name        = "nlmeans",
     .settings          = NULL,
     .init              = nlmeans_init,
     .work              = nlmeans_work,
@@ -222,7 +237,7 @@ hb_filter_object_t hb_filter_nlmeans =
 static int nlmeans_init(hb_filter_object_t *filter,
                            hb_filter_init_t *init)
 {
-    filter->private_data = calloc(sizeof(struct hb_filter_private_s), 1);
+    filter->private_data = calloc(1, sizeof(struct hb_filter_private_s));
     if (filter->private_data == NULL)
     {
         hb_error("nlmeans: calloc failed");
@@ -247,11 +262,23 @@ static int nlmeans_init(hb_filter_object_t *filter,
             pv->nlmeans_deborder      = nlmeans_deborder_8;
             pv->nlmeans_plane         = nlmeans_plane_8;
         #if defined(ARCH_X86)
-            nlmeans_init_x86(functions);
+            nlmeans_init_x86(functions, 8);
         #endif
             break;
 
+        case 10:
+        case 12:
         case 16:
+            functions->build_integral = build_integral_scalar_16;
+            pv->nlmeans_alloc         = nlmeans_alloc_16;
+            pv->nlmeans_prefilter     = nlmeans_prefilter_16;
+            pv->nlmeans_deborder      = nlmeans_deborder_16;
+            pv->nlmeans_plane         = nlmeans_plane_16;
+        #if defined(ARCH_X86)
+            nlmeans_init_x86(functions, 16);
+        #endif
+            break;
+
         default:
             functions->build_integral = build_integral_scalar_16;
             pv->nlmeans_alloc         = nlmeans_alloc_16;
@@ -314,47 +341,56 @@ static int nlmeans_init(hb_filter_object_t *filter,
         if (pv->prefilter[c]   == -1) { pv->prefilter[c]   = pv->prefilter[c-1]; }
     }
 
+    // Initial maximum temporal search depth value; sizes the frame buffer pool
+    int max_frames = 1;
+
     for (int c = 0; c < 3; c++)
     {
         // Replace unset values with defaults
-        if (pv->strength[c]    == -1) { pv->strength[c]    = c ? NLMEANS_STRENGTH_LUMA_DEFAULT    : NLMEANS_STRENGTH_CHROMA_DEFAULT; }
-        if (pv->origin_tune[c] == -1) { pv->origin_tune[c] = c ? NLMEANS_ORIGIN_TUNE_LUMA_DEFAULT : NLMEANS_ORIGIN_TUNE_CHROMA_DEFAULT; }
-        if (pv->patch_size[c]  == -1) { pv->patch_size[c]  = c ? NLMEANS_PATCH_SIZE_LUMA_DEFAULT  : NLMEANS_PATCH_SIZE_CHROMA_DEFAULT; }
-        if (pv->range[c]       == -1) { pv->range[c]       = c ? NLMEANS_RANGE_LUMA_DEFAULT       : NLMEANS_RANGE_CHROMA_DEFAULT; }
-        if (pv->nframes[c]     == -1) { pv->nframes[c]     = c ? NLMEANS_FRAMES_LUMA_DEFAULT      : NLMEANS_FRAMES_CHROMA_DEFAULT; }
-        if (pv->prefilter[c]   == -1) { pv->prefilter[c]   = c ? NLMEANS_PREFILTER_LUMA_DEFAULT   : NLMEANS_PREFILTER_CHROMA_DEFAULT; }
+        if (pv->strength[c]    == -1) { pv->strength[c]    = c == 0 ? NLMEANS_STRENGTH_LUMA_DEFAULT    : NLMEANS_STRENGTH_CHROMA_DEFAULT; }
+        if (pv->origin_tune[c] == -1) { pv->origin_tune[c] = c == 0 ? NLMEANS_ORIGIN_TUNE_LUMA_DEFAULT : NLMEANS_ORIGIN_TUNE_CHROMA_DEFAULT; }
+        if (pv->patch_size[c]  == -1) { pv->patch_size[c]  = c == 0 ? NLMEANS_PATCH_SIZE_LUMA_DEFAULT  : NLMEANS_PATCH_SIZE_CHROMA_DEFAULT; }
+        if (pv->range[c]       == -1) { pv->range[c]       = c == 0 ? NLMEANS_RANGE_LUMA_DEFAULT       : NLMEANS_RANGE_CHROMA_DEFAULT; }
+        if (pv->nframes[c]     == -1) { pv->nframes[c]     = c == 0 ? NLMEANS_FRAMES_LUMA_DEFAULT      : NLMEANS_FRAMES_CHROMA_DEFAULT; }
+        if (pv->prefilter[c]   == -1) { pv->prefilter[c]   = c == 0 ? NLMEANS_PREFILTER_LUMA_DEFAULT   : NLMEANS_PREFILTER_CHROMA_DEFAULT; }
 
         // Sanitize
         if (pv->strength[c] < 0)        { pv->strength[c] = 0; }
+        if (pv->strength[c] > NLMEANS_STRENGTH_MAX) { pv->strength[c] = NLMEANS_STRENGTH_MAX; }
         if (pv->origin_tune[c] < 0.01)  { pv->origin_tune[c] = 0.01; } // avoid black artifacts
         if (pv->origin_tune[c] > 1)     { pv->origin_tune[c] = 1; }
         if (pv->patch_size[c] % 2 == 0) { pv->patch_size[c]--; }
         if (pv->patch_size[c] < 1)      { pv->patch_size[c] = 1; }
+        if (pv->patch_size[c] > NLMEANS_PATCH_SIZE_MAX) { pv->patch_size[c] = NLMEANS_PATCH_SIZE_MAX; }
         if (pv->range[c] % 2 == 0)      { pv->range[c]--; }
         if (pv->range[c] < 1)           { pv->range[c] = 1; }
+        if (pv->range[c] > NLMEANS_RANGE_MAX) { pv->range[c] = NLMEANS_RANGE_MAX; }
         if (pv->nframes[c] < 1)         { pv->nframes[c] = 1; }
         if (pv->nframes[c] > NLMEANS_FRAMES_MAX) { pv->nframes[c] = NLMEANS_FRAMES_MAX; }
         if (pv->prefilter[c] < 0)       { pv->prefilter[c] = 0; }
 
-        if (pv->max_frames < pv->nframes[c]) pv->max_frames = pv->nframes[c];
+        // Set max_frames to the largest temporal search depth for any plane
+        if (max_frames < pv->nframes[c]) max_frames = pv->nframes[c];
 
         // Scale strength with bit depth
-        pv->strength[c] *= pv->depth > 8 ? (pv->depth - 8) * (pv->depth - 8) : 1;
+        pv->strength[c] *= pv->depth > 8 ? 1 << (pv->depth - 8) : 1;
 
-        // Precompute exponential table
-        float *exptable = &pv->exptable[c][0];
-        float *weight_fact_table = &pv->weight_fact_table[c];
-        int   *diff_max = &pv->diff_max[c];
-        const float weight_factor        = 1.0/pv->patch_size[c]/pv->patch_size[c] / (pv->strength[c] * pv->strength[c]);
-        const float min_weight_in_table  = 0.0005;
-        const float stretch              = NLMEANS_EXPSIZE / (-log(min_weight_in_table));
-        *(weight_fact_table)             = weight_factor * stretch;
-        *(diff_max)                      = NLMEANS_EXPSIZE / *(weight_fact_table);
-        for (int i = 0; i < NLMEANS_EXPSIZE; i++)
+        // Precompute weight table
+        float *weight_table              = &pv->weight_table[c][0];
+        float *weight_table_index_factor = &pv->weight_table_index_factor[c];
+        uint64_t *weight_table_diff2_max = &pv->weight_table_diff2_max[c];
+        const double strength2           = pv->strength[c] * pv->strength[c];
+        const int patch_size2            = pv->patch_size[c] * pv->patch_size[c];
+        const float exponent_scale       = 1.0 / (strength2 * patch_size2);
+        const float weight_table_scale   = (NLMEANS_WEIGHT_TABLE_SIZE - 1) / (-log(NLMEANS_WEIGHT_TABLE_MIN));
+        *(weight_table_index_factor)     = exponent_scale * weight_table_scale;
+        const double diff2_max           = NLMEANS_WEIGHT_TABLE_SIZE / (double)(*weight_table_index_factor);
+        *(weight_table_diff2_max)        = diff2_max >= (double)(UINT64_MAX) ? UINT64_MAX : (uint64_t)(diff2_max);
+        for (int i = 0; i < NLMEANS_WEIGHT_TABLE_SIZE; i++)
         {
-            exptable[i] = exp(-i/stretch);
+            weight_table[i] = exp(-i/weight_table_scale);
         }
-        exptable[NLMEANS_EXPSIZE-1] = 0;
+        weight_table[NLMEANS_WEIGHT_TABLE_SIZE-1] = 0;
     }
 
     // Threads
@@ -372,13 +408,14 @@ static int nlmeans_init(hb_filter_object_t *filter,
     }
     hb_log("NLMeans using %i threads", pv->threads);
 
-    pv->frame = calloc(pv->threads + pv->max_frames, sizeof(Frame));
+    pv->frame_pool_size = pv->threads + max_frames;
+    pv->frame = calloc(pv->frame_pool_size, sizeof(Frame));
     if (pv->frame == NULL)
     {
         hb_error("nlmeans: calloc failed");
         goto fail;
     }
-    for (int ii = 0; ii < pv->threads + pv->max_frames; ii++)
+    for (int ii = 0; ii < pv->frame_pool_size; ii++)
     {
         for (int c = 0; c < 3; c++)
         {
@@ -426,10 +463,21 @@ static void nlmeans_close(hb_filter_object_t *filter)
         return;
     }
 
-    taskset_fini(&pv->taskset);
-    for (int c = 0; c < 3; c++)
+    for (int ii = 0; ii < pv->threads; ii++)
     {
-        for (int f = 0; f < pv->nframes[c]; f++)
+        if (pv->thread_data[ii] != NULL)
+        {
+            hb_mem_free(&pv->thread_data[ii]->pixelsum);
+            hb_mem_free(&pv->thread_data[ii]->integral);
+        }
+    }
+    hb_mem_free(&pv->pixelsum);
+    hb_mem_free(&pv->integral);
+
+    taskset_fini(&pv->taskset);
+    for (int f = 0; f < pv->frame_pool_size; f++)
+    {
+        for (int c = 0; c < 3; c++)
         {
             if (pv->frame[f].plane[c].mem_pre != NULL &&
                 pv->frame[f].plane[c].mem_pre != pv->frame[f].plane[c].mem)
@@ -446,7 +494,7 @@ static void nlmeans_close(hb_filter_object_t *filter)
         }
     }
 
-    for (int ii = 0; ii < pv->threads + pv->max_frames; ii++)
+    for (int ii = 0; ii < pv->frame_pool_size; ii++)
     {
         for (int c = 0; c < 3; c++)
         {
@@ -465,7 +513,8 @@ static void nlmeans_filter_work(void *thread_args_v)
     nlmeans_thread_arg_t *thread_data = thread_args_v;
     hb_filter_private_t *pv = thread_data->pv;
     int segment = thread_data->arg.segment;
-    Frame *frame = &pv->frame[segment];
+    const int slot = (pv->frame_pool_head + segment) % pv->frame_pool_size;
+    Frame *frame = &pv->frame[slot];
 
     hb_buffer_t *buf;
     buf = hb_frame_buffer_init(pv->output.pix_fmt,
@@ -499,7 +548,9 @@ static void nlmeans_filter_work(void *thread_args_v)
 
         // Process current plane
         pv->nlmeans_plane(functions,
-                          frame,
+                          pv->frame,
+                          slot,
+                          pv->frame_pool_size,
                           pv->prefilter[c],
                           c,
                           pv->nframes[c],
@@ -507,83 +558,60 @@ static void nlmeans_filter_work(void *thread_args_v)
                           buf->plane[c].width,
                           buf->plane[c].stride / pv->bps,
                           buf->plane[c].height,
-                          pv->strength[c],
                           pv->origin_tune[c],
                           pv->patch_size[c],
                           pv->range[c],
-                          pv->exptable[c],
-                          pv->weight_fact_table[c],
-                          pv->diff_max[c]);
+                          pv->weight_table[c],
+                          pv->weight_table_index_factor[c],
+                          pv->weight_table_diff2_max[c],
+                          &thread_data->pixelsum,
+                          &thread_data->integral);
     }
-    hb_buffer_copy_props(buf, pv->frame[segment].buf);
-    hb_buffer_close(&pv->frame[segment].buf);
+    hb_buffer_copy_props(buf, pv->frame[slot].buf);
+    hb_buffer_close(&pv->frame[slot].buf);
     thread_data->out = buf;
 }
 
 static void nlmeans_add_frame(hb_filter_private_t *pv, hb_buffer_t *buf)
 {
+    const int slot = (pv->frame_pool_head + pv->frame_pool_count) % pv->frame_pool_size;
+
     for (int c = 0; c < 3; c++)
     {
-        // Extend copy of plane with extra border and place in buffer
-        const int border = ((pv->patch_size[c] + 2) / 2 + 15) / 16 * 16;
+        // Extend copy of plane with extra border and place in buffer.
+        // Displaced patches reach half the patch plus half the search range
+        // past the edge, plus one row for the 16-pixel reads of build_integral.
+        const int border = ((pv->patch_size[c] + pv->range[c]) / 2 + 1 + 15) / 16 * 16;
         pv->nlmeans_alloc(buf->plane[c].data,
                           buf->plane[c].width,
                           buf->plane[c].stride / pv->bps,
                           buf->plane[c].height,
-                          &pv->frame[pv->next_frame].plane[c],
+                          &pv->frame[slot].plane[c],
                           border);
     }
-    pv->frame[pv->next_frame].width = buf->f.width;
-    pv->frame[pv->next_frame].height = buf->f.height;
-    pv->frame[pv->next_frame].fmt = buf->f.fmt;
-    pv->frame[pv->next_frame].buf = hb_buffer_init(0);
-    hb_buffer_copy_props(pv->frame[pv->next_frame].buf, buf);
+    pv->frame[slot].width = buf->f.width;
+    pv->frame[slot].height = buf->f.height;
+    pv->frame[slot].fmt = buf->f.fmt;
+    pv->frame[slot].buf = hb_buffer_init(0);
+    hb_buffer_copy_props(pv->frame[slot].buf, buf);
 
-    pv->next_frame++;
+    pv->frame_pool_count++;
 }
 
 static hb_buffer_t * nlmeans_filter(hb_filter_private_t *pv)
 {
-    if (pv->next_frame < pv->max_frames + pv->threads)
+    if (pv->frame_pool_count < pv->frame_pool_size)
     {
         return NULL;
     }
 
     taskset_cycle(&pv->taskset);
 
-    // Free buffers that are not needed for next taskset cycle
-    for (int c = 0; c < 3; c++)
-    {
-        for (int t = 0; t < pv->threads; t++)
-        {
-            // Release last frame in buffer
-            if (pv->frame[t].plane[c].mem_pre != NULL &&
-                pv->frame[t].plane[c].mem_pre != pv->frame[t].plane[c].mem)
-            {
-                free(pv->frame[t].plane[c].mem_pre);
-                pv->frame[t].plane[c].mem_pre = NULL;
-            }
-            if (pv->frame[t].plane[c].mem != NULL)
-            {
-                free(pv->frame[t].plane[c].mem);
-                pv->frame[t].plane[c].mem = NULL;
-            }
-        }
-    }
-    // Shift frames in buffer down
-    for (int f = 0; f < pv->max_frames; f++)
-    {
-        // Don't move the mutex!
-        Frame frame = pv->frame[f];
-        pv->frame[f] = pv->frame[f+pv->threads];
-        for (int c = 0; c < 3; c++)
-        {
-            pv->frame[f].plane[c].mutex = frame.plane[c].mutex;
-            pv->frame[f+pv->threads].plane[c].mem_pre = NULL;
-            pv->frame[f+pv->threads].plane[c].mem = NULL;
-        }
-    }
-    pv->next_frame -= pv->threads;
+    // Advance the frame head and decrease the frame count to release processed frames,
+    // effectively removing the oldest threads number of frames from the buffer pool
+    // Memory is not freed here; it remains allocated for reuse by nlmeans_alloc()
+    pv->frame_pool_head = (pv->frame_pool_head + pv->threads) % pv->frame_pool_size;
+    pv->frame_pool_count -= pv->threads;
 
     // Collect results from taskset
     hb_buffer_list_t list;
@@ -600,9 +628,10 @@ static hb_buffer_t * nlmeans_filter_flush(hb_filter_private_t *pv)
     hb_buffer_list_t list;
 
     hb_buffer_list_clear(&list);
-    for (int f = 0; f < pv->next_frame; f++)
+    for (int f = 0; f < pv->frame_pool_count; f++)
     {
-        Frame *frame = &pv->frame[f];
+        const int slot = (pv->frame_pool_head + f) % pv->frame_pool_size;
+        Frame *frame = &pv->frame[slot];
         hb_buffer_t *buf;
         buf = hb_frame_buffer_init(pv->output.pix_fmt,
                                    frame->width, frame->height);
@@ -632,14 +661,16 @@ static hb_buffer_t * nlmeans_filter_flush(hb_filter_private_t *pv)
                 continue;
             }
 
-            int nframes = pv->next_frame - f;
+            int nframes = pv->frame_pool_count - f;
             if (pv->nframes[c] < nframes)
             {
                 nframes = pv->nframes[c];
             }
             // Process current plane
             pv->nlmeans_plane(functions,
-                              frame,
+                              pv->frame,
+                              slot,
+                              pv->frame_pool_size,
                               pv->prefilter[c],
                               c,
                               nframes,
@@ -647,13 +678,14 @@ static hb_buffer_t * nlmeans_filter_flush(hb_filter_private_t *pv)
                               buf->plane[c].width,
                               buf->plane[c].stride / pv->bps,
                               buf->plane[c].height,
-                              pv->strength[c],
                               pv->origin_tune[c],
                               pv->patch_size[c],
                               pv->range[c],
-                              pv->exptable[c],
-                              pv->weight_fact_table[c],
-                              pv->diff_max[c]);
+                              pv->weight_table[c],
+                              pv->weight_table_index_factor[c],
+                              pv->weight_table_diff2_max[c],
+                              &pv->pixelsum,
+                              &pv->integral);
         }
         hb_buffer_copy_props(buf, frame->buf);
         hb_buffer_close(&frame->buf);

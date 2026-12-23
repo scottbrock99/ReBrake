@@ -27,7 +27,7 @@
 
         <Converters:BooleanToVisibilityConverter x:Key="boolToVisConverter" />
 
-        <Style TargetType="MenuItem">
+        <Style TargetType="MenuItem" BasedOn="{StaticResource LocalMenuItemBaseStyle}">
             <Setter Property="ToolTipService.InitialShowDelay" Value="1000"/>
         </Style>
 
@@ -497,7 +497,7 @@
                   ToolBarTray.IsLocked="True"
                   KeyboardNavigation.TabNavigation="Continue">
 
-                    <Button x:Name="infoButton" PreviewMouseLeftButtonDown="InfoButton_OnPreviewMouseLeftButtonDown"  AutomationProperties.Name="{x:Static Properties:Resources.MainView_Options}">
+                    <Button x:Name="infoButton" PreviewMouseLeftButtonDown="InfoButton_OnPreviewMouseLeftButtonDown" PreviewKeyDown="InfoButton_OnPreviewKeyDown"  AutomationProperties.Name="{x:Static Properties:Resources.MainView_Options}">
                         <StackPanel Orientation="Horizontal">
                             <StackPanel Orientation="Horizontal">
                                 <Image Width="32" Height="32" SnapsToDevicePixels="True" Source="{Binding Converter={StaticResource themeConverter}, ConverterParameter='Settings.png'}" />
@@ -780,7 +780,7 @@
               Grid.RowSpan="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" >
         </Grid>
 
-        <Controls:PresetPaneControl x:Name="presetPaneControl" Visibility="{Binding IsPresetPaneDisplayed, Converter={StaticResource boolToVisConverter}}" Panel.ZIndex="11"  
+        <Controls:PresetPaneControl x:Name="presetPaneControl" Visibility="{Binding IsPresetPaneDisplayed, Converter={StaticResource boolToVisConverter}}" Panel.ZIndex="11"
                                     DataContext="{Binding}"  Grid.Row="1" HorizontalAlignment="Right" Margin="0,2,10,10" SelectedPreset="{Binding SelectedPreset}"  />
 
         <!-- Source Selection-->

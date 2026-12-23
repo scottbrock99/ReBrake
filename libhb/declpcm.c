@@ -29,7 +29,7 @@ struct hb_work_private_s
     uint8_t     nchannels;
     uint8_t     sample_size; /* bits per sample */
 
-    uint8_t     frame[HB_DVD_READ_BUFFER_SIZE*2];
+    uint8_t     frame[HB_DVD_READ_BUFFER_SIZE*64];
     uint8_t   * data;
     uint32_t    alloc_size;
 
@@ -340,7 +340,7 @@ static hb_buffer_t *Decode( hb_work_object_t *w )
         } break;
     }
 
-    AVChannelLayout channel_layout;
+    AVChannelLayout channel_layout = {0};
     av_channel_layout_from_mask(&channel_layout, hdr2layout[pv->nchannels - 1]);
     hb_audio_resample_set_ch_layout(pv->resample,
                                     &channel_layout);

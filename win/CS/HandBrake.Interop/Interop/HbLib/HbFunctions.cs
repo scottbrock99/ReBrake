@@ -265,6 +265,12 @@ namespace HandBrake.Interop.Interop.HbLib
         [DllImport("hb", EntryPoint = "hb_vce_h265_available", CallingConvention = CallingConvention.Cdecl)]
         public static extern int hb_vce_h265_available();
 
+        [DllImport("hb", EntryPoint = "hb_vce_av1_available", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int hb_vce_av1_available();
+
+        [DllImport("hb", EntryPoint = "hb_check_amfdec_available", CallingConvention = CallingConvention.Cdecl)]
+        public static extern int hb_check_amfdec_available();
+
         [DllImport("hb", EntryPoint = "hb_nvenc_h264_available", CallingConvention = CallingConvention.Cdecl)]
         public static extern int hb_nvenc_h264_available();
 
@@ -309,6 +315,9 @@ namespace HandBrake.Interop.Interop.HbLib
         [DllImport("hb", EntryPoint = "hb_get_title_coverarts", CallingConvention = CallingConvention.Cdecl)]
         public static extern IntPtr hb_get_title_coverarts(IntPtr hbHandle, int title_index);
 
+        [DllImport("hb", EntryPoint = "hb_metadata_key_get_next", CallingConvention = CallingConvention.Cdecl)]
+        public static extern IntPtr hb_metadata_key_get_next(int mux, ref int index);
+
         [DllImport("hb", EntryPoint = "hb_presets_builtin_init", CallingConvention = CallingConvention.Cdecl)]
         public static extern void hb_presets_builtin_init();
 
@@ -345,9 +354,6 @@ namespace HandBrake.Interop.Interop.HbLib
 
         [DllImport("hb", EntryPoint = "hb_qsv_get_platform", CallingConvention = CallingConvention.Cdecl)]
         public static extern int hb_qsv_get_platform(int adapter_index);
-
-        [DllImport("hb", EntryPoint = "hb_qsv_hyper_encode_available", CallingConvention = CallingConvention.Cdecl)]
-        public static extern int hb_qsv_hyper_encode_available(int adapter_index);
 
         [DllImport("hb", EntryPoint = "hb_qsv_hardware_generation", CallingConvention = CallingConvention.Cdecl)]
         public static extern int hb_qsv_hardware_generation(int cpu_platform);

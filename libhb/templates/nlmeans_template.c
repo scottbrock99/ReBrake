@@ -1,5 +1,6 @@
-/* common.c
+/* nlmeans_template.c
 
+   Copyright (c) 2013 Dirk Farin
    Copyright (c) 2003-2026 HandBrake Team
    This file is part of the HandBrake source code
    Homepage: <http://handbrake.fr/>.
@@ -7,13 +8,35 @@
    For full terms see the file COPYING file or visit http://www.gnu.org/licenses/gpl-2.0.html
  */
 
+#ifdef pixel
+#   undef pixel
+#endif
+#ifdef pixel_2
+#   undef pixel_2
+#endif
+#ifdef integral_pixel
+#   undef integral_pixel
+#endif
+#ifdef pixel_diff
+#   undef pixel_diff
+#endif
+#ifdef pixel_diff_2
+#   undef pixel_diff_2
+#endif
+
 #if BIT_DEPTH > 8
 #   define pixel   uint16_t
 #   define pixel_2 uint32_t
+#   define integral_pixel uint64_t
+#   define pixel_diff int32_t
+#   define pixel_diff_2 int64_t
 #   define FUNC(name) name##_##16
 #else
 #   define pixel   uint8_t
 #   define pixel_2 uint16_t
+#   define integral_pixel uint32_t
+#   define pixel_diff int16_t
+#   define pixel_diff_2 int32_t
 #   define FUNC(name) name##_##8
 #endif
 
@@ -78,7 +101,20 @@ static void FUNC(nlmeans_alloc)(const void *in_src,
 
     const pixel *src = in_src;
 
-    pixel *mem   = malloc(bw * bh * sizeof(pixel));
+    // Reuse slot in buffer pool unless frame geometry changed
+    pixel *mem = dst->mem;
+    if (mem == NULL ||
+        dst->w != src_w || dst->h != src_h || dst->border != border)
+    {
+        free(mem);
+        if (dst->mem_pre != NULL && dst->mem_pre != dst->mem)
+        {
+            free(dst->mem_pre);
+        }
+        dst->mem_pre   = NULL;
+        dst->image_pre = NULL;
+        mem = malloc(bw * bh * sizeof(pixel));
+    }
     pixel *image = mem + border + bw * border;
 
     // Copy main image
@@ -94,8 +130,12 @@ static void FUNC(nlmeans_alloc)(const void *in_src,
     dst->border    = border;
 
     FUNC(nlmeans_border)(dst->mem, dst->w, dst->h, dst->border);
-    dst->mem_pre     = dst->mem;
-    dst->image_pre   = dst->image;
+    if (dst->mem_pre == NULL)
+    {
+        // Actual prefilter will allocate a separate buffer and replace this alias
+        dst->mem_pre   = dst->mem;
+        dst->image_pre = dst->image;
+    }
     dst->prefiltered = 0;
 
 }
@@ -318,6 +358,10 @@ static void FUNC(nlmeans_filter_csm)(const pixel *src,
             {
                 *(dst + bw*y + x) = max3;
             }
+            else
+            {
+                *(dst + bw*y + x) = pixel;
+            }
         }
     }
 }
@@ -452,10 +496,14 @@ static void FUNC(nlmeans_prefilter)(BorderedPlane *src,
         const int bw         = w + 2 * border;
         const int bh         = h + 2 * border;
 
-        // Duplicate plane
-        pixel *mem_pre = malloc(bw * bh * sizeof(pixel));
+        // Duplicate plane, reusing buffer pool if available
+        pixel *mem_pre = src->mem_pre;
+        if (mem_pre == mem)
+        {
+            // Replace source memory alias with a real allocation for the prefilter buffer
+            mem_pre = malloc(bw * bh * sizeof(pixel));
+        }
         pixel *image_pre = mem_pre + border + bw * border;
-        memcpy(mem_pre, mem, bw * bh * sizeof(pixel));
 
         // Filter plane; should already have at least 2px extra border on each side
         if (filter_type & NLMEANS_PREFILTER_MODE_CSM5X5)
@@ -495,7 +543,8 @@ static void FUNC(nlmeans_prefilter)(BorderedPlane *src,
             FUNC(nlmeans_filter_edgeboost)(image, image_pre, w, h, border);
         }
 
-        // Blend source and destination for lesser effect
+        // Blend source and destination main image pixels for lesser effect
+        // Border pixels are skipped here and recreated afterward
         int wet = 1;
         int dry = 0;
         if (filter_type & NLMEANS_PREFILTER_MODE_REDUCE50 &&
@@ -516,11 +565,15 @@ static void FUNC(nlmeans_prefilter)(BorderedPlane *src,
         }
         if (dry > 0)
         {
-            for (int y = 0; y < bh; y++)
+            const pixel *s;
+            pixel *d;
+            for (int y = 0; y < h; y++)
             {
-                for (int x = 0; x < bw; x++)
+                s = image     + y * bw;
+                d = image_pre + y * bw;
+                for (int x = 0; x < w; x++)
                 {
-                    *(mem_pre + bw*y + x) = (pixel)((wet * *(mem_pre + bw*y + x) + dry * *(mem + bw*y + x)) / (wet + dry));
+                    d[x] = (pixel)((wet * d[x] + dry * s[x]) / (wet + dry));
                 }
             }
         }
@@ -529,12 +582,21 @@ static void FUNC(nlmeans_prefilter)(BorderedPlane *src,
         FUNC(nlmeans_border)(mem_pre, w, h, border);
 
         // Assign result
-        src->mem_pre   = mem_pre;
-        src->image_pre = image_pre;
         if (filter_type & NLMEANS_PREFILTER_MODE_PASSTHRU)
         {
-            src->mem   = src->mem_pre;
-            src->image = src->image_pre;
+            // When passing through a prefiltered image, swap buffers
+            // so that the slot correctly retains ownership of both
+            void *mem_out   = src->mem;
+            void *image_out = src->image;
+            src->mem        = mem_pre;
+            src->image      = image_pre;
+            src->mem_pre    = mem_out;
+            src->image_pre  = image_out;
+        }
+        else
+        {
+            src->mem_pre   = mem_pre;
+            src->image_pre = image_pre;
         }
 
     }
@@ -542,7 +604,7 @@ static void FUNC(nlmeans_prefilter)(BorderedPlane *src,
     hb_unlock(src->mutex);
 }
 
-static void FUNC(build_integral_scalar)(uint32_t *integral,
+static void FUNC(build_integral_scalar)(void *integral,
                                         int       integral_stride,
                                   const void  *in_src,
                                   const void  *in_src_pre,
@@ -566,32 +628,29 @@ static void FUNC(build_integral_scalar)(uint32_t *integral,
     {
         const pixel *p1 = src_pre     + (y-n_half   )*bw - n_half;
         const pixel *p2 = compare_pre + (y-n_half+dy)*bw - n_half + dx;
-        uint32_t *out = integral + (y*integral_stride);
+        const integral_pixel *prev = (const integral_pixel *)(integral) + ((y > 0 ? y-1 : 0) * integral_stride);
+        integral_pixel *out = (integral_pixel *)(integral) + (y*integral_stride);
 
+        integral_pixel pixel_sum = 0;
         for (int x = 0; x < dst_w + n; x++)
         {
-            int diff = *p1 - *p2;
-            *out = *(out-1) + diff * diff;
+            // Square the difference between the two pixels and add to the integral sum
+            pixel_diff diff = (pixel_diff)(*p1) - (pixel_diff)(*p2);
+            pixel_sum += (integral_pixel)((pixel_diff_2)(diff) * diff);
+            *out = pixel_sum + (y > 0 ? *prev : 0);
+
+            prev++;
             out++;
             p1++;
             p2++;
-        }
-
-        if (y > 0)
-        {
-            out = integral + y*integral_stride;
-
-            for (int x = 0; x < dst_w + n; x++)
-            {
-                *out += *(out - integral_stride);
-                out++;
-            }
         }
     }
 }
 
 static void FUNC(nlmeans_plane)(NLMeansFunctions *functions,
                                 Frame *frame,
+                                int slot,
+                                int frame_pool_size,
                                 int prefilter,
                                 int plane,
                                 int nframes,
@@ -599,40 +658,60 @@ static void FUNC(nlmeans_plane)(NLMeansFunctions *functions,
                                 int dst_w,
                                 int dst_s,
                                 int dst_h,
-                                double h_param,
                                 double origin_tune,
                                 int n,
                                 int r,
-                          const float *exptable,
-                          const float  weight_fact_table,
-                          const int    diff_max)
+                          const float *weight_table,
+                          const float  weight_table_index_factor,
+                          const uint64_t weight_table_diff2_max,
+                                hb_mem_t *pixelsum,
+                                hb_mem_t *integral)
 {
     pixel *dst = in_dst;
     const int r_half = (r-1) /2;
 
     // Source image
-    const pixel *src     = frame[0].plane[plane].image;
-    const pixel *src_pre = frame[0].plane[plane].image_pre;
-    const int w      = frame[0].plane[plane].w;
-    const int border = frame[0].plane[plane].border;
+    const pixel *src = frame[slot].plane[plane].image;
+    const pixel *src_pre;
+    const int w      = frame[slot].plane[plane].w;
+    const int border = frame[slot].plane[plane].border;
     const int bw     = w + 2 * border;
 
     // Allocate temporary pixel sums
-    struct PixelSum *tmp_data = calloc(dst_w * dst_h, sizeof(struct PixelSum));
+    const size_t pixelsum_size = (size_t)(dst_w) * dst_h * sizeof(struct PixelSum);
+    if (!hb_mem_alloc(pixelsum, pixelsum_size, 0))
+    {
+        return;
+    }
+    struct PixelSum *tmp_data = (struct PixelSum *)(pixelsum->data);
+    memset(tmp_data, 0, pixelsum_size);
 
     // Allocate integral image
-    const int integral_stride    = ((dst_w + n + 15) / 16 * 16) + 2 * 16;
-    uint32_t* const integral_mem = calloc(integral_stride * (dst_h + n + 1), sizeof(uint32_t));
-    uint32_t* const integral     = integral_mem + integral_stride + 16;
+    const int integral_stride = ((dst_w + n + 15) / 16 * 16) + 2 * 16;
+    const size_t integral_size = (size_t)(integral_stride) * (dst_h + n + 1) * sizeof(integral_pixel);
+    if (!hb_mem_alloc(integral, integral_size, 0))
+    {
+        return;
+    }
+    memset(integral->data, 0, integral_size);
+    integral_pixel* const integral_data = (integral_pixel *)(integral->data) + integral_stride + 16;
 
-    // Iterate through available frames
+    // Iterate through available frames; temporal neighbors wrap around the buffer pool
     for (int f = 0; f < nframes; f++)
     {
-        FUNC(nlmeans_prefilter)(&frame[f].plane[plane], prefilter);
+        Frame *f_frame = &frame[(slot + f) % frame_pool_size];
+
+        FUNC(nlmeans_prefilter)(&f_frame->plane[plane], prefilter);
 
         // Compare image
-        const pixel *compare     = frame[f].plane[plane].image;
-        const pixel *compare_pre = frame[f].plane[plane].image_pre;
+        const pixel *compare     = f_frame->plane[plane].image;
+        const pixel *compare_pre = f_frame->plane[plane].image_pre;
+
+        // Prefiltered source image; buffer is allocated lazily
+        if (f == 0)
+        {
+            src_pre = f_frame->plane[plane].image_pre;
+        }
 
         // Iterate through all displacements
         for (int dy = -r_half; dy <= r_half; dy++)
@@ -655,7 +734,7 @@ static void FUNC(nlmeans_plane)(NLMeansFunctions *functions,
                 }
 
                 // Build integral
-                functions->build_integral(integral,
+                functions->build_integral(integral_data,
                                           integral_stride,
                                           src,
                                           src_pre,
@@ -672,25 +751,27 @@ static void FUNC(nlmeans_plane)(NLMeansFunctions *functions,
                 // Average displacement
                 for (int y = 0; y < dst_h; y++)
                 {
-                    const uint32_t *integral_ptr1 = integral + (y  -1)*integral_stride - 1;
-                    const uint32_t *integral_ptr2 = integral + (y+n-1)*integral_stride - 1;
+                    const integral_pixel *integral_ptr1 = integral_data + (y  -1)*integral_stride - 1;
+                    const integral_pixel *integral_ptr2 = integral_data + (y+n-1)*integral_stride - 1;
 
                     for (int x = 0; x < dst_w; x++)
                     {
 
-                        // Difference between patches
-                        const int diff = (uint32_t)(integral_ptr2[n] - integral_ptr2[0] - integral_ptr1[n] + integral_ptr1[0]);
+                        // Squared difference between patches
+                        const integral_pixel diff2 = (integral_pixel)(integral_ptr2[n] - integral_ptr2[0] - integral_ptr1[n] + integral_ptr1[0]);
 
                         // Sum pixel with weight
-                        if (diff < diff_max)
+                        if (diff2 < weight_table_diff2_max)
                         {
-                            const int diffidx = diff * weight_fact_table;
+                            const int diff2_index = (int)(diff2 * weight_table_index_factor);
 
-                            //float weight = exp(-diff*weightFact);
-                            const float weight = exptable[diffidx];
+                            if (diff2_index < NLMEANS_WEIGHT_TABLE_SIZE)
+                            {
+                                const float weight = weight_table[diff2_index];
 
-                            tmp_data[y*dst_w + x].weight_sum += weight;
-                            tmp_data[y*dst_w + x].pixel_sum  += weight * compare[(y+dy)*bw + x + dx];
+                                tmp_data[y*dst_w + x].weight_sum += weight;
+                                tmp_data[y*dst_w + x].pixel_sum  += weight * compare[(y+dy)*bw + x + dx];
+                            }
                         }
 
                         integral_ptr1++;
@@ -712,8 +793,6 @@ static void FUNC(nlmeans_plane)(NLMeansFunctions *functions,
         }
     }
 
-    free(tmp_data);
-    free(integral_mem);
 }
 
 #undef pixel_2

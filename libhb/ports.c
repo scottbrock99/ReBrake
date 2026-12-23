@@ -643,17 +643,12 @@ void hb_get_user_config_directory( char path[512] )
 
     if ((p = getenv("XDG_CONFIG_HOME")) != NULL)
     {
-        strncpy(path, p, 511);
-        path[511] = 0;
+        snprintf(path, 512, "%s", p);
         return;
     }
     else if ((p = getenv("HOME")) != NULL)
     {
-        strncpy(path, p, 511);
-        path[511] = 0;
-        int len = strlen(path);
-        strncpy(path + len, "/.config", 511 - len - 1);
-        path[511] = 0;
+        snprintf(path, 512, "%s/.config", p);
         return;
     }
 #elif defined( __APPLE__ )
@@ -911,10 +906,10 @@ void hb_rewinddir(HB_DIR *dir)
 #endif
 }
 
-char * hb_strr_dir_sep(const char *path)
+const char * hb_strr_dir_sep(const char *path)
 {
 #ifdef SYS_MINGW
-    char *sep = strrchr(path, '/');
+    const char *sep = strrchr(path, '/');
     if (sep == NULL)
         sep = strrchr(path, '\\');
     return sep;
@@ -1026,7 +1021,7 @@ static void attribute_align_thread hb_thread_func( void * _t )
 hb_thread_t * hb_thread_init( const char * name, void (* function)(void *),
                               void * arg, int priority )
 {
-    hb_thread_t * t = calloc( sizeof( hb_thread_t ), 1 );
+    hb_thread_t * t = calloc( 1, sizeof( hb_thread_t ) );
 
     t->name     = strdup( name );
     t->function = function;
@@ -1097,7 +1092,7 @@ struct hb_lock_s
  ***********************************************************************/
 hb_lock_t * hb_lock_init()
 {
-    hb_lock_t * l = calloc( sizeof( hb_lock_t ), 1 );
+    hb_lock_t * l = calloc( 1, sizeof( hb_lock_t ) );
 
     pthread_mutexattr_t mta;
 
@@ -1156,7 +1151,7 @@ struct hb_cond_s
  ***********************************************************************/
 hb_cond_t * hb_cond_init()
 {
-    hb_cond_t * c = calloc( sizeof( hb_cond_t ), 1 );
+    hb_cond_t * c = calloc( 1, sizeof( hb_cond_t ) );
 
     if( c == NULL )
         return NULL;
@@ -1229,7 +1224,7 @@ struct hb_net_s
 
 hb_net_t * hb_net_open( char * address, int port )
 {
-    hb_net_t * n = calloc( sizeof( hb_net_t ), 1 );
+    hb_net_t * n = calloc( 1, sizeof( hb_net_t ) );
 
     struct sockaddr_in   sock;
     struct hostent     * host;
@@ -1331,7 +1326,7 @@ void* hb_system_sleep_opaque_init()
 {
     void *opaque = NULL;
 #ifdef __APPLE__
-    opaque = calloc(sizeof(IOPMAssertionID), 1);
+    opaque = calloc(1, sizeof(IOPMAssertionID));
     if (opaque == NULL)
     {
         hb_error("hb_system_sleep: failed to allocate opaque");
@@ -1501,6 +1496,8 @@ size_t hb_getline(char ** lineptr, size_t * n, FILE * fp)
         if ((p - bufptr) >= (size - 1))
         {
             char * tmp;
+            size_t offset = p - bufptr;
+
             size = size + 128;
             tmp = realloc(bufptr, size);
             if (tmp == NULL)
@@ -1508,7 +1505,7 @@ size_t hb_getline(char ** lineptr, size_t * n, FILE * fp)
                 free(bufptr);
                 return -1;
             }
-            p = tmp + (p - bufptr);
+            p = tmp + offset;
             bufptr = tmp;
         }
         *p++ = c;
@@ -1572,16 +1569,11 @@ const char* DRI_PATH = "/dev/dri/";
 const char* DRI_NODE_RENDER = "renderD";
 const char* DRI_NODE_CARD = "card";
 
-static int try_adapter(const char * name, const char * dir,
+static int try_adapter(const char * const * names, const char * dir,
                 const char * prefix, int node_start, int node_last)
 {
-    int             node;
-    int             len        = strlen(name);
-    char          * driverName = malloc(len + 1);
-    drm_version_t   version = {};
+    int node, ii;
 
-    version.name_len = len + 1;
-    version.name     = driverName;
     for (node = node_start; node <= node_last; node++)
     {
         char * adapter = hb_strdup_printf("%s%s%d", dir, prefix, node);
@@ -1593,36 +1585,46 @@ static int try_adapter(const char * name, const char * dir,
             continue;
         }
 
+        // name_len is in/out, reset it for every node
+        char          driverName[32] = "";
+        drm_version_t version        = {};
+        version.name_len = sizeof(driverName) - 1;
+        version.name     = driverName;
         if (!ioctl(fd, DRM_IOCTL_VERSION, &version) &&
-            version.name_len == len && !strncmp(driverName, name, len))
+            version.name_len < sizeof(driverName))
         {
-            free(driverName);
-            return fd;
+            driverName[version.name_len] = '\0';
+            for (ii = 0; names[ii] != NULL; ii++)
+            {
+                if (!strcmp(driverName, names[ii]))
+                {
+                    return fd;
+                }
+            }
         }
         close(fd);
     }
 
-    free(driverName);
     return -1;
 }
 
-static int open_adapter(const char * name, const uint dri_render_node)
+static int open_adapter(const char * const * names, const uint dri_render_node)
 {
     int fd;
     // If dri_render_node is unknown enumerate across the predefined range of renders
     if (dri_render_node == 0)
     {
-        fd = try_adapter(name, DRI_PATH, DRI_NODE_RENDER,
+        fd = try_adapter(names, DRI_PATH, DRI_NODE_RENDER,
                             DRI_RENDER_NODE_START, DRI_RENDER_NODE_LAST);
     }
     else
     {
-        fd = try_adapter(name, DRI_PATH, DRI_NODE_RENDER,
+        fd = try_adapter(names, DRI_PATH, DRI_NODE_RENDER,
                             dri_render_node, dri_render_node);
     }
     if (fd < 0)
     {
-        fd = try_adapter(name, DRI_PATH, DRI_NODE_CARD,
+        fd = try_adapter(names, DRI_PATH, DRI_NODE_CARD,
                          DRI_CARD_NODE_START, DRI_CARD_NODE_LAST);
     }
     return fd;
@@ -1655,16 +1657,16 @@ static int try_va_interface(hb_display_t * hbDisplay,
     return 0;
 }
 
-hb_display_t * hb_display_init(const char         * driver_name,
+hb_display_t * hb_display_init(const char * const * driver_names,
                                const uint32_t       dri_render_node,
                                const char * const * interface_names)
 {
-    hb_display_t * hbDisplay = calloc(sizeof(hb_display_t), 1);
+    hb_display_t * hbDisplay = calloc(1, sizeof(hb_display_t));
     char         * env;
     int            ii;
 
     hbDisplay->vaDisplay = NULL;
-    hbDisplay->vaFd      = open_adapter(driver_name, dri_render_node);
+    hbDisplay->vaFd      = open_adapter(driver_names, dri_render_node);
     if (hbDisplay->vaFd < 0)
     {
         hb_deep_log( 3, "hb_va_display_init: no display found" );
@@ -1729,7 +1731,7 @@ void hb_display_close(hb_display_t ** _d)
 
 #else // !SYS_LINUX && !SYS_FREEBSD
 
-hb_display_t * hb_display_init(const char         * driver_name,
+hb_display_t * hb_display_init(const char * const * driver_names,
                                const uint32_t       dri_render_node,
                                const char * const * interface_names)
 {
@@ -1744,7 +1746,7 @@ void hb_display_close(hb_display_t ** _d)
 #endif // SYS_LINUX || SYS_FREEBSD
 #else // !HB_PROJECT_FEATURE_QSV
 
-hb_display_t * hb_display_init(const char         * driver_name,
+hb_display_t * hb_display_init(const char * const * driver_names,
                                const uint32_t       dri_render_node,
                                const char * const * interface_names)
 {

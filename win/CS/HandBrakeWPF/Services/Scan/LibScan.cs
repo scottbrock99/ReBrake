@@ -221,13 +221,12 @@ namespace HandBrakeWPF.Services.Scan
 
         public BitmapImage GetCoverArt(CoverArt artwork, int title)
         {
-            RawCoverArtData rawImageData = this.instance.GetCoverArt(title, artwork.ID);
-            if (rawImageData != null)
+            RawCoverArtData rawData = this.GetCoverArtRaw(artwork, title);
+            if (rawData != null)
             {
                 try
                 {
-                    // File.WriteAllBytes("test.jpg", rawImageData.RawBitmapData); // Debug
-                    using (MemoryStream ms = new MemoryStream(rawImageData.RawBitmapData))
+                    using (MemoryStream ms = new MemoryStream(rawData.RawBitmapData))
                     {
                         return BitmapUtilities.ConvertToBitmapImage(ms);
                     }
@@ -239,6 +238,11 @@ namespace HandBrakeWPF.Services.Scan
             }
 
             return null;
+        }
+
+        public RawCoverArtData GetCoverArtRaw(CoverArt artwork, int title)
+        {
+            return this.instance.GetCoverArt(title, artwork.ID);
         }
 
         /// <summary>
@@ -278,6 +282,7 @@ namespace HandBrakeWPF.Services.Scan
                 List<string> excludedExtensions = this.userSettingService.GetUserSetting<List<string>>(UserSettingConstants.ExcludedExtensions);
 
                 bool nvdec = this.userSettingService.GetUserSetting<bool>(UserSettingConstants.EnableNvDecSupport);
+                bool amfdec = this.userSettingService.GetUserSetting<bool>(UserSettingConstants.EnableAmfDecSupport);
                 bool directx = this.userSettingService.GetUserSetting<bool>(UserSettingConstants.EnableDirectXDecoding);
 
                 int hwDecode = 0;
@@ -285,7 +290,11 @@ namespace HandBrakeWPF.Services.Scan
                 {
                     hwDecode = (int)NativeConstants.HB_DECODE_NVDEC;
                 }
-                if (directx && HandBrakeHardwareEncoderHelper.IsDirectXAvailable)
+                if (amfdec && HandBrakeHardwareEncoderHelper.IsAMFDecAvailable)
+                {
+                    hwDecode = (int)NativeConstants.HB_DECODE_AMFDEC;
+                }
+                else if (directx && HandBrakeHardwareEncoderHelper.IsDirectXAvailable)
                 {
                     hwDecode = (int)NativeConstants.HB_DECODE_MF;
                 }

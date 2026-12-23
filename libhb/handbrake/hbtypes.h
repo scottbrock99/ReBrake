@@ -13,6 +13,7 @@
 typedef struct hb_handle_s hb_handle_t;
 typedef struct hb_list_s hb_list_t;
 typedef struct hb_buffer_list_s hb_buffer_list_t;
+typedef struct hb_mem_s hb_mem_t;
 typedef struct hb_rate_s hb_rate_t;
 typedef struct hb_dither_s hb_dither_t;
 typedef struct hb_mixdown_s hb_mixdown_t;
@@ -53,5 +54,7 @@ typedef struct hb_mastering_display_metadata_s hb_mastering_display_metadata_t;
 typedef struct hb_content_light_metadata_s hb_content_light_metadata_t;
 typedef struct hb_ambient_viewing_environment_metadata_s hb_ambient_viewing_environment_metadata_t;
 typedef struct hb_dovi_conf_s hb_dovi_conf_t;
+typedef struct hb_spherical_mapping_s hb_spherical_mapping_t;
+typedef struct hb_stereo_3d_s hb_stereo_3d_t;
 
 #endif // HANDBRAKE_TYPES_H

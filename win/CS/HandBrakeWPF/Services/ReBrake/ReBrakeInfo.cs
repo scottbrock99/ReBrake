@@ -23,7 +23,7 @@ namespace HandBrakeWPF.Services.ReBrake
     /// </summary>
     public static class ReBrakeInfo
     {
-        public const string Version = "1.1.2";
+        public const string Version = "1.2.0";
 
         /// <summary>HandBrake version this build is based on (HandBrake's own version number in the GUI project).</summary>
         public static string BasedOnHandBrake
