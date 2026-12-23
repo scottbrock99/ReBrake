@@ -51,9 +51,9 @@ A GitHub Actions workflow ([`.github/workflows/rebrake.yml`](.github/workflows/r
 
 1. It checks for a new [HandBrake release](https://github.com/HandBrake/HandBrake/releases) and a new [FFmpeg build](https://github.com/GyanD/codexffmpeg/releases).
 2. If either is newer than what's in `win/CS/ReBrake/versions.json`, it re-applies ReBrake's changes to the new HandBrake version and bumps the ReBrake version.
-3. It builds the installer on Windows and publishes it as a new release.
+3. It puts the update on its own branch and builds a test installer on Windows, in a draft release that isn't public.
 
-If ReBrake's changes don't apply cleanly to a new HandBrake, it opens an issue instead of releasing. You can also run it by hand from the **Actions** tab, and tick *Release the current version* to rebuild the current version.
+Nothing is published automatically. After the test installer has been checked, the branch is merged and the workflow is run by hand with *Release the current version* ticked. If ReBrake's changes don't apply cleanly to a new HandBrake, the run fails and nothing is built. You can also run it by hand from the **Actions** tab, and tick *Release the current version* to rebuild the current version.
 
 ## Building
 
